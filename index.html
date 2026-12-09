@@ -45,9 +45,37 @@
         </nav>
 
         <div class="hdr__right">
-          <button class="ability-chip chip" id="openHoloBtn" type="button">
-            <span class="ability-chip__dot" aria-hidden="true"></span>
-            <span>My ability card</span>
+          <button
+            class="hdr-icon-pill chip"
+            id="openResumeBtn"
+            type="button"
+            aria-label="My resume"
+          >
+            <span class="hdr-icon-pill__ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+                <line x1="8" y1="13" x2="16" y2="13" />
+                <line x1="8" y1="17" x2="13" y2="17" />
+              </svg>
+            </span>
+            <span class="hdr-icon-pill__label">My resume</span>
+          </button>
+
+          <button
+            class="hdr-icon-pill chip"
+            id="openHoloBtn"
+            type="button"
+            aria-label="My ability card"
+          >
+            <span class="hdr-icon-pill__ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="5" width="20" height="14" rx="2.5" />
+                <line x1="2" y1="10" x2="22" y2="10" />
+                <line x1="6" y1="14.5" x2="11" y2="14.5" />
+              </svg>
+            </span>
+            <span class="hdr-icon-pill__label">My ability card</span>
           </button>
         </div>
       </div>
@@ -466,6 +494,124 @@
               <a href="mailto:queriesforayyan@gmail.com" class="hc__mail">queriesforayyan@gmail.com ↗</a>
             </div>
           </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RESUME PREVIEW MODAL -->
+    <div class="modal resume-modal" id="resumeModal" hidden role="dialog" aria-modal="true" aria-labelledby="resumeModalTitle">
+      <div class="modal__panel resume-modal__panel">
+        <div class="resume-modal__bar">
+          <div class="resume-modal__title-wrap">
+            <span class="modal__eyebrow">CURRICULUM VITAE</span>
+            <h2 class="resume-modal__heading" id="resumeModalTitle">My resume</h2>
+          </div>
+          <div class="resume-modal__actions">
+            <a class="resume-action-btn" href="./resume.html" target="_blank" rel="noreferrer">Open full page ↗</a>
+            <a class="resume-action-btn resume-action-btn--primary" href="./resume.html?print=1" target="_blank" rel="noreferrer">Print / Save PDF</a>
+            <button class="modal__close resume-modal__close" id="closeResumeModal" type="button" aria-label="Close resume dialog">×</button>
+          </div>
+        </div>
+
+        <div class="resume-modal__scroll">
+          <article class="resume-sheet" aria-label="Ayyan Amir Resume Preview">
+            <header class="resume-sheet__hdr">
+              <div>
+                <h3 class="resume-sheet__name">Ayyan Amir</h3>
+                <p class="resume-sheet__role">BS Artificial Intelligence Student · Web, App, C++ &amp; Graphic Design</p>
+              </div>
+              <div class="resume-sheet__meta">
+                <span><strong>Faisalabad, Pakistan</strong></span>
+                <a href="mailto:queriesforayyan@gmail.com">queriesforayyan@gmail.com</a>
+                <a href="https://github.com/BuildsByAyyan" target="_blank" rel="noreferrer">github.com/BuildsByAyyan</a>
+                <a href="https://www.linkedin.com/in/ayyan-amir-40a46044b/" target="_blank" rel="noreferrer">linkedin.com/in/ayyan-amir-40a46044b</a>
+              </div>
+            </header>
+
+            <section class="resume-sheet__sec">
+              <h4 class="resume-sheet__sec-title">Profile</h4>
+              <p class="resume-sheet__text">
+                First-year Artificial Intelligence undergraduate at FAST NUCES, Chiniot-Faisalabad Campus (started August 2026). Building steady programming discipline across OOP labs, C/C++, Python, Java, and front-end interfaces while studying how AI, VR, and cloud computing connect to practical work.
+              </p>
+            </section>
+
+            <div class="resume-sheet__grid">
+              <div>
+                <section class="resume-sheet__sec">
+                  <h4 class="resume-sheet__sec-title">Education</h4>
+
+                  <div class="resume-item">
+                    <div class="resume-item__top">
+                      <strong>BS Artificial Intelligence</strong>
+                      <span>Aug 2026 – Present</span>
+                    </div>
+                    <p class="resume-item__sub">FAST NUCES, Chiniot-Faisalabad Campus</p>
+                    <p class="resume-item__desc">Object-oriented programming labs and foundational coursework in applied AI.</p>
+                  </div>
+
+                  <div class="resume-item">
+                    <div class="resume-item__top">
+                      <strong>Intermediate in Computer Science (ICS)</strong>
+                      <span>2024 – 2026</span>
+                    </div>
+                    <p class="resume-item__sub">KIPS College · Grade: A+</p>
+                    <p class="resume-item__desc">Structured programming and collaborative technical team assignments.</p>
+                  </div>
+
+                  <div class="resume-item">
+                    <div class="resume-item__top">
+                      <strong>Matriculation in Computer Science</strong>
+                      <span>2022 – 2024</span>
+                    </div>
+                    <p class="resume-item__sub">The Educators · Grade: A+</p>
+                    <p class="resume-item__desc">Early programming practice and debugging problem-solving foundations.</p>
+                  </div>
+                </section>
+
+                <section class="resume-sheet__sec">
+                  <h4 class="resume-sheet__sec-title">Academic Work &amp; Presentations</h4>
+                  <div class="resume-item">
+                    <div class="resume-item__top">
+                      <strong>ICT Coursework &amp; Technical Briefings</strong>
+                      <span>Fall 2026</span>
+                    </div>
+                    <p class="resume-item__sub">FAST NUCES · Individual &amp; Classroom Presentations</p>
+                    <ul class="resume-list">
+                      <li><strong>AI in Games Report:</strong> Examined how artificial intelligence is applied in modern games.</li>
+                      <li><strong>Cloud Storage Presentation:</strong> Explained cloud storage fundamentals clearly for non-technical peers.</li>
+                      <li><strong>Virtual Dream Reliving Paper:</strong> Presented research on where AI, VR, and human behavior overlap.</li>
+                    </ul>
+                  </div>
+                </section>
+              </div>
+
+              <div>
+                <section class="resume-sheet__sec">
+                  <h4 class="resume-sheet__sec-title">Languages</h4>
+                  <div class="resume-pills">
+                    <span>C</span><span>C++</span><span>Python</span><span>Java</span><span>HTML</span><span>CSS</span>
+                  </div>
+                </section>
+
+                <section class="resume-sheet__sec">
+                  <h4 class="resume-sheet__sec-title">Applications &amp; Tools</h4>
+                  <div class="resume-pills">
+                    <span>Canva</span><span>Photoshop</span><span>GitHub</span><span>LinkedIn</span><span>MS Office</span><span>Excel</span>
+                  </div>
+                </section>
+
+                <section class="resume-sheet__sec">
+                  <h4 class="resume-sheet__sec-title">Focus Areas</h4>
+                  <ul class="resume-focus">
+                    <li><strong>Web Development</strong><span>Responsive UI &amp; browser polish</span></li>
+                    <li><strong>App Development</strong><span>Clean cross-device user flows</span></li>
+                    <li><strong>C++ Development</strong><span>OOP labs &amp; modular logic</span></li>
+                    <li><strong>Graphic Design</strong><span>Visual hierarchy &amp; brand craft</span></li>
+                  </ul>
+                </section>
+              </div>
+            </div>
+          </article>
         </div>
       </div>
     </div>

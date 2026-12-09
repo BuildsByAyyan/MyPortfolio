@@ -76,6 +76,10 @@
   const hcStage = document.getElementById("hcStage");
   const holoCard = document.getElementById("holoCard");
 
+  const resumeModal = document.getElementById("resumeModal");
+  const openResumeBtn = document.getElementById("openResumeBtn");
+  const closeResumeModal = document.getElementById("closeResumeModal");
+
   const contactModal = document.getElementById("contactModal");
   const closeContactModal = document.getElementById("closeContactModal");
   const enquiryForm = document.getElementById("enquiryForm");
@@ -439,6 +443,33 @@
 
     window.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && !holoModal.hidden) close();
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     5b. Resume Preview Modal (#resumeModal)
+     ------------------------------------------------------------------------ */
+  function initResumeModal() {
+    if (!resumeModal || !openResumeBtn || !closeResumeModal) return;
+
+    const open = () => {
+      resumeModal.hidden = false;
+      document.body.style.overflow = "hidden";
+    };
+
+    const close = () => {
+      resumeModal.hidden = true;
+      document.body.style.overflow = "";
+    };
+
+    openResumeBtn.addEventListener("click", open);
+    closeResumeModal.addEventListener("click", close);
+    resumeModal.addEventListener("click", (e) => {
+      if (e.target === resumeModal) close();
+    });
+
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !resumeModal.hidden) close();
     });
   }
 
@@ -903,7 +934,7 @@
     }
 
     window.addEventListener("keydown", (e) => {
-      if (homeView.hidden || !contactModal.hidden || !holoModal.hidden) return;
+      if (homeView.hidden || !contactModal.hidden || !holoModal.hidden || !resumeModal.hidden) return;
       const tag = document.activeElement?.tagName;
       if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
       if (e.metaKey || e.ctrlKey || e.altKey) return;
@@ -1301,6 +1332,7 @@
   initPullCord();
   initFlipCalendar();
   initHoloCard();
+  initResumeModal();
   initDoors();
   initWorkbench();
   initTimeline();
