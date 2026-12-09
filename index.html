@@ -15,19 +15,25 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./css/styles.css" />
+    <script>
+      try {
+        var m = localStorage.getItem("ayyan-portfolio-mode");
+        if (m === "dark" || m === "light") {
+          document.documentElement.setAttribute("data-mode", m);
+        }
+      } catch (_) {}
+    </script>
   </head>
   <body>
-    <!-- Intro Preloader -->
-    <div class="loader" id="introLoader" aria-hidden="true">
-      <div class="loader__pills">
-        <span class="loader__pill" style="--pill-c: #22304a; --dir: -1">Web Developer</span>
-        <span class="loader__pill" style="--pill-c: #4a3540; --dir: 1">App Developer</span>
-        <span class="loader__pill" style="--pill-c: #7a8670; --dir: -1">C++ Developer</span>
-        <span class="loader__pill" style="--pill-c: #a4552c; --dir: 1">Graphic Designer</span>
-      </div>
-      <div class="loader__meta">
-        <span>OPENING UP THE WORK</span>
-        <span id="loaderCount">000</span>
+    <!-- Welcome Entry -->
+    <div class="welcome" id="introLoader" aria-hidden="true">
+      <div class="welcome__inner">
+        <span class="welcome__eyebrow">AYYAN AMIR · PORTFOLIO</span>
+        <div class="welcome__title-mask">
+          <span class="welcome__title">Welcome.</span>
+        </div>
+        <div class="welcome__line" aria-hidden="true"></div>
+        <span class="welcome__sub">AI · Web · App · C++ · Design</span>
       </div>
     </div>
 
@@ -36,6 +42,7 @@
       <div class="shell hdr__in">
         <nav class="nav" aria-label="Primary navigation">
           <a href="#home" class="nav__link is-active" data-nav="home"><span>Home</span></a>
+          <a href="#works" class="nav__link" data-nav="skills"><span>Skills</span></a>
           <a href="#stack" class="nav__link" data-nav="stack"><span>Tools</span></a>
           <a href="#about" class="nav__link" data-nav="story"><span>My timeline</span></a>
           <a href="#contact" class="nav__link" data-nav="contact"><span>Contact</span></a>
@@ -294,7 +301,11 @@
 
           <div class="story__line">
             <div class="story__rail" aria-hidden="true">
-              <div class="story__tail" id="storyTail"></div>
+              <div class="story__rail-clip">
+                <div class="story__tail-anchor">
+                  <div class="story__tail-up"></div>
+                </div>
+              </div>
               <div class="story__dot" id="storyDot"></div>
             </div>
 

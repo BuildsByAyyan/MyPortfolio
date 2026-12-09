@@ -11,7 +11,6 @@
      ------------------------------------------------------------------------ */
   const htmlEl = document.documentElement;
   const introLoader = document.getElementById("introLoader");
-  const loaderCount = document.getElementById("loaderCount");
 
   const siteHeader = document.getElementById("siteHeader");
 
@@ -60,7 +59,6 @@
   const storyDialSvg = document.getElementById("storyDialSvg");
   const storyCounter = document.getElementById("storyCounter");
   const storyBarFill = document.getElementById("storyBarFill");
-  const storyTail = document.getElementById("storyTail");
   const storyChapters = document.getElementById("storyChapters");
   const bioNoteEyebrow = document.getElementById("bioNoteEyebrow");
   const bioNoteText = document.getElementById("bioNoteText");
@@ -101,7 +99,7 @@
   const prefersReduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ------------------------------------------------------------------------
-     1. Intro Preloader
+     1. Theme-Matched Welcome Entry
      ------------------------------------------------------------------------ */
   function initLoader() {
     if (!introLoader) return;
@@ -110,19 +108,13 @@
       return;
     }
 
-    let pct = 0;
-    const stepTimer = window.setInterval(() => {
-      pct = Math.min(100, pct + 8);
-      if (loaderCount) loaderCount.textContent = String(pct).padStart(3, "0");
-      if (pct >= 100) {
-        window.clearInterval(stepTimer);
-        introLoader.classList.add("is-fanning");
-        window.setTimeout(() => {
-          introLoader.classList.add("is-done");
-          window.setTimeout(() => introLoader.remove(), 700);
-        }, 280);
-      }
-    }, 36);
+    window.setTimeout(() => {
+      introLoader.classList.add("is-leaving");
+      window.setTimeout(() => {
+        introLoader.classList.add("is-done");
+        window.setTimeout(() => introLoader.remove(), 650);
+      }, 240);
+    }, 760);
   }
 
   /* ------------------------------------------------------------------------
@@ -1047,9 +1039,6 @@
 
     activateChapter(0);
 
-    const storyRail = storyTail.parentElement;
-    const storyDot = document.getElementById("storyDot");
-
     let scrollTicking = false;
     function syncTimelineScroll() {
       scrollTicking = false;
@@ -1069,18 +1058,6 @@
       });
 
       activateChapter(bestIdx);
-
-      // Lock rail fill end cleanly to the exact center of the sticky dot
-      if (storyRail && storyDot) {
-        const railRect = storyRail.getBoundingClientRect();
-        const dotRect = storyDot.getBoundingClientRect();
-        const dotCenterY = dotRect.top + dotRect.height * 0.5;
-        const pct = Math.max(
-          0,
-          Math.min(1, (dotCenterY - railRect.top) / Math.max(1, railRect.height))
-        );
-        storyTail.style.transform = `scaleY(${pct.toFixed(4)})`;
-      }
     }
 
     syncTimelineScroll();
@@ -1256,7 +1233,7 @@
       setActiveNav({ navKey: "contact" });
       document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
     } else if (hash === "#works") {
-      setActiveNav({ navKey: "home" });
+      setActiveNav({ navKey: "skills" });
       document.getElementById("works")?.scrollIntoView({ behavior: "smooth" });
     } else {
       setActiveNav({ navKey: "home" });

@@ -177,60 +177,110 @@ button {
 }
 
 /* ==========================================================================
-   Intro Preloader
+   Theme-Matched Welcome Entry (.welcome)
    ========================================================================== */
-.loader {
+.welcome {
   position: fixed;
   inset: 0;
   z-index: 120;
-  background: #0d0c0c;
-  color: #e8e4e0;
+  background: radial-gradient(120% 90% at 50% 35%, var(--panel) 0%, var(--background) 60%, var(--surface) 100%);
+  color: var(--foreground);
   display: grid;
   place-items: center;
   padding: 2rem;
-  transition: transform 0.65s var(--e-soft), opacity 0.45s ease;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.18);
+  transition: transform 0.62s var(--e-soft), border-radius 0.55s ease, opacity 0.38s ease;
 }
 
-.loader.is-done {
-  transform: translateY(-100%);
-  opacity: 0;
+.welcome.is-done {
+  transform: translateY(-104%);
+  border-radius: 0 0 2rem 2rem;
   pointer-events: none;
 }
 
-.loader__pills {
+.welcome__inner {
   display: grid;
-  gap: 0.65rem;
   justify-items: center;
+  text-align: center;
+  gap: 0.9rem;
+  transition: transform 0.38s var(--e-soft), opacity 0.32s ease;
 }
 
-.loader__pill {
-  display: inline-block;
-  padding: 0.55rem 1.35rem;
-  border-radius: 999px;
-  background: var(--pill-c);
-  color: #f5f2ee;
-  font-size: 0.95rem;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  transition: transform 0.65s var(--e-soft), opacity 0.45s ease;
-}
-
-.loader.is-fanning .loader__pill {
-  transform: translateX(calc(var(--dir) * 115vw));
+.welcome.is-leaving .welcome__inner {
+  transform: translateY(-18px);
   opacity: 0;
 }
 
-.loader__meta {
-  position: fixed;
-  bottom: 2rem;
-  left: 2.5rem;
-  right: 2.5rem;
-  display: flex;
-  justify-content: space-between;
+.welcome__eyebrow {
   font-family: var(--font-mono);
   font-size: 0.72rem;
-  letter-spacing: 0.1em;
-  color: rgba(232, 228, 224, 0.68);
+  letter-spacing: 0.14em;
+  color: var(--muted);
+  animation: welcomeFadeUp 0.5s var(--e-soft) both;
+}
+
+.welcome__title-mask {
+  overflow: hidden;
+}
+
+.welcome__title {
+  display: block;
+  font-size: clamp(2.8rem, 7vw, 5.75rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+  animation: welcomeSlideUp 0.62s var(--e-spring) 0.08s both;
+}
+
+.welcome__line {
+  width: min(14rem, 48vw);
+  height: 1.5px;
+  background: var(--line);
+  position: relative;
+  overflow: hidden;
+}
+
+.welcome__line::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--foreground);
+  transform-origin: left center;
+  animation: welcomeLineGrow 0.68s var(--e-soft) 0.12s both;
+}
+
+.welcome__sub {
+  font-size: 0.88rem;
+  color: rgba(var(--fg-rgb), 0.68);
+  letter-spacing: 0.02em;
+  animation: welcomeFadeUp 0.55s var(--e-soft) 0.2s both;
+}
+
+@keyframes welcomeSlideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(105%);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes welcomeFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes welcomeLineGrow {
+  0% { transform: scaleX(0); }
+  100% { transform: scaleX(1); }
 }
 
 /* ==========================================================================
@@ -377,12 +427,12 @@ button {
     padding-right: 3.5rem;
   }
   .nav {
-    width: calc(100% - 3.2rem);
+    width: calc(100% - 2.9rem);
     justify-content: space-between;
-    gap: 0.5rem;
+    gap: 0.35rem;
   }
   .nav__link {
-    font-size: 0.8rem;
+    font-size: 0.74rem;
   }
   .ability-chip {
     padding: 0.42rem 0.8rem;
@@ -1935,16 +1985,27 @@ html[data-mode="dark"] .story__amb::after {
   background: var(--line);
 }
 
-.story__tail {
+.story__rail-clip {
   position: absolute;
-  top: 0;
+  inset: 0;
+  overflow: clip;
+  pointer-events: none;
+}
+
+.story__tail-anchor {
+  position: sticky;
+  top: 50vh;
+  width: 2px;
+  height: 0;
+}
+
+.story__tail-up {
+  position: absolute;
+  bottom: 0;
   left: 0;
-  width: 100%;
-  height: 100%;
+  width: 2px;
+  height: 4000px;
   background: var(--foreground);
-  transform-origin: top center;
-  transform: scaleY(0);
-  will-change: transform;
 }
 
 .story__dot {
@@ -1953,9 +2014,11 @@ html[data-mode="dark"] .story__amb::after {
   left: 50%;
   width: 0.75rem;
   height: 0.75rem;
-  margin-left: -0.32rem;
+  margin-left: 0;
+  transform: translate(-50%, -50%);
   border-radius: 50%;
   background: var(--foreground);
+  z-index: 2;
   transition: background-color 0.3s ease, box-shadow 0.3s ease;
 }
 
@@ -2964,7 +3027,11 @@ html[data-mode="dark"] .story__amb::after {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .loader,
+  .welcome,
+  .welcome__eyebrow,
+  .welcome__title,
+  .welcome__line::after,
+  .welcome__sub,
   .paint,
   .scroll-arrow,
   .cal.is-flipping .cal__leaf,
