@@ -492,8 +492,17 @@
     dinfo.hidden = true;
   }
 
+  function clearDoorHover() {
+    doorsSection.classList.remove("focus");
+    doorsRow.querySelectorAll(".unit").forEach((el) => el.classList.remove("on"));
+    hideDoorInfo();
+    doorCursor.classList.remove("is-visible");
+  }
+
   function initDoors() {
     doorsRow.innerHTML = "";
+    let lastPointerX = -1;
+    let lastPointerY = -1;
 
     DATA.doors.forEach((door, idx) => {
       const unit = document.createElement("div");
@@ -536,10 +545,7 @@
 
       const onLeave = () => {
         if (isDoorTransitioning) return;
-        doorsSection.classList.remove("focus");
-        unit.classList.remove("on");
-        hideDoorInfo();
-        doorCursor.classList.remove("is-visible");
+        clearDoorHover();
       };
 
       unit.addEventListener("mouseenter", onEnter);
@@ -553,14 +559,50 @@
       doorsRow.appendChild(unit);
     });
 
-    doorsRow.addEventListener("pointermove", (e) => {
-      doorCursor.style.left = `${e.clientX}px`;
-      doorCursor.style.top = `${e.clientY}px`;
-    });
+    window.addEventListener(
+      "pointermove",
+      (e) => {
+        lastPointerX = e.clientX;
+        lastPointerY = e.clientY;
+        if (isDoorTransitioning) return;
+        const inDoorway = e.target instanceof Element && e.target.closest(".doorway");
+        if (inDoorway) {
+          doorCursor.style.left = `${e.clientX}px`;
+          doorCursor.style.top = `${e.clientY}px`;
+        } else if (
+          doorCursor.classList.contains("is-visible") ||
+          doorsSection.classList.contains("focus")
+        ) {
+          clearDoorHover();
+        }
+      },
+      { passive: true }
+    );
 
-    doorsRow.addEventListener("pointerleave", () => {
-      doorCursor.classList.remove("is-visible");
-    });
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (isDoorTransitioning) return;
+        if (
+          !doorCursor.classList.contains("is-visible") &&
+          !doorsSection.classList.contains("focus")
+        ) {
+          return;
+        }
+        if (lastPointerX < 0 || lastPointerY < 0) {
+          clearDoorHover();
+          return;
+        }
+        const hit = document.elementFromPoint(lastPointerX, lastPointerY);
+        if (!hit || !hit.closest(".doorway")) {
+          clearDoorHover();
+        }
+      },
+      { passive: true }
+    );
+
+    window.addEventListener("blur", clearDoorHover);
+    document.addEventListener("mouseleave", clearDoorHover);
   }
 
   function renderProjectsOrBlank(door) {
