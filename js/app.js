@@ -1039,6 +1039,9 @@
 
     activateChapter(0);
 
+    const storyRail = storyTail.parentElement;
+    const storyDot = document.getElementById("storyDot");
+
     let scrollTicking = false;
     function syncTimelineScroll() {
       scrollTicking = false;
@@ -1059,12 +1062,21 @@
 
       activateChapter(bestIdx);
 
-      // 60fps GPU-composited rail progress tail
-      const lineRect = storyChapters.getBoundingClientRect();
-      const mid = window.innerHeight * 0.5;
-      const pct = Math.max(0, Math.min(1, (mid - lineRect.top) / Math.max(1, lineRect.height)));
-      storyTail.style.transform = `scaleY(${pct.toFixed(4)})`;
+      // Lock rail fill end cleanly to the exact center of the sticky dot
+      if (storyRail && storyDot) {
+        const railRect = storyRail.getBoundingClientRect();
+        const dotRect = storyDot.getBoundingClientRect();
+        const dotCenterY = dotRect.top + dotRect.height * 0.5;
+        const pct = Math.max(
+          0,
+          Math.min(1, (dotCenterY - railRect.top) / Math.max(1, railRect.height))
+        );
+        storyTail.style.transform = `scaleY(${pct.toFixed(4)})`;
+      }
     }
+
+    syncTimelineScroll();
+    window.addEventListener("resize", syncTimelineScroll);
 
     window.addEventListener(
       "scroll",
