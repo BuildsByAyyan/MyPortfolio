@@ -122,10 +122,55 @@
   }
 
   /* ------------------------------------------------------------------------
-     2. Fixed Auto-Hiding Header
+     2. Fixed Auto-Hiding Header + Active Section Scrollspy
      ------------------------------------------------------------------------ */
+  let navSpyLockUntil = 0;
+
+  function syncActiveNavFromScroll() {
+    if (!disciplineView.hidden || performance.now() < navSpyLockUntil) return;
+    const y = window.scrollY;
+    if (y < 140) {
+      setActiveNav({ navKey: "home" });
+      if (window.location.hash && window.location.hash !== "#home" && !window.location.hash.startsWith("#door/")) {
+        history.replaceState(null, "", "#home");
+      }
+      return;
+    }
+
+    if (window.innerHeight + y >= document.documentElement.scrollHeight - 48) {
+      setActiveNav({ navKey: "contact" });
+      return;
+    }
+
+    const sections = [
+      { id: "contact", key: "contact" },
+      { id: "about", key: "story" },
+      { id: "stack", key: "stack" },
+      { id: "works", key: "skills" },
+      { id: "home", key: "home" },
+    ];
+    const threshold = window.innerHeight * 0.35;
+    let matchedKey = "home";
+    for (const sec of sections) {
+      const el = document.getElementById(sec.id);
+      if (el && el.getBoundingClientRect().top <= threshold) {
+        matchedKey = sec.key;
+        break;
+      }
+    }
+    setActiveNav({ navKey: matchedKey });
+  }
+
   function initHeader() {
     let lastY = window.scrollY;
+    let spyQueued = false;
+
+    const unlockSpy = () => {
+      navSpyLockUntil = 0;
+    };
+    window.addEventListener("wheel", unlockSpy, { passive: true });
+    window.addEventListener("touchstart", unlockSpy, { passive: true });
+
     window.addEventListener(
       "scroll",
       () => {
@@ -134,6 +179,14 @@
         const goingDown = y > lastY && y > 180;
         siteHeader.classList.toggle("away", goingDown);
         lastY = y;
+
+        if (!spyQueued) {
+          spyQueued = true;
+          window.requestAnimationFrame(() => {
+            spyQueued = false;
+            syncActiveNavFromScroll();
+          });
+        }
       },
       { passive: true }
     );
@@ -407,7 +460,12 @@
       document.body.style.overflow = "";
     };
 
-    openHoloBtn.addEventListener("click", open);
+    document.querySelectorAll("#openHoloBtn, [data-open-holo]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        if (e.detail > 0) btn.blur();
+        open();
+      });
+    });
     closeHoloBtn.addEventListener("click", close);
     holoModal.addEventListener("click", (e) => {
       if (e.target === holoModal || e.target === hcStage) close();
@@ -462,7 +520,12 @@
       document.body.style.overflow = "";
     };
 
-    openResumeBtn.addEventListener("click", open);
+    document.querySelectorAll("#openResumeBtn, [data-open-resume]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        if (e.detail > 0) btn.blur();
+        open();
+      });
+    });
     closeResumeModal.addEventListener("click", close);
     resumeModal.addEventListener("click", (e) => {
       if (e.target === resumeModal) close();
@@ -871,7 +934,19 @@
       toolTray.querySelectorAll(".tool-token").forEach((el) => el.classList.remove("is-active"));
     }
 
+    function blurInactiveWorkbenchFocus(nextBtn) {
+      const activeEl = document.activeElement;
+      if (
+        activeEl &&
+        activeEl !== nextBtn &&
+        (activeEl.classList.contains("keycap-btn") || activeEl.classList.contains("tool-token"))
+      ) {
+        activeEl.blur();
+      }
+    }
+
     function selectLanguage(lang, btn) {
+      blurInactiveWorkbenchFocus(btn);
       clearSelection();
       btn.classList.add("is-active", "is-pressed");
       playMechanicalClick();
@@ -880,6 +955,7 @@
     }
 
     function selectTool(tool, btn) {
+      blurInactiveWorkbenchFocus(btn);
       clearSelection();
       btn.classList.add("is-active");
       playMechanicalClick();
@@ -902,7 +978,10 @@
         </span>
         <span class="keycap-legend">${lang.label}</span>
       `;
-      btn.addEventListener("click", () => selectLanguage(lang, btn));
+      btn.addEventListener("click", (e) => {
+        if (e.detail > 0) btn.blur();
+        selectLanguage(lang, btn);
+      });
       keycapDeck.appendChild(btn);
       keyMap.set(lang.hotkey, { lang, btn });
     });
@@ -922,7 +1001,10 @@
           <span class="tool-token-role">${tool.role}</span>
         </span>
       `;
-      btn.addEventListener("click", () => selectTool(tool, btn));
+      btn.addEventListener("click", (e) => {
+        if (e.detail > 0) btn.blur();
+        selectTool(tool, btn);
+      });
       toolTray.appendChild(btn);
     });
 
@@ -1216,7 +1298,14 @@
     const circumference = 2 * Math.PI * 21;
     const footerEl = document.querySelector(".sf");
 
-    const scrollTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
+    const scrollTop = () => {
+      navSpyLockUntil = performance.now() + 800;
+      setActiveNav({ navKey: "home" });
+      if (window.location.hash !== "#home") {
+        history.replaceState(null, "", "#home");
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
     toTopBtn.addEventListener("click", scrollTop);
     footerTopBtn?.addEventListener("click", scrollTop);
 
@@ -1260,18 +1349,23 @@
     if (!disciplineView.hidden) closeDiscipline(false);
 
     if (hash === "#stack") {
+      navSpyLockUntil = performance.now() + 800;
       setActiveNav({ navKey: "stack" });
       document.getElementById("stack")?.scrollIntoView({ behavior: "smooth" });
     } else if (hash === "#about") {
+      navSpyLockUntil = performance.now() + 800;
       setActiveNav({ navKey: "story" });
       document.getElementById("about")?.scrollIntoView({ behavior: "smooth" });
     } else if (hash === "#contact") {
+      navSpyLockUntil = performance.now() + 800;
       setActiveNav({ navKey: "contact" });
       document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
     } else if (hash === "#works") {
+      navSpyLockUntil = performance.now() + 800;
       setActiveNav({ navKey: "skills" });
       document.getElementById("works")?.scrollIntoView({ behavior: "smooth" });
     } else {
+      navSpyLockUntil = performance.now() + 800;
       setActiveNav({ navKey: "home" });
       if (hash === "#home" && window.scrollY > 20) {
         window.scrollTo({ top: 0, behavior: "smooth" });
