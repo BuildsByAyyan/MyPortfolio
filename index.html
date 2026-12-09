@@ -36,12 +36,8 @@
       <div class="shell hdr__in">
         <nav class="nav" aria-label="Primary navigation">
           <a href="#home" class="nav__link is-active" data-nav="home"><span>Home</span></a>
-          <a href="#door/web-development" class="nav__link" data-door="web-development"><span>Web Development</span></a>
-          <a href="#door/app-development" class="nav__link" data-door="app-development"><span>App Development</span></a>
-          <a href="#door/cpp-development" class="nav__link" data-door="cpp-development"><span>C++ Development</span></a>
-          <a href="#door/graphic-design" class="nav__link" data-door="graphic-design"><span>Graphic Design</span></a>
           <a href="#stack" class="nav__link" data-nav="stack"><span>Tools</span></a>
-          <a href="#about" class="nav__link" data-nav="story"><span>My story</span></a>
+          <a href="#about" class="nav__link" data-nav="story"><span>My timeline</span></a>
           <a href="#contact" class="nav__link" data-nav="contact"><span>Contact</span></a>
         </nav>
 
@@ -52,35 +48,9 @@
             <span class="clock__sep" aria-hidden="true">·</span>
             <span class="clock__date" id="liveDate">--</span>
           </div>
-          <button
-            class="menu-btn chip"
-            id="menuBtn"
-            type="button"
-            aria-label="Open menu"
-            aria-expanded="false"
-          >
-            MENU
-          </button>
         </div>
       </div>
     </header>
-
-    <!-- Fullscreen Mobile Navigation -->
-    <div class="navm" id="mobileNav" hidden>
-      <button class="navm__close chip" id="mobileNavClose" type="button" aria-label="Close menu">
-        CLOSE ×
-      </button>
-      <nav class="navm__links" aria-label="Mobile navigation">
-        <a href="#home" data-nav="home">Home</a>
-        <a href="#door/web-development" data-door="web-development">Web Development</a>
-        <a href="#door/app-development" data-door="app-development">App Development</a>
-        <a href="#door/cpp-development" data-door="cpp-development">C++ Development</a>
-        <a href="#door/graphic-design" data-door="graphic-design">Graphic Design</a>
-        <a href="#stack" data-nav="stack">Tools</a>
-        <a href="#about" data-nav="story">My story</a>
-        <a href="#contact" data-nav="contact">Contact</a>
-      </nav>
-    </div>
 
     <!-- Canvas Hanging Pull-Cord Light / Dark Switch -->
     <div class="cord" id="cordWrap">
@@ -160,12 +130,12 @@
                   </svg>
                 </span>
               </button>
-              <a href="#works" class="pill pill--outline">See my work</a>
+              <button class="pill pill--outline" id="openHoloBtn" type="button">My ability card</button>
             </div>
           </div>
         </div>
 
-        <!-- Cutout Portrait + Floating Ability Card Pill -->
+        <!-- Cutout Portrait -->
         <div class="fig">
           <img
             id="heroPortrait"
@@ -173,9 +143,6 @@
             alt="Portrait of Ayyan Amir"
             class="fig__img"
           />
-          <button class="fig__card" id="openHoloBtn" type="button">
-            <span>My ability card</span>
-          </button>
         </div>
 
         <!-- Bottom 3-Column Hairline Bar -->
@@ -303,7 +270,7 @@
             <div class="story__clock-in">
               <p class="eyebrow">
                 <span class="eyebrow__dot" aria-hidden="true"></span>
-                <span>My story</span>
+                <span>My timeline</span>
               </p>
               <h2 class="story__heading">Let's go back in time.</h2>
 
@@ -395,7 +362,7 @@
                 <h3>Navigate</h3>
                 <a href="#home">Home</a>
                 <a href="#stack">Tools on my desk</a>
-                <a href="#about">My story</a>
+                <a href="#about">My timeline</a>
                 <button type="button" class="sf__link-btn" data-open-contact>Contact</button>
               </div>
 
@@ -575,7 +542,6 @@
       <div class="portal-backdrop"></div>
       <div class="portal-arch" id="portalArch">
         <span class="portal-glow-core"></span>
-        <span class="portal-label" id="portalLabel">Entering</span>
       </div>
     </div>
 

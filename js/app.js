@@ -16,9 +16,6 @@
   const siteHeader = document.getElementById("siteHeader");
   const liveTime = document.getElementById("liveTime");
   const liveDate = document.getElementById("liveDate");
-  const menuBtn = document.getElementById("menuBtn");
-  const mobileNav = document.getElementById("mobileNav");
-  const mobileNavClose = document.getElementById("mobileNavClose");
 
   const cordWrap = document.getElementById("cordWrap");
   const cordCv = document.getElementById("cordCv");
@@ -102,7 +99,6 @@
   const footerTopBtn = document.getElementById("footerTopBtn");
 
   const doorPortalOverlay = document.getElementById("doorPortalOverlay");
-  const portalLabel = document.getElementById("portalLabel");
 
   const prefersReduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -147,24 +143,6 @@
       },
       { passive: true }
     );
-
-    const openMenu = () => {
-      mobileNav.hidden = false;
-      menuBtn.setAttribute("aria-expanded", "true");
-      document.body.style.overflow = "hidden";
-    };
-
-    const closeMenu = () => {
-      mobileNav.hidden = true;
-      menuBtn.setAttribute("aria-expanded", "false");
-      document.body.style.overflow = "";
-    };
-
-    menuBtn.addEventListener("click", openMenu);
-    mobileNavClose.addEventListener("click", closeMenu);
-    mobileNav.addEventListener("click", (e) => {
-      if (e.target.closest("a")) closeMenu();
-    });
   }
 
   function initClock() {
@@ -405,7 +383,6 @@
       const counter = `${String(idx + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
       calTitle.textContent = label;
       calIdx.textContent = counter;
-      calBody.style.setProperty("--cal-w", calcCalWidth(label));
     };
 
     setSurface(0);
@@ -427,7 +404,6 @@
 
       calTitle.textContent = nextLabel;
       calIdx.textContent = nextCounter;
-      calBody.style.setProperty("--cal-w", calcCalWidth(nextLabel));
 
       cal.classList.remove("is-flipping");
       void cal.offsetWidth;
@@ -437,7 +413,7 @@
         roleIndex = nextIdx;
         cal.classList.remove("is-flipping");
         calFlipping = false;
-      }, 560);
+      }, 420);
     }
 
     window.setInterval(flipNext, 2700);
@@ -736,7 +712,6 @@
     doorPortalOverlay.style.setProperty("--portal-w", `${Math.max(160, rect.width)}px`);
     doorPortalOverlay.style.setProperty("--portal-h", `${Math.max(300, rect.height)}px`);
     doorPortalOverlay.style.setProperty("--portal-color", door.color);
-    portalLabel.textContent = door.title;
 
     if (unitEl) {
       doorsSection.classList.add("is-entering");
@@ -1064,31 +1039,40 @@
 
     activateChapter(0);
 
+    let scrollTicking = false;
+    function syncTimelineScroll() {
+      scrollTicking = false;
+      if (homeView.hidden) return;
+      const anchorY = window.innerHeight * 0.44;
+      let bestIdx = 0;
+      let bestDist = Infinity;
+
+      chapters.forEach((el, idx) => {
+        const rect = el.getBoundingClientRect();
+        const center = rect.top + rect.height * 0.35;
+        const dist = Math.abs(center - anchorY);
+        if (dist < bestDist) {
+          bestDist = dist;
+          bestIdx = idx;
+        }
+      });
+
+      activateChapter(bestIdx);
+
+      // 60fps GPU-composited rail progress tail
+      const lineRect = storyChapters.getBoundingClientRect();
+      const mid = window.innerHeight * 0.5;
+      const pct = Math.max(0, Math.min(1, (mid - lineRect.top) / Math.max(1, lineRect.height)));
+      storyTail.style.transform = `scaleY(${pct.toFixed(4)})`;
+    }
+
     window.addEventListener(
       "scroll",
       () => {
-        if (homeView.hidden) return;
-        const anchorY = window.innerHeight * 0.44;
-        let bestIdx = 0;
-        let bestDist = Infinity;
-
-        chapters.forEach((el, idx) => {
-          const rect = el.getBoundingClientRect();
-          const center = rect.top + rect.height * 0.35;
-          const dist = Math.abs(center - anchorY);
-          if (dist < bestDist) {
-            bestDist = dist;
-            bestIdx = idx;
-          }
-        });
-
-        activateChapter(bestIdx);
-
-        // Rail progress tail
-        const lineRect = storyChapters.getBoundingClientRect();
-        const mid = window.innerHeight * 0.5;
-        const pct = Math.max(0, Math.min(1, (mid - lineRect.top) / Math.max(1, lineRect.height)));
-        storyTail.style.height = `${(pct * 100).toFixed(1)}%`;
+        if (!scrollTicking) {
+          scrollTicking = true;
+          window.requestAnimationFrame(syncTimelineScroll);
+        }
       },
       { passive: true }
     );
@@ -1267,11 +1251,6 @@
         const slug = link.dataset.door;
         if (!slug) return;
         e.preventDefault();
-        if (!mobileNav.hidden) {
-          mobileNav.hidden = true;
-          menuBtn.setAttribute("aria-expanded", "false");
-          document.body.style.overflow = "";
-        }
         if (!disciplineView.hidden) {
           openDiscipline(slug, true);
           suppressHashRoute = true;
