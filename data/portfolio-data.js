@@ -6,14 +6,14 @@
  * Each project supports:
  * {
  *   id: "unique-slug",
- *   type: "WEBSITE BUILD",          // Micro uppercase label
- *   subtitle: "Personal project",   // Short secondary label
+ *   type: "WEBSITE BUILD",
+ *   subtitle: "Personal project",
  *   title: "Project Title",
  *   description: "1–2 sentence summary of what it does and why you built it.",
  *   tags: ["HTML/CSS", "JavaScript", "AI"],
- *   liveUrl: "https://...",         // Optional live link
- *   repoUrl: "https://github.com/BuildsByAyyan/...", // Optional GitHub link
- *   image: "./assets/project-preview.png" // Optional screenshot for the iMac mockup
+ *   liveUrl: "https://...",
+ *   repoUrl: "https://github.com/BuildsByAyyan/...",
+ *   image: "./assets/project-preview.png"
  * }
  */
 window.PORTFOLIO_DATA = {
@@ -55,11 +55,12 @@ window.PORTFOLIO_DATA = {
     {
       slug: "web-development",
       title: "Web Development",
-      color: "#2B5082",
-      colorDark: "#1E3A61",
+      plateLabel: "WEB DEVELOPER",
+      color: "#22304a",
+      colorDark: "#1c2840",
       tagline: "Responsive, fast websites built from layout to live launch.",
       pageSubtitle:
-        "From structured layouts and interactive front-ends to clean deployment on the web.",
+        "From structured semantic markup and interactive front-ends to clean deployment.",
       deliverables: [
         "Discovery & page structure",
         "Responsive UI & visual design",
@@ -72,8 +73,9 @@ window.PORTFOLIO_DATA = {
     {
       slug: "app-development",
       title: "App Development",
-      color: "#534B5E",
-      colorDark: "#3B3544",
+      plateLabel: "APP DEVELOPER",
+      color: "#4a3540",
+      colorDark: "#3f2d37",
       tagline: "Clean, practical applications built around real user workflows.",
       pageSubtitle:
         "Thoughtful interfaces, reliable logic, and smooth everyday usability.",
@@ -89,8 +91,9 @@ window.PORTFOLIO_DATA = {
     {
       slug: "cpp-development",
       title: "C++ Development",
-      color: "#7C9A76",
-      colorDark: "#5A7455",
+      plateLabel: "C++ DEVELOPER",
+      color: "#7a8670",
+      colorDark: "#66705d",
       tagline: "Structured, performance-minded C++ and object-oriented systems.",
       pageSubtitle:
         "Problem-solving grounded in clean object-oriented design, labs, and logic.",
@@ -106,8 +109,9 @@ window.PORTFOLIO_DATA = {
     {
       slug: "graphic-design",
       title: "Graphic Design",
-      color: "#B86631",
-      colorDark: "#8D4C22",
+      plateLabel: "GRAPHIC DESIGNER",
+      color: "#a4552c",
+      colorDark: "#8c4826",
       tagline: "Sharp visual assets, presentations, and brand graphics that communicate clearly.",
       pageSubtitle:
         "Turning technical ideas and brand stories into crisp, easy-to-follow visuals.",
@@ -126,51 +130,61 @@ window.PORTFOLIO_DATA = {
     {
       year: "2026",
       dateRange: "AUG 2026 – NOW",
+      isNow: true,
+      glowRgb: "122, 134, 112",
+      glowRgbAlt: "34, 48, 74",
       title: "BS Artificial Intelligence",
       org: "FAST NUCES, Chiniot-Faisalabad Campus",
-      summary:
-        "Started my degree in Artificial Intelligence—the first place where my interest in computers found a clear direction. Currently sharpening object-oriented programming in labs and exploring how AI is applied in real projects.",
-      highlights: [
-        "Object-Oriented Programming",
-        "C++ Labs",
-        "Applied AI Foundations",
+      bullets: [
+        "Started my Artificial Intelligence degree—the first place where my interest in computers found a clear direction.",
+        "Sharpening object-oriented programming in C++ labs and turning coursework into practical experiments.",
+        "Exploring how machine learning and intelligent systems connect to real-world workflows.",
       ],
     },
     {
       year: "2026",
       dateRange: "FALL 2026",
+      isNow: false,
+      glowRgb: "164, 85, 44",
+      glowRgbAlt: "74, 53, 64",
       title: "AI, Cloud & VR Research Presentations",
       org: "FAST NUCES · ICT & Academic Projects",
-      summary:
-        "Wrote a technical report on how AI is used in games, built a clear presentation explaining how cloud storage works for everyday audiences, and presented a research paper on virtual dream reliving examining the overlap of AI, VR, and human behavior.",
-      highlights: [
-        "AI in Games Report",
-        "Cloud Storage Explainer",
-        "Virtual Dream Reliving Paper",
+      bullets: [
+        "Wrote a technical report examining how Artificial Intelligence powers modern games.",
+        "Built a clear visual presentation explaining how cloud storage works for non-technical audiences.",
+        "Presented a research paper on virtual dream reliving—my first look at how AI, VR, and human behavior overlap.",
       ],
     },
     {
       year: "2024",
       dateRange: "2024 – 2026",
+      isNow: false,
+      glowRgb: "34, 48, 74",
+      glowRgbAlt: "122, 134, 112",
       title: "Intermediate in Computer Science (ICS)",
       org: "KIPS College · A+ Grade",
-      summary:
-        "Finished with an A+ grade. Deepened my programming fundamentals and learned through group assignments that clearly explaining an idea to a teammate is often harder—and just as important—as having it.",
-      highlights: ["A+ Grade", "Team Communication", "Problem Solving"],
+      bullets: [
+        "Completed intermediate studies in Computer Science with an A+ grade.",
+        "Learned through group assignments that explaining an idea clearly to a teammate is often harder—and just as important—as having it.",
+      ],
     },
     {
       year: "2022",
       dateRange: "2022 – 2024",
+      isNow: false,
+      glowRgb: "74, 53, 64",
+      glowRgbAlt: "164, 85, 44",
       title: "Matriculation in Computer Science",
       org: "The Educators · A+ Grade",
-      summary:
-        "Finished with an A+ grade. This is where my curiosity for computing started—writing my first programs and discovering how much I enjoy working through a problem until it finally runs.",
-      highlights: ["A+ Grade", "First Programs", "Debugging Mindset"],
+      bullets: [
+        "Finished matriculation in Computer Science with an A+ grade.",
+        "Wrote my very first programs and discovered how much I enjoy working through a stubborn bug until it finally runs.",
+      ],
     },
   ],
 
   bioNote: {
-    eyebrow: "Where I am right now",
+    eyebrow: "WHERE I AM RIGHT NOW",
     text: "I'm still early, and I'd rather say so than pretend otherwise. What I can offer right now is steady practice, comfort with Microsoft Office and Excel, and a habit of turning technical topics into something other people can follow. What I want next is to build real projects, learn machine learning properly, and find people to build them with.",
   },
 
@@ -191,10 +205,10 @@ window.PORTFOLIO_DATA = {
         id: "css",
         label: "CSS",
         hotkey: "2",
-        accent: "#2B5082",
+        accent: "#22304a",
         category: "LANGUAGE · KEY [2]",
         summary:
-          "Responsive grid systems, custom variables, 3D tactile transforms, and smooth Light/Dark theming.",
+          "Responsive grid systems, container queries, 3D tactile transforms, and smooth Light/Dark theming.",
         snippet:
           ".keycap:active { transform: translateY(5px);\n  box-shadow: 0 2px 0 var(--keycap-skirt); }",
       },
@@ -202,7 +216,7 @@ window.PORTFOLIO_DATA = {
         id: "java",
         label: "JAVA",
         hotkey: "3",
-        accent: "#B86631",
+        accent: "#a4552c",
         category: "LANGUAGE · KEY [3]",
         summary:
           "Object-oriented class design, structured problem solving, and cross-platform application foundations.",
@@ -213,10 +227,10 @@ window.PORTFOLIO_DATA = {
         id: "python",
         label: "PYTHON",
         hotkey: "4",
-        accent: "#7C9A76",
+        accent: "#7a8670",
         category: "LANGUAGE · KEY [4]",
         summary:
-          "Scripting, automation, and the foundation for my BS Artificial Intelligence & machine learning path.",
+          "Scripting, automation, and the core foundation for my BS Artificial Intelligence & machine learning path.",
         snippet:
           "def learn_ai(practice: int) -> str:\n    return f\"building step {practice}\"",
       },
@@ -224,7 +238,7 @@ window.PORTFOLIO_DATA = {
         id: "c",
         label: "C",
         hotkey: "5",
-        accent: "#534B5E",
+        accent: "#4a3540",
         category: "LANGUAGE · KEY [5]",
         summary:
           "Low-level memory awareness, pointers, loops, and core algorithmic thinking from the ground up.",
@@ -235,7 +249,7 @@ window.PORTFOLIO_DATA = {
         id: "cpp",
         label: "C++",
         hotkey: "6",
-        accent: "#3B6A9C",
+        accent: "#22304a",
         category: "LANGUAGE · KEY [6]",
         summary:
           "Object-oriented programming labs at FAST NUCES—classes, encapsulation, and performance-minded code.",
@@ -259,7 +273,7 @@ window.PORTFOLIO_DATA = {
         id: "photoshop",
         label: "Photoshop",
         role: "Image Editing",
-        accent: "#2B5082",
+        accent: "#22304a",
         category: "APPLICATION · IMAGING",
         summary:
           "Portrait cutouts, compositing, typography treatments, and web-ready visual assets.",
@@ -273,7 +287,7 @@ window.PORTFOLIO_DATA = {
         accent: "#4E545C",
         category: "APPLICATION · VERSION CONTROL",
         summary:
-          "Version control, repositories, and shipping live static sites directly via GitHub Pages.",
+          "Version control, repositories, and shipping live static sites cleanly.",
         workflowNote: "github.com/BuildsByAyyan · Git & Pages",
         iconKey: "github",
         url: "https://github.com/BuildsByAyyan",
@@ -294,7 +308,7 @@ window.PORTFOLIO_DATA = {
         id: "office",
         label: "MS Office",
         role: "Docs & Slides",
-        accent: "#B85735",
+        accent: "#a4552c",
         category: "APPLICATION · PRODUCTIVITY",
         summary:
           "Structured academic reports, research summaries, and clear technical documentation.",
@@ -305,7 +319,7 @@ window.PORTFOLIO_DATA = {
         id: "excel",
         label: "Excel",
         role: "Data & Sheets",
-        accent: "#3D7A57",
+        accent: "#5A7455",
         category: "APPLICATION · ANALYTICS",
         summary:
           "Organizing datasets, formulas, tables, and structured calculations for everyday workflows.",

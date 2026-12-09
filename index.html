@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-mode="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Ayyan Amir — AI, Web, App, C++ &amp; Graphic Design Portfolio</title>
+    <title>Ayyan Amir — AI, Web, App, C++ &amp; Graphic Design</title>
     <meta
       name="description"
       content="Portfolio of Ayyan Amir — BS Artificial Intelligence student at FAST NUCES, Web Developer, App Developer, C++ Coder, and Graphic Designer based in Faisalabad, Pakistan."
@@ -11,205 +11,223 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Onest:wght@300;400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./css/styles.css" />
   </head>
   <body>
-    <!-- Ambient radial glow layer -->
-    <div class="ambient-layer" aria-hidden="true"></div>
+    <!-- Intro Preloader -->
+    <div class="loader" id="introLoader" aria-hidden="true">
+      <div class="loader__pills">
+        <span class="loader__pill" style="--pill-c: #22304a; --dir: -1">Web Developer</span>
+        <span class="loader__pill" style="--pill-c: #4a3540; --dir: 1">App Developer</span>
+        <span class="loader__pill" style="--pill-c: #7a8670; --dir: -1">C++ Developer</span>
+        <span class="loader__pill" style="--pill-c: #a4552c; --dir: 1">Graphic Designer</span>
+      </div>
+      <div class="loader__meta">
+        <span>OPENING UP THE WORK</span>
+        <span id="loaderCount">000</span>
+      </div>
+    </div>
 
-    <!-- Global Sticky Navigation -->
-    <header class="site-header" id="siteHeader">
-      <div class="header-inner">
-        <nav class="nav-links" aria-label="Primary navigation">
-          <a href="#home" class="nav-link is-active" data-nav="home">Home</a>
-          <a href="#door/web-development" class="nav-link" data-door="web-development">Web Development</a>
-          <a href="#door/app-development" class="nav-link" data-door="app-development">App Development</a>
-          <a href="#door/cpp-development" class="nav-link" data-door="cpp-development">C++ Development</a>
-          <a href="#door/graphic-design" class="nav-link" data-door="graphic-design">Graphic Design</a>
-          <a href="#stack" class="nav-link" data-nav="stack">Stack</a>
-          <a href="#my-story" class="nav-link" data-nav="story">My Story</a>
-          <a href="#contact" class="nav-link" data-nav="contact">Contact</a>
+    <!-- Global Fixed Top Header -->
+    <header class="hdr" id="siteHeader">
+      <div class="shell hdr__in">
+        <nav class="nav" aria-label="Primary navigation">
+          <a href="#home" class="nav__link is-active" data-nav="home"><span>Home</span></a>
+          <a href="#door/web-development" class="nav__link" data-door="web-development"><span>Web Development</span></a>
+          <a href="#door/app-development" class="nav__link" data-door="app-development"><span>App Development</span></a>
+          <a href="#door/cpp-development" class="nav__link" data-door="cpp-development"><span>C++ Development</span></a>
+          <a href="#door/graphic-design" class="nav__link" data-door="graphic-design"><span>Graphic Design</span></a>
+          <a href="#stack" class="nav__link" data-nav="stack"><span>Tools</span></a>
+          <a href="#about" class="nav__link" data-nav="story"><span>My story</span></a>
+          <a href="#contact" class="nav__link" data-nav="contact"><span>Contact</span></a>
         </nav>
 
-        <div class="header-right">
-          <div class="time-pill" id="timePill" title="Faisalabad local time">
-            <span class="time-dot" aria-hidden="true"></span>
-            <span id="liveClock">FAISALABAD · PKT</span>
+        <div class="hdr__right">
+          <div class="clock chip" id="clockChip" title="Faisalabad local time">
+            <span class="clock__lbl">Local time</span>
+            <strong class="clock__time" id="liveTime">--:--</strong>
+            <span class="clock__sep" aria-hidden="true">·</span>
+            <span class="clock__date" id="liveDate">--</span>
           </div>
           <button
-            class="mobile-menu-btn"
-            id="mobileMenuBtn"
+            class="menu-btn chip"
+            id="menuBtn"
             type="button"
-            aria-label="Toggle navigation menu"
+            aria-label="Open menu"
             aria-expanded="false"
           >
-            <span></span>
-            <span></span>
+            MENU
           </button>
         </div>
       </div>
-
-      <!-- Mobile drawer -->
-      <div class="mobile-nav" id="mobileNav" hidden>
-        <a href="#home" class="mobile-nav-link" data-nav="home">Home</a>
-        <a href="#door/web-development" class="mobile-nav-link" data-door="web-development">Web Development</a>
-        <a href="#door/app-development" class="mobile-nav-link" data-door="app-development">App Development</a>
-        <a href="#door/cpp-development" class="mobile-nav-link" data-door="cpp-development">C++ Development</a>
-        <a href="#door/graphic-design" class="mobile-nav-link" data-door="graphic-design">Graphic Design</a>
-        <a href="#stack" class="mobile-nav-link" data-nav="stack">Stack</a>
-        <a href="#my-story" class="mobile-nav-link" data-nav="story">My Story</a>
-        <a href="#contact" class="mobile-nav-link" data-nav="contact">Contact</a>
-      </div>
     </header>
 
-    <!-- Hanging Pull-Cord Theme Switch -->
-    <button
-      class="pull-cord"
-      id="pullCord"
-      type="button"
-      aria-label="Pull cord to toggle light and dark mode"
-      title="Pull to switch Light / Dark theme"
-    >
-      <span class="cord-socket" aria-hidden="true"></span>
-      <span class="cord-chain" aria-hidden="true">
-        <span class="cord-beads"></span>
-      </span>
-      <span class="cord-handle" aria-hidden="true">
-        <span class="cord-ring"></span>
-        <span class="cord-weight"></span>
-      </span>
-      <span class="cord-hint" id="cordHint">Light / Dark</span>
-    </button>
+    <!-- Fullscreen Mobile Navigation -->
+    <div class="navm" id="mobileNav" hidden>
+      <button class="navm__close chip" id="mobileNavClose" type="button" aria-label="Close menu">
+        CLOSE ×
+      </button>
+      <nav class="navm__links" aria-label="Mobile navigation">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#door/web-development" data-door="web-development">Web Development</a>
+        <a href="#door/app-development" data-door="app-development">App Development</a>
+        <a href="#door/cpp-development" data-door="cpp-development">C++ Development</a>
+        <a href="#door/graphic-design" data-door="graphic-design">Graphic Design</a>
+        <a href="#stack" data-nav="stack">Tools</a>
+        <a href="#about" data-nav="story">My story</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+      </nav>
+    </div>
+
+    <!-- Canvas Hanging Pull-Cord Light / Dark Switch -->
+    <div class="cord" id="cordWrap">
+      <canvas class="cord__cv" id="cordCv" aria-hidden="true"></canvas>
+      <button
+        class="cord__hit"
+        id="cordHit"
+        type="button"
+        role="switch"
+        aria-checked="false"
+        aria-label="Dark mode (pull the cord)"
+        title="Pull or click the cord to toggle Dark mode"
+      ></button>
+    </div>
 
     <!-- MAIN HOME VIEW -->
     <main id="homeView">
       <!-- Section 1: Hero -->
-      <section class="hero-section" id="home">
-        <div class="container hero-grid">
-          <div class="hero-left">
-            <div class="status-badge">
-              <span class="status-dot" aria-hidden="true"></span>
-              <span id="heroStatusBadge">AI Developer</span>
-            </div>
+      <section class="hero" id="home">
+        <div class="hero__vig" aria-hidden="true"></div>
 
-            <h1 class="hero-heading">
-              <span class="hero-name-line">Hi, I'm <span id="heroName">Ayyan Amir</span>.</span>
-              <span class="hero-sub-line">I am a</span>
+        <div class="shell hero__content">
+          <div class="hero__left">
+            <p class="eyebrow">
+              <span class="eyebrow__dot" aria-hidden="true"></span>
+              <span id="heroStatusBadge">AI Developer</span>
+            </p>
+
+            <h1 class="h1">
+              <span>Hi, I'm <span id="heroName">Ayyan Amir</span>.</span>
+              <span class="soft">I am a</span>
             </h1>
 
-            <!-- Spiral-bound Flip-Calendar Card -->
-            <div class="flip-calendar-wrap">
+            <!-- Tilted 3D Spiral-Bound Flip-Calendar -->
+            <div class="cal-line">
               <div
-                class="flip-calendar"
-                id="flipCalendar"
+                class="cal"
+                id="cal"
                 role="button"
                 tabindex="0"
-                aria-label="Role flip card. Click to cycle role."
+                aria-label="Role flip calendar. Click to flip role."
                 title="Click to flip role"
               >
-                <div class="spiral-rings" id="spiralRings" aria-hidden="true"></div>
-                <div class="calendar-stack-2" aria-hidden="true"></div>
-                <div class="calendar-stack-1" aria-hidden="true"></div>
+                <div class="cal__body" id="calBody">
+                  <div class="cal__stand" aria-hidden="true"></div>
+                  <div class="cal__page" aria-hidden="true"></div>
+                  <div class="cal__holes" id="calHoles" aria-hidden="true"></div>
+                  <div class="cal__rings" id="calRings" aria-hidden="true"></div>
 
-                <div class="calendar-face">
-                  <div class="calendar-holes" id="calendarHoles" aria-hidden="true"></div>
-                  <div class="calendar-slot">
-                    <span class="calendar-role is-current" id="flipRoleCurrent">AI Developer</span>
-                    <span class="calendar-role is-next" id="flipRoleNext" aria-hidden="true">Web Developer</span>
+                  <div class="cal__surface">
+                    <span class="cal__title" id="calTitle">AI Developer</span>
+                    <span class="cal__idx" id="calIdx">01 / 05</span>
+                  </div>
+
+                  <div class="cal__leaf" id="calLeaf" aria-hidden="true">
+                    <div class="cal__face">
+                      <span class="cal__title" id="calLeafFrontTitle">AI Developer</span>
+                      <span class="cal__idx" id="calLeafFrontIdx">01 / 05</span>
+                    </div>
+                    <div class="cal__rear">
+                      <span class="cal__title" id="calLeafRearTitle">Web Developer</span>
+                      <span class="cal__idx" id="calLeafRearIdx">02 / 05</span>
+                    </div>
+                    <div class="cal__shade"></div>
                   </div>
                 </div>
               </div>
             </div>
 
-            <div class="hero-cta-row">
-              <button class="pill-btn pill-primary" type="button" data-open-contact>
-                <span>Start a project</span>
-                <span class="btn-arrow-circle" aria-hidden="true">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <div class="ctas">
+              <button class="pill pill--dark pill--arrow" type="button" data-open-contact>
+                <span>Hire me</span>
+                <span class="pill__badge" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M5 12h14" />
                     <path d="m13 6 6 6-6 6" />
                   </svg>
                 </span>
               </button>
-              <a href="#doors" class="text-link">See my work</a>
-            </div>
-          </div>
-
-          <div class="hero-right">
-            <div class="portrait-stage">
-              <div class="portrait-glow" aria-hidden="true"></div>
-              <img
-                id="heroPortrait"
-                src="./assets/portrait-cutout.png"
-                alt="Portrait of Ayyan Amir"
-                class="portrait-img"
-              />
-              <a href="#my-story" class="portrait-story-pill">
-                <span>My story</span>
-                <span aria-hidden="true">↗</span>
-              </a>
+              <a href="#works" class="pill pill--outline">See my work</a>
             </div>
           </div>
         </div>
 
-        <div class="hero-bottom-bar">
-          <div class="container hero-bottom-inner">
-            <div class="micro-meta">
-              <span class="status-dot" aria-hidden="true"></span>
-              <span id="heroAvailability">AVAILABLE FOR WORK</span>
-            </div>
-            <div class="micro-meta micro-center" id="heroLocation">FAISALABAD, PAKISTAN</div>
-            <a href="#doors" class="micro-meta micro-right">
+        <!-- Cutout Portrait + Floating Ability Card Pill -->
+        <div class="fig">
+          <img
+            id="heroPortrait"
+            src="./assets/portrait-cutout.png"
+            alt="Portrait of Ayyan Amir"
+            class="fig__img"
+          />
+          <button class="fig__card" id="openHoloBtn" type="button">
+            <span>My ability card</span>
+          </button>
+        </div>
+
+        <!-- Bottom 3-Column Hairline Bar -->
+        <div class="hero__bar">
+          <div class="shell hero__bar-in">
+            <span id="heroAvailability">AVAILABLE FOR WORK</span>
+            <span class="hero__bar-mid" id="heroLocation">FAISALABAD, PAKISTAN</span>
+            <a href="#works" class="hero__bar-scroll">
               <span>SCROLL TO EXPLORE</span>
-              <span aria-hidden="true">↓</span>
+              <span class="scroll-arrow" aria-hidden="true">↓</span>
             </a>
           </div>
         </div>
       </section>
 
-      <!-- Section 2: Magic Happens Behind The Doors -->
-      <section class="doors-section" id="doors">
-        <div class="container">
-          <div class="section-intro">
-            <p class="section-eyebrow">
-              <span class="status-dot" aria-hidden="true"></span>
-              <span>Disciplines</span>
-            </p>
-            <h2 class="doors-heading">Magic happens behind the doors</h2>
+      <!-- Section 2: Doors Wall ("Magic happens behind the doors") -->
+      <section class="doors" id="works">
+        <div class="doors__tex" aria-hidden="true"></div>
+
+        <div class="shell doors__inner">
+          <div class="doors__head">
+            <h2 class="paint" id="doorsPaintHeading">Magic happens behind the doors</h2>
           </div>
 
-          <div class="doors-layout">
-            <div class="doors-row" id="doorsRow" role="list">
-              <!-- Populated dynamically from PORTFOLIO_DATA.doors -->
+          <div class="doors__stage">
+            <div class="doors__row" id="doorsRow" role="list">
+              <!-- Populated dynamically via JS -->
             </div>
 
-            <aside class="door-detail-panel" id="doorDetailPanel" aria-live="polite">
-              <div class="detail-panel-inner" id="doorDetailInner">
-                <span class="detail-eyebrow">Hover or select a door</span>
-                <h3 class="detail-title" id="detailTitle">Explore a discipline</h3>
-                <p class="detail-tagline" id="detailTagline">
-                  Move across any of the four doors to preview capabilities, or click inside to enter its showcase.
-                </p>
-                <ul class="detail-deliverables" id="detailDeliverables"></ul>
-              </div>
+            <!-- Floating Side Detail Panel -->
+            <aside class="dinfo" id="dinfo" aria-live="polite" hidden>
+              <h3 class="dinfo__title" id="dinfoTitle">Web Development</h3>
+              <p class="dinfo__t" id="dinfoSub"></p>
+              <ul class="dinfo__list" id="dinfoList"></ul>
             </aside>
           </div>
         </div>
       </section>
 
-      <!-- Section 2.5: Languages & Toolkit (Mechanical Keycap Workbench) -->
+      <!-- Floating Custom Door Cursor Pill -->
+      <div class="door-cursor" id="doorCursor" aria-hidden="true">Click to enter</div>
+
+      <!-- Section 3 (Additional): Tools on my desk (Languages & Toolkit) -->
       <section class="stack-section" id="stack">
-        <div class="container">
-          <div class="section-intro">
-            <p class="section-eyebrow">
-              <span class="status-dot" aria-hidden="true"></span>
+        <div class="shell">
+          <div class="stack__head">
+            <p class="eyebrow">
+              <span class="eyebrow__dot" aria-hidden="true"></span>
               <span>Languages &amp; Toolkit</span>
             </p>
-            <h2 class="stack-heading">Tools on my desk</h2>
-            <p class="stack-subheading">
+            <h2 class="stack__title">Tools on my desk</h2>
+            <p class="stack__sub">
               Press any mechanical keycap (or keys <kbd>1</kbd>–<kbd>6</kbd>) or pick an application below.
             </p>
           </div>
@@ -220,7 +238,6 @@
             <span class="chassis-screw screw-bl" aria-hidden="true"></span>
             <span class="chassis-screw screw-br" aria-hidden="true"></span>
 
-            <!-- Built-in E-Ink / OLED Desk Readout + Sound Switch -->
             <div class="workbench-top-bar">
               <div class="oled-readout" id="oledReadout" aria-live="polite">
                 <div class="oled-header">
@@ -258,122 +275,164 @@
               </div>
             </div>
 
-            <!-- 3D Mechanical Keycap Deck (HTML, CSS, JAVA, PYTHON, C, C++) -->
             <div class="deck-label-row">
               <span class="tray-label">LANGUAGES · MECHANICAL DECK</span>
               <span class="tray-hint">KEYS 1 – 6</span>
             </div>
-            <div class="keycap-deck" id="keycapDeck" role="list">
-              <!-- Populated via JS -->
-            </div>
+            <div class="keycap-deck" id="keycapDeck" role="list"></div>
 
-            <!-- Recessed Studio Tool Tray (Canva, Photoshop, GitHub, LinkedIn, MS Office, Excel) -->
             <div class="tool-tray-wrap">
               <div class="deck-label-row">
                 <span class="tray-label">APPLICATIONS &amp; WORKFLOW</span>
                 <span class="tray-hint">STUDIO TRAY</span>
               </div>
-              <div class="tool-tray" id="toolTray" role="list">
-                <!-- Populated via JS -->
-              </div>
+              <div class="tool-tray" id="toolTray" role="list"></div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Section 3: My Story Timeline -->
-      <section class="story-section" id="my-story">
-        <div class="container story-grid">
-          <div class="story-left">
-            <div class="story-sticky">
-              <p class="section-eyebrow">
-                <span class="status-dot" aria-hidden="true"></span>
+      <!-- Section 4: My Story Timeline ("Let's go back in time.") -->
+      <section class="story is-now" id="about">
+        <div class="story__amb" id="storyAmb" aria-hidden="true"></div>
+
+        <div class="shell story__grid">
+          <div class="story__clock">
+            <canvas class="story__bg" id="storyOrbit" aria-hidden="true"></canvas>
+
+            <div class="story__clock-in">
+              <p class="eyebrow">
+                <span class="eyebrow__dot" aria-hidden="true"></span>
                 <span>My story</span>
               </p>
-              <h2 class="story-heading">Let's go back in time.</h2>
+              <h2 class="story__heading">Let's go back in time.</h2>
 
-              <!-- Rolling 4-Digit Odometer Year -->
-              <div class="odometer-wrap" aria-label="Active milestone year">
-                <div class="odometer-digits" id="odometerDigits">
-                  <!-- 4 digit reels injected via JS -->
+              <!-- 4-Digit Rolling Odometer Year -->
+              <div class="story__yr" id="storyYear" aria-label="Active milestone year"></div>
+
+              <div class="story__meta">
+                <span class="story__when" id="storyWhen">AUG 2026 – NOW</span>
+                <span class="story__meta-right">
+                  <svg class="story__dial-svg" id="storyDialSvg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+                    <path d="M3 3v5h5" />
+                    <path d="M12 7v5l3 2" />
+                  </svg>
+                  <span id="storyCounter">01 / 04</span>
+                </span>
+              </div>
+
+              <div class="story__bar" aria-hidden="true">
+                <div class="story__bar-fill" id="storyBarFill"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="story__line">
+            <div class="story__rail" aria-hidden="true">
+              <div class="story__tail" id="storyTail"></div>
+              <div class="story__dot" id="storyDot"></div>
+            </div>
+
+            <div class="story__chapters" id="storyChapters">
+              <!-- Open borderless editorial .ch rows injected via JS -->
+            </div>
+
+            <div class="story__note">
+              <span class="story__note-eyebrow" id="bioNoteEyebrow">WHERE I AM RIGHT NOW</span>
+              <p class="story__note-text" id="bioNoteText"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 5: Always-Dark Rounded-Top Footer ("Need something built?") -->
+      <div class="sfw" id="contact">
+        <footer class="sf">
+          <div class="shell sf__in">
+            <div class="sf__cta">
+              <p class="sf__status">
+                <span class="sf__dot" aria-hidden="true"></span>
+                <span>AVAILABLE FOR NEW WORK</span>
+              </p>
+
+              <h2 class="sf__h2">
+                Need something built?<br />
+                <span>Let's make it happen.</span>
+              </h2>
+
+              <p class="sf__p">
+                If you're working on something in AI, need a website, app, C++ tool, or sharp visual
+                design—or just want to talk tech—reach out and I'll reply within one business day.
+              </p>
+
+              <div class="sf__actions">
+                <button class="pill pill--light pill--arrow" type="button" data-open-contact>
+                  <span>Hire me</span>
+                  <span class="pill__badge" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M5 12h14" />
+                      <path d="m13 6 6 6-6 6" />
+                    </svg>
+                  </span>
+                </button>
+                <a href="#works" class="pill pill--ghost">See my work</a>
+              </div>
+            </div>
+
+            <div class="sf__cols">
+              <div class="sf__col">
+                <h3>Work</h3>
+                <div class="sf__subgrid">
+                  <a href="#door/web-development" data-door="web-development">Web Development</a>
+                  <a href="#door/app-development" data-door="app-development">App Development</a>
+                  <a href="#door/cpp-development" data-door="cpp-development">C++ Development</a>
+                  <a href="#door/graphic-design" data-door="graphic-design">Graphic Design</a>
                 </div>
               </div>
 
-              <div class="story-meta-row">
-                <span class="story-active-range" id="storyActiveRange">AUG 2026 – NOW</span>
-                <span class="story-counter" id="storyCounter">01 / 04</span>
+              <div class="sf__col">
+                <h3>Navigate</h3>
+                <a href="#home">Home</a>
+                <a href="#stack">Tools on my desk</a>
+                <a href="#about">My story</a>
+                <button type="button" class="sf__link-btn" data-open-contact>Contact</button>
               </div>
 
-              <div class="story-progress-track" aria-hidden="true">
-                <div class="story-progress-fill" id="storyProgressFill"></div>
+              <div class="sf__col">
+                <h3>Connect</h3>
+                <a href="mailto:queriesforayyan@gmail.com">queriesforayyan@gmail.com</a>
+                <a href="https://www.linkedin.com/in/ayyan-amir-40a46044b/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+                <a href="https://github.com/BuildsByAyyan" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                <a href="https://www.reddit.com/user/ayyan_5217/" target="_blank" rel="noopener noreferrer">Reddit ↗</a>
               </div>
             </div>
-          </div>
 
-          <div class="story-right">
-            <div class="timeline-track" id="timelineList">
-              <!-- Timeline milestones injected via JS -->
-            </div>
+            <div class="sf__word" aria-hidden="true">AYYAN AMIR</div>
 
-            <div class="bio-note-card" id="bioNoteCard">
-              <span class="bio-note-eyebrow" id="bioNoteEyebrow">Where I am right now</span>
-              <p class="bio-note-text" id="bioNoteText"></p>
+            <div class="sf__legal">
+              <span>© 2026 Ayyan Amir · Faisalabad, Pakistan</span>
+              <button type="button" class="sf__top" id="footerTopBtn">Back to top ↑</button>
             </div>
           </div>
-        </div>
-      </section>
-
-      <!-- Section 4: Got a Project? CTA -->
-      <section class="cta-section" id="contact">
-        <div class="container cta-inner">
-          <div class="status-badge">
-            <span class="status-dot" aria-hidden="true"></span>
-            <span>AVAILABLE FOR NEW WORK</span>
-          </div>
-
-          <h2 class="cta-heading">
-            Got a project?<br />
-            <span>Let's build it together.</span>
-          </h2>
-
-          <p class="cta-subcopy">
-            If you're working on something in AI, need a website, app, C++ tool, or sharp visual
-            design—or just want to talk tech—reach out and I'll get back to you within a day.
-          </p>
-
-          <div class="cta-buttons">
-            <button class="pill-btn pill-primary" type="button" data-open-contact>
-              <span>Start a project</span>
-              <span class="btn-arrow-circle" aria-hidden="true">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M5 12h14" />
-                  <path d="m13 6 6 6-6 6" />
-                </svg>
-              </span>
-            </button>
-            <a href="#doors" class="pill-btn pill-secondary">See my work</a>
-          </div>
-
-          <div class="cta-socials" id="ctaSocials">
-            <!-- Populated via JS -->
-          </div>
-        </div>
-      </section>
+        </footer>
+      </div>
     </main>
 
     <!-- DISCIPLINE SHOWCASE VIEW (Behind Each Door) -->
     <section class="discipline-view" id="disciplineView" hidden aria-live="polite">
-      <div class="container discipline-container">
+      <div class="shell discipline-shell">
         <div class="discipline-hero">
           <span class="discipline-badge" id="disciplineBadge">Discipline</span>
           <h1 class="discipline-title" id="disciplineTitle">Web Development</h1>
-          <p class="discipline-subtitle" id="disciplineSubtitle"></p>
+          <div class="discipline-meta-row">
+            <p class="discipline-subtitle" id="disciplineSubtitle"></p>
+            <span class="discipline-count" id="disciplineCount">00 PROJECTS</span>
+          </div>
           <div class="discipline-deliverables" id="disciplineDeliverables"></div>
         </div>
 
-        <div class="discipline-projects" id="disciplineProjects">
-          <!-- Blank state or project showcase rows injected via JS -->
-        </div>
+        <div class="discipline-projects" id="disciplineProjects"></div>
       </div>
 
       <button class="back-doors-pill" id="backToDoorsBtn" type="button">
@@ -382,67 +441,136 @@
       </button>
     </section>
 
-    <!-- CONTACT MODAL -->
-    <div class="modal-backdrop" id="contactModal" hidden role="dialog" aria-modal="true" aria-labelledby="contactModalTitle">
-      <div class="modal-card">
-        <button class="modal-close" id="closeContactModal" type="button" aria-label="Close contact dialog">
-          ×
-        </button>
+    <!-- 3D HOLOGRAPHIC ABILITY CARD MODAL -->
+    <div class="holo" id="holoModal" hidden role="dialog" aria-modal="true" aria-label="Ayyan Amir Ability Card">
+      <button class="holo__close chip" id="closeHoloBtn" type="button">CLOSE ×</button>
+      <p class="holo__hint">MOVE CURSOR TO TILT · CLICK CARD TO FLIP</p>
 
-        <div class="status-badge">
-          <span class="status-dot" aria-hidden="true"></span>
-          <span>GET IN TOUCH</span>
+      <div class="hc-stage" id="hcStage">
+        <div class="hc" id="holoCard" tabindex="0" role="button" aria-label="Flip ability card">
+          <div class="hc__face hc__front">
+            <div class="hc__foil" aria-hidden="true"></div>
+            <div class="hc__top">
+              <span class="hc__tag">ABILITY CARD · 2026</span>
+              <span class="hc__id">#AA-01</span>
+            </div>
+            <div class="hc__portrait">
+              <img src="./assets/portrait-cutout.png" alt="Ayyan Amir" />
+            </div>
+            <div class="hc__bottom">
+              <h3 class="hc__name">Ayyan Amir</h3>
+              <p class="hc__role">BS Artificial Intelligence · FAST NUCES</p>
+              <div class="hc__stats">
+                <span><strong>6</strong> Languages</span>
+                <span><strong>4</strong> Disciplines</span>
+                <span><strong>A+</strong> ICS &amp; Matric</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hc__face hc__back">
+            <div class="hc__foil" aria-hidden="true"></div>
+            <div class="hc__top">
+              <span class="hc__tag">CORE TOOLKIT</span>
+              <span class="hc__id">FAISALABAD, PK</span>
+            </div>
+            <div class="hc__back-body">
+              <p class="hc__bio">
+                First-year AI student building steady practice across C++, Python, Web, App, and
+                Graphic Design—turning technical topics into things anyone can follow.
+              </p>
+              <div class="hc__chips">
+                <span>HTML</span><span>CSS</span><span>Java</span><span>Python</span>
+                <span>C</span><span>C++</span><span>Canva</span><span>Photoshop</span>
+                <span>GitHub</span><span>LinkedIn</span><span>MS Office</span><span>Excel</span>
+              </div>
+              <a href="mailto:queriesforayyan@gmail.com" class="hc__mail">queriesforayyan@gmail.com ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MULTI-STEP CONTACT / ENQUIRY MODAL -->
+    <div class="modal" id="contactModal" hidden role="dialog" aria-modal="true" aria-labelledby="contactModalTitle">
+      <div class="modal__panel" id="mPanel">
+        <button class="modal__close" id="closeContactModal" type="button" aria-label="Close contact dialog">×</button>
+
+        <div class="modal__head">
+          <div class="modal__step-row">
+            <span class="modal__eyebrow">HIRE ME</span>
+            <span class="modal__progress-txt" id="modalStepText">1 of 3</span>
+          </div>
+          <div class="modal__bar" aria-hidden="true">
+            <div class="modal__bar-fill" id="modalBarFill"></div>
+          </div>
+          <h2 class="modal__title" id="contactModalTitle">Tell me what you need built.</h2>
+          <p class="modal__sub" id="contactModalSub">Three quick steps—or reach out directly by email.</p>
         </div>
 
-        <h2 class="modal-title" id="contactModalTitle">Let's build something together.</h2>
-        <p class="modal-subtitle">
-          Send a note directly to my inbox or connect through any of the platforms below.
-        </p>
+        <form id="enquiryForm" class="modal__form">
+          <!-- Step 1: Discipline -->
+          <div class="qstep" data-step="1">
+            <div class="qlist">
+              <label class="qc"><input type="radio" name="service" value="AI / Machine Learning" checked /><span>AI &amp; Automation</span></label>
+              <label class="qc"><input type="radio" name="service" value="Web Development" /><span>Web Development</span></label>
+              <label class="qc"><input type="radio" name="service" value="App Development" /><span>App Development</span></label>
+              <label class="qc"><input type="radio" name="service" value="C++ Development" /><span>C++ Development</span></label>
+              <label class="qc"><input type="radio" name="service" value="Graphic Design" /><span>Graphic Design &amp; Presentations</span></label>
+            </div>
+          </div>
 
-        <div class="email-copy-box">
-          <span class="email-address" id="modalEmailText">queriesforayyan@gmail.com</span>
-          <button class="copy-email-btn" id="copyEmailBtn" type="button">Copy email</button>
-        </div>
+          <!-- Step 2: Collaboration / Timeline -->
+          <div class="qstep" data-step="2" hidden>
+            <div class="qlist">
+              <label class="qc"><input type="radio" name="timeline" value="As soon as possible" checked /><span>As soon as possible</span></label>
+              <label class="qc"><input type="radio" name="timeline" value="Within 2–4 weeks" /><span>Within 2–4 weeks</span></label>
+              <label class="qc"><input type="radio" name="timeline" value="Flexible / Exploring ideas" /><span>Flexible / Exploring ideas</span></label>
+              <label class="qc"><input type="radio" name="timeline" value="Open-source / Student collaboration" /><span>Student or AI collaboration</span></label>
+            </div>
+          </div>
 
-        <form class="contact-form" id="contactForm">
-          <div class="form-row">
-            <label for="senderName">Your name</label>
-            <input id="senderName" name="name" type="text" placeholder="Alex" required />
+          <!-- Step 3: Details & Email -->
+          <div class="qstep" data-step="3" hidden>
+            <div class="email-copy-box">
+              <span class="email-address" id="modalEmailText">queriesforayyan@gmail.com</span>
+              <button class="copy-email-btn" id="copyEmailBtn" type="button">Copy email</button>
+            </div>
+            <div class="form-row">
+              <label for="senderName">Your name</label>
+              <input id="senderName" name="name" type="text" placeholder="Your name" required />
+            </div>
+            <div class="form-row">
+              <label for="senderMessage">Project or idea details</label>
+              <textarea id="senderMessage" name="message" rows="3" placeholder="Tell me what you're building..." required></textarea>
+            </div>
           </div>
-          <div class="form-row">
-            <label for="projectTopic">Topic / Discipline</label>
-            <select id="projectTopic" name="topic">
-              <option value="AI & Machine Learning">AI &amp; Machine Learning</option>
-              <option value="Web Development">Web Development</option>
-              <option value="App Development">App Development</option>
-              <option value="C++ Development">C++ Development</option>
-              <option value="Graphic Design">Graphic Design</option>
-              <option value="Collaboration / General">Collaboration / General</option>
-            </select>
-          </div>
-          <div class="form-row">
-            <label for="senderMessage">Message</label>
-            <textarea
-              id="senderMessage"
-              name="message"
-              rows="3"
-              placeholder="Tell me what you're working on..."
-              required
-            ></textarea>
-          </div>
-          <div class="form-actions">
-            <button class="pill-btn pill-primary" type="submit">
-              <span>Open in email client</span>
-              <span class="btn-arrow-circle" aria-hidden="true">↗</span>
+
+          <div class="modal__foot">
+            <button class="pill pill--outline modal__back" id="modalBackBtn" type="button" hidden>Back</button>
+            <span class="modal__sla">I reply within one business day.</span>
+            <button class="pill pill--dark pill--arrow" id="modalNextBtn" type="button">
+              <span id="modalNextLabel">Next</span>
+              <span class="pill__badge" aria-hidden="true">↗</span>
             </button>
           </div>
         </form>
 
-        <div class="modal-socials" id="modalSocials"></div>
+        <div class="modal__socials" id="modalSocials"></div>
       </div>
     </div>
 
-    <!-- DOOR ENTRY PORTAL OVERLAY -->
+    <!-- Floating Back-to-Top SVG Progress Ring -->
+    <button class="totop" id="toTopBtn" type="button" aria-label="Back to top">
+      <svg class="totop__ring" viewBox="0 0 48 48" aria-hidden="true">
+        <circle class="totop__track" cx="24" cy="24" r="21" />
+        <circle class="totop__arc" id="toTopArc" cx="24" cy="24" r="21" />
+      </svg>
+      <span class="totop__arrow" aria-hidden="true">↑</span>
+      <span class="totop__label">Back to top</span>
+    </button>
+
+    <!-- Door Entry Portal Overlay -->
     <div class="door-portal-overlay" id="doorPortalOverlay" aria-hidden="true" hidden>
       <div class="portal-backdrop"></div>
       <div class="portal-arch" id="portalArch">

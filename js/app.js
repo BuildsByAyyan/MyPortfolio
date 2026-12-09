@@ -4,33 +4,48 @@
   const DATA = window.PORTFOLIO_DATA;
   if (!DATA) return;
 
-  const THEME_STORAGE_KEY = "ayyan-portfolio-theme";
+  const THEME_STORAGE_KEY = "ayyan-portfolio-mode";
 
   /* ------------------------------------------------------------------------
      DOM References
      ------------------------------------------------------------------------ */
   const htmlEl = document.documentElement;
-  const pullCordBtn = document.getElementById("pullCord");
-  const cordHint = document.getElementById("cordHint");
-  const liveClock = document.getElementById("liveClock");
-  const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+  const introLoader = document.getElementById("introLoader");
+  const loaderCount = document.getElementById("loaderCount");
+
+  const siteHeader = document.getElementById("siteHeader");
+  const liveTime = document.getElementById("liveTime");
+  const liveDate = document.getElementById("liveDate");
+  const menuBtn = document.getElementById("menuBtn");
   const mobileNav = document.getElementById("mobileNav");
+  const mobileNavClose = document.getElementById("mobileNavClose");
+
+  const cordWrap = document.getElementById("cordWrap");
+  const cordCv = document.getElementById("cordCv");
+  const cordHit = document.getElementById("cordHit");
 
   const homeView = document.getElementById("homeView");
   const disciplineView = document.getElementById("disciplineView");
   const backToDoorsBtn = document.getElementById("backToDoorsBtn");
 
-  const flipCalendar = document.getElementById("flipCalendar");
-  const calendarFace = flipCalendar.querySelector(".calendar-face");
-  const spiralRings = document.getElementById("spiralRings");
-  const calendarHoles = document.getElementById("calendarHoles");
-  const flipRoleCurrent = document.getElementById("flipRoleCurrent");
-  const flipRoleNext = document.getElementById("flipRoleNext");
+  const cal = document.getElementById("cal");
+  const calBody = document.getElementById("calBody");
+  const calHoles = document.getElementById("calHoles");
+  const calRings = document.getElementById("calRings");
+  const calTitle = document.getElementById("calTitle");
+  const calIdx = document.getElementById("calIdx");
+  const calLeafFrontTitle = document.getElementById("calLeafFrontTitle");
+  const calLeafFrontIdx = document.getElementById("calLeafFrontIdx");
+  const calLeafRearTitle = document.getElementById("calLeafRearTitle");
+  const calLeafRearIdx = document.getElementById("calLeafRearIdx");
 
+  const doorsSection = document.getElementById("works");
   const doorsRow = document.getElementById("doorsRow");
-  const detailTitle = document.getElementById("detailTitle");
-  const detailTagline = document.getElementById("detailTagline");
-  const detailDeliverables = document.getElementById("detailDeliverables");
+  const dinfo = document.getElementById("dinfo");
+  const dinfoTitle = document.getElementById("dinfoTitle");
+  const dinfoSub = document.getElementById("dinfoSub");
+  const dinfoList = document.getElementById("dinfoList");
+  const doorCursor = document.getElementById("doorCursor");
 
   const oledReadout = document.getElementById("oledReadout");
   const oledCategory = document.getElementById("oledCategory");
@@ -43,233 +58,575 @@
   const keycapDeck = document.getElementById("keycapDeck");
   const toolTray = document.getElementById("toolTray");
 
-  const odometerDigits = document.getElementById("odometerDigits");
-  const storyActiveRange = document.getElementById("storyActiveRange");
+  const storySection = document.getElementById("about");
+  const storyOrbit = document.getElementById("storyOrbit");
+  const storyYear = document.getElementById("storyYear");
+  const storyWhen = document.getElementById("storyWhen");
+  const storyDialSvg = document.getElementById("storyDialSvg");
   const storyCounter = document.getElementById("storyCounter");
-  const storyProgressFill = document.getElementById("storyProgressFill");
-  const timelineList = document.getElementById("timelineList");
+  const storyBarFill = document.getElementById("storyBarFill");
+  const storyTail = document.getElementById("storyTail");
+  const storyChapters = document.getElementById("storyChapters");
   const bioNoteEyebrow = document.getElementById("bioNoteEyebrow");
   const bioNoteText = document.getElementById("bioNoteText");
 
   const disciplineBadge = document.getElementById("disciplineBadge");
   const disciplineTitle = document.getElementById("disciplineTitle");
   const disciplineSubtitle = document.getElementById("disciplineSubtitle");
+  const disciplineCount = document.getElementById("disciplineCount");
   const disciplineDeliverables = document.getElementById("disciplineDeliverables");
   const disciplineProjects = document.getElementById("disciplineProjects");
 
-  const ctaSocials = document.getElementById("ctaSocials");
+  const holoModal = document.getElementById("holoModal");
+  const openHoloBtn = document.getElementById("openHoloBtn");
+  const closeHoloBtn = document.getElementById("closeHoloBtn");
+  const hcStage = document.getElementById("hcStage");
+  const holoCard = document.getElementById("holoCard");
+
   const contactModal = document.getElementById("contactModal");
   const closeContactModal = document.getElementById("closeContactModal");
+  const enquiryForm = document.getElementById("enquiryForm");
+  const modalStepText = document.getElementById("modalStepText");
+  const modalBarFill = document.getElementById("modalBarFill");
+  const contactModalTitle = document.getElementById("contactModalTitle");
+  const contactModalSub = document.getElementById("contactModalSub");
+  const modalBackBtn = document.getElementById("modalBackBtn");
+  const modalNextBtn = document.getElementById("modalNextBtn");
+  const modalNextLabel = document.getElementById("modalNextLabel");
   const modalEmailText = document.getElementById("modalEmailText");
   const copyEmailBtn = document.getElementById("copyEmailBtn");
-  const contactForm = document.getElementById("contactForm");
   const modalSocials = document.getElementById("modalSocials");
+
+  const toTopBtn = document.getElementById("toTopBtn");
+  const toTopArc = document.getElementById("toTopArc");
+  const footerTopBtn = document.getElementById("footerTopBtn");
 
   const doorPortalOverlay = document.getElementById("doorPortalOverlay");
   const portalLabel = document.getElementById("portalLabel");
 
+  const prefersReduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
   /* ------------------------------------------------------------------------
-     Theme Switch & Pull-Cord Physics
+     1. Intro Preloader
      ------------------------------------------------------------------------ */
-  function applyTheme(theme) {
-    htmlEl.setAttribute("data-theme", theme);
-    try {
-      localStorage.setItem(THEME_STORAGE_KEY, theme);
-    } catch (_) {
-      // Ignore storage errors in restricted contexts
+  function initLoader() {
+    if (!introLoader) return;
+    if (prefersReduced()) {
+      introLoader.remove();
+      return;
     }
-    if (cordHint) {
-      cordHint.textContent = theme === "dark" ? "Switch to Light" : "Switch to Dark";
-    }
-  }
 
-  function initTheme() {
-    let saved = "light";
-    try {
-      const stored = localStorage.getItem(THEME_STORAGE_KEY);
-      if (stored === "dark" || stored === "light") saved = stored;
-    } catch (_) {
-      saved = "light";
-    }
-    applyTheme(saved);
-
-    pullCordBtn.addEventListener("click", () => {
-      pullCordBtn.classList.add("is-pulled", "is-tooltip-hidden");
-      const nextTheme = htmlEl.getAttribute("data-theme") === "dark" ? "light" : "dark";
-      applyTheme(nextTheme);
-      pullCordBtn.blur();
-      window.setTimeout(() => {
-        pullCordBtn.classList.remove("is-pulled");
-      }, 240);
-    });
-
-    pullCordBtn.addEventListener("mouseleave", () => {
-      pullCordBtn.classList.remove("is-tooltip-hidden");
-    });
+    let pct = 0;
+    const stepTimer = window.setInterval(() => {
+      pct = Math.min(100, pct + 8);
+      if (loaderCount) loaderCount.textContent = String(pct).padStart(3, "0");
+      if (pct >= 100) {
+        window.clearInterval(stepTimer);
+        introLoader.classList.add("is-fanning");
+        window.setTimeout(() => {
+          introLoader.classList.add("is-done");
+          window.setTimeout(() => introLoader.remove(), 700);
+        }, 280);
+      }
+    }, 36);
   }
 
   /* ------------------------------------------------------------------------
-     Faisalabad Live Clock & Mobile Menu
+     2. Fixed Auto-Hiding Header, Live Clock & Mobile Menu
      ------------------------------------------------------------------------ */
+  function initHeader() {
+    let lastY = window.scrollY;
+    window.addEventListener(
+      "scroll",
+      () => {
+        const y = window.scrollY;
+        siteHeader.classList.toggle("stuck", y > 24);
+        const goingDown = y > lastY && y > 180;
+        siteHeader.classList.toggle("away", goingDown);
+        lastY = y;
+      },
+      { passive: true }
+    );
+
+    const openMenu = () => {
+      mobileNav.hidden = false;
+      menuBtn.setAttribute("aria-expanded", "true");
+      document.body.style.overflow = "hidden";
+    };
+
+    const closeMenu = () => {
+      mobileNav.hidden = true;
+      menuBtn.setAttribute("aria-expanded", "false");
+      document.body.style.overflow = "";
+    };
+
+    menuBtn.addEventListener("click", openMenu);
+    mobileNavClose.addEventListener("click", closeMenu);
+    mobileNav.addEventListener("click", (e) => {
+      if (e.target.closest("a")) closeMenu();
+    });
+  }
+
   function initClock() {
     function updateClock() {
       try {
         const now = new Date();
-        const formatted = new Intl.DateTimeFormat("en-US", {
+        const t = new Intl.DateTimeFormat("en-US", {
           timeZone: "Asia/Karachi",
-          hour: "2-digit",
+          hour: "numeric",
           minute: "2-digit",
           hour12: true,
+        })
+          .format(now)
+          .replace(" ", "")
+          .toLowerCase();
+
+        const day = new Intl.DateTimeFormat("en-GB", {
+          timeZone: "Asia/Karachi",
+          day: "numeric",
+          month: "long",
+          year: "numeric",
         }).format(now);
-        liveClock.textContent = `FAISALABAD · ${formatted}`;
+
+        const parts = day.split(" ");
+        liveTime.textContent = t;
+        liveDate.textContent = parts.length === 3 ? `${parts[0]} ${parts[1]}, ${parts[2]}` : day;
       } catch (_) {
-        liveClock.textContent = "FAISALABAD · PKT";
+        liveTime.textContent = "PKT";
+        liveDate.textContent = "Faisalabad";
       }
     }
     updateClock();
     window.setInterval(updateClock, 30000);
   }
 
-  function initMobileMenu() {
-    mobileMenuBtn.addEventListener("click", () => {
-      const isOpen = !mobileNav.hidden;
-      mobileNav.hidden = isOpen;
-      mobileMenuBtn.setAttribute("aria-expanded", String(!isOpen));
-    });
-
-    mobileNav.addEventListener("click", (event) => {
-      if (event.target.closest("a")) {
-        mobileNav.hidden = true;
-        mobileMenuBtn.setAttribute("aria-expanded", "false");
-      }
-    });
-  }
-
   /* ------------------------------------------------------------------------
-     Hero Spiral Flip-Calendar
+     3. Canvas Spring-Pendulum Pull-Cord + View Transitions Theme Switch
      ------------------------------------------------------------------------ */
-  let roleIndex = 0;
-  let flipInFlight = false;
+  function applyMode(mode, withTransition) {
+    const apply = () => {
+      htmlEl.setAttribute("data-mode", mode);
+      cordHit.setAttribute("aria-checked", String(mode === "dark"));
+      try {
+        localStorage.setItem(THEME_STORAGE_KEY, mode);
+      } catch (_) {}
+    };
 
-  function buildSpiralRings() {
-    const ringCount = 13;
-    spiralRings.innerHTML = "";
-    calendarHoles.innerHTML = "";
-    for (let i = 0; i < ringCount; i++) {
-      const ring = document.createElement("span");
-      ring.className = "spiral-ring";
-      spiralRings.appendChild(ring);
-
-      const hole = document.createElement("span");
-      hole.className = "calendar-hole";
-      calendarHoles.appendChild(hole);
+    if (withTransition && document.startViewTransition && !prefersReduced()) {
+      document.startViewTransition(apply);
+    } else {
+      apply();
     }
   }
 
-  function flipToNextRole() {
-    if (flipInFlight || DATA.identity.roles.length < 2) return;
-    flipInFlight = true;
+  function initPullCord() {
+    let saved = "light";
+    try {
+      const s = localStorage.getItem(THEME_STORAGE_KEY);
+      if (s === "dark" || s === "light") saved = s;
+    } catch (_) {}
+    applyMode(saved, false);
 
-    const nextIndex = (roleIndex + 1) % DATA.identity.roles.length;
-    flipRoleCurrent.textContent = DATA.identity.roles[roleIndex];
-    flipRoleNext.textContent = DATA.identity.roles[nextIndex];
+    const ctx = cordCv.getContext("2d");
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-    calendarFace.classList.remove("is-flipping");
-    void calendarFace.offsetWidth;
-    calendarFace.classList.add("is-flipping");
+    let restLen = 190;
+    let anchorX = 270;
+    let bobX = anchorX;
+    let bobY = restLen;
+    let vx = 0;
+    let vy = 0;
+    let dragging = false;
+    let dragStartY = 0;
+    let maxPullDelta = 0;
 
-    window.setTimeout(() => {
-      roleIndex = nextIndex;
-      flipRoleCurrent.textContent = DATA.identity.roles[roleIndex];
-      calendarFace.classList.remove("is-flipping");
-      flipInFlight = false;
-    }, 480);
+    function resize() {
+      const rect = cordWrap.getBoundingClientRect();
+      cordCv.width = Math.max(1, Math.round(rect.width * dpr));
+      cordCv.height = Math.max(1, Math.round(rect.height * dpr));
+      anchorX = rect.width - 52;
+      restLen = window.innerWidth <= 640 ? 150 : 210;
+      if (!dragging) {
+        bobX = anchorX;
+        bobY = restLen;
+      }
+    }
+
+    resize();
+    window.addEventListener("resize", resize);
+
+    function toggleTheme() {
+      const next = htmlEl.getAttribute("data-mode") === "dark" ? "light" : "dark";
+      applyMode(next, true);
+    }
+
+    cordHit.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      dragging = true;
+      dragStartY = e.clientY;
+      maxPullDelta = 0;
+      cordHit.setPointerCapture(e.pointerId);
+    });
+
+    window.addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      const rect = cordWrap.getBoundingClientRect();
+      const localX = e.clientX - rect.left;
+      const localY = e.clientY - rect.top;
+
+      bobX = Math.max(anchorX - 70, Math.min(rect.width - 20, localX));
+      bobY = Math.max(100, Math.min(rect.height - 46, localY));
+      maxPullDelta = Math.max(maxPullDelta, e.clientY - dragStartY);
+    });
+
+    function releaseDrag(e) {
+      if (!dragging) return;
+      dragging = false;
+      const isClick = maxPullDelta < 8 && Math.abs((e?.clientY || dragStartY) - dragStartY) < 8;
+      if (isClick || maxPullDelta >= 38) {
+        vy = 6.5;
+        toggleTheme();
+      }
+    }
+
+    window.addEventListener("pointerup", releaseDrag);
+    window.addEventListener("pointercancel", releaseDrag);
+
+    cordHit.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        vy = 8;
+        toggleTheme();
+      }
+    });
+
+    function draw() {
+      const w = cordCv.width / dpr;
+      const h = cordCv.height / dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, w, h);
+
+      if (!dragging) {
+        const k = 0.085;
+        const damp = 0.86;
+        vx = (vx + (anchorX - bobX) * k) * damp;
+        vy = (vy + (restLen - bobY) * k) * damp;
+        bobX += vx;
+        bobY += vy;
+      }
+
+      // Position accessible 64x64 hit target centered on the fob
+      cordHit.style.left = `${bobX}px`;
+      cordHit.style.top = `${bobY + 14}px`;
+
+      const isDark = htmlEl.getAttribute("data-mode") === "dark";
+      const shadowAlpha = isDark ? 0.55 : 0.2;
+
+      // Shadow
+      ctx.save();
+      ctx.strokeStyle = `rgba(0,0,0,${shadowAlpha})`;
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(anchorX + 5, 0);
+      ctx.quadraticCurveTo((anchorX + bobX) / 2 + 6, bobY * 0.55, bobX + 5, bobY);
+      ctx.stroke();
+      ctx.restore();
+
+      // Braided beige cord
+      const grad = ctx.createLinearGradient(anchorX - 2, 0, bobX + 2, bobY);
+      grad.addColorStop(0, "#b8a895");
+      grad.addColorStop(0.5, "#d8cbb8");
+      grad.addColorStop(1, "#9c8a75");
+      ctx.strokeStyle = grad;
+      ctx.lineWidth = 2.6;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(anchorX, 0);
+      ctx.quadraticCurveTo((anchorX + bobX) / 2, bobY * 0.55, bobX, bobY);
+      ctx.stroke();
+
+      // Teardrop wooden/brass fob
+      const angle = Math.atan2(bobX - anchorX, Math.max(40, bobY)) * 0.65;
+      ctx.save();
+      ctx.translate(bobX, bobY);
+      ctx.rotate(-angle);
+
+      ctx.shadowColor = `rgba(0,0,0,${shadowAlpha})`;
+      ctx.shadowBlur = 10;
+      ctx.shadowOffsetX = 4;
+      ctx.shadowOffsetY = 5;
+
+      // Brass collar
+      ctx.fillStyle = "#c9a866";
+      ctx.fillRect(-3.5, -2, 7, 5);
+
+      // Teardrop weight
+      const fobGrad = ctx.createRadialGradient(-3, 12, 2, 0, 14, 15);
+      fobGrad.addColorStop(0, "#d9b078");
+      fobGrad.addColorStop(0.55, "#8f5932");
+      fobGrad.addColorStop(1, "#482914");
+      ctx.fillStyle = fobGrad;
+
+      ctx.beginPath();
+      ctx.moveTo(0, 2);
+      ctx.bezierCurveTo(9, 10, 10, 24, 0, 27);
+      ctx.bezierCurveTo(-10, 24, -9, 10, 0, 2);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+
+      window.requestAnimationFrame(draw);
+    }
+
+    window.requestAnimationFrame(draw);
+  }
+
+  /* ------------------------------------------------------------------------
+     4. Tilted 3D Spiral Flip-Calendar (#cal)
+     ------------------------------------------------------------------------ */
+  let roleIndex = 0;
+  let calFlipping = false;
+
+  function calcCalWidth(text) {
+    return `${Math.max(6.2, text.length * 0.48 + 1.9).toFixed(2)}em`;
   }
 
   function initFlipCalendar() {
-    buildSpiralRings();
-    flipRoleCurrent.textContent = DATA.identity.roles[0];
-    flipRoleNext.textContent = DATA.identity.roles[1] || DATA.identity.roles[0];
+    calHoles.innerHTML = "";
+    calRings.innerHTML = "";
+    for (let i = 0; i < 12; i++) {
+      calHoles.appendChild(document.createElement("i"));
+      calRings.appendChild(document.createElement("i"));
+    }
 
-    window.setInterval(flipToNextRole, 2700);
-    flipCalendar.addEventListener("click", flipToNextRole);
-    flipCalendar.addEventListener("keydown", (event) => {
-      if (event.key === "Enter" || event.key === " ") {
-        event.preventDefault();
-        flipToNextRole();
+    const total = DATA.identity.roles.length;
+    const setSurface = (idx) => {
+      const label = DATA.identity.roles[idx];
+      const counter = `${String(idx + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
+      calTitle.textContent = label;
+      calIdx.textContent = counter;
+      calBody.style.setProperty("--cal-w", calcCalWidth(label));
+    };
+
+    setSurface(0);
+
+    function flipNext() {
+      if (calFlipping || total < 2) return;
+      calFlipping = true;
+
+      const curLabel = DATA.identity.roles[roleIndex];
+      const curCounter = `${String(roleIndex + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
+      const nextIdx = (roleIndex + 1) % total;
+      const nextLabel = DATA.identity.roles[nextIdx];
+      const nextCounter = `${String(nextIdx + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
+
+      calLeafFrontTitle.textContent = curLabel;
+      calLeafFrontIdx.textContent = curCounter;
+      calLeafRearTitle.textContent = nextLabel;
+      calLeafRearIdx.textContent = nextCounter;
+
+      calTitle.textContent = nextLabel;
+      calIdx.textContent = nextCounter;
+      calBody.style.setProperty("--cal-w", calcCalWidth(nextLabel));
+
+      cal.classList.remove("is-flipping");
+      void cal.offsetWidth;
+      cal.classList.add("is-flipping");
+
+      window.setTimeout(() => {
+        roleIndex = nextIdx;
+        cal.classList.remove("is-flipping");
+        calFlipping = false;
+      }, 560);
+    }
+
+    window.setInterval(flipNext, 2700);
+    cal.addEventListener("click", flipNext);
+    cal.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        flipNext();
       }
     });
   }
 
   /* ------------------------------------------------------------------------
-     4 Arched Doors ("Magic happens behind the doors")
+     5. 3D Holographic Ability Card Modal (.holo / .hc)
      ------------------------------------------------------------------------ */
-  function renderDoorDetail(door) {
-    detailTitle.textContent = door.title;
-    detailTagline.textContent = door.tagline;
-    detailDeliverables.innerHTML = "";
-    door.deliverables.forEach((item) => {
-      const li = document.createElement("li");
-      li.innerHTML = `<span class="detail-check" aria-hidden="true">✓</span><span>${item}</span>`;
-      detailDeliverables.appendChild(li);
+  function initHoloCard() {
+    if (!holoModal || !openHoloBtn) return;
+
+    const open = () => {
+      holoModal.hidden = false;
+      document.body.style.overflow = "hidden";
+    };
+
+    const close = () => {
+      holoModal.hidden = true;
+      holoCard.classList.remove("is-flipped");
+      holoCard.style.setProperty("--rx", "0deg");
+      holoCard.style.setProperty("--ry", "0deg");
+      document.body.style.overflow = "";
+    };
+
+    openHoloBtn.addEventListener("click", open);
+    closeHoloBtn.addEventListener("click", close);
+    holoModal.addEventListener("click", (e) => {
+      if (e.target === holoModal || e.target === hcStage) close();
     });
+
+    holoCard.addEventListener("click", () => {
+      holoCard.classList.toggle("is-flipped");
+    });
+
+    holoCard.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        holoCard.classList.toggle("is-flipped");
+      }
+    });
+
+    hcStage.addEventListener("pointermove", (e) => {
+      const rect = holoCard.getBoundingClientRect();
+      const px = (e.clientX - rect.left) / rect.width;
+      const py = (e.clientY - rect.top) / rect.height;
+      const ry = (px - 0.5) * 24;
+      const rx = (0.5 - py) * 20;
+      holoCard.style.setProperty("--rx", `${rx.toFixed(2)}deg`);
+      holoCard.style.setProperty("--ry", `${ry.toFixed(2)}deg`);
+      holoCard.style.setProperty("--mx", `${(px * 100).toFixed(1)}%`);
+      holoCard.style.setProperty("--my", `${(py * 100).toFixed(1)}%`);
+    });
+
+    hcStage.addEventListener("pointerleave", () => {
+      holoCard.style.setProperty("--rx", "0deg");
+      holoCard.style.setProperty("--ry", "0deg");
+    });
+
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !holoModal.hidden) close();
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     6. Architectural Fluted Doors Wall + Floating #dinfo + Portal Entry
+     ------------------------------------------------------------------------ */
+  let isDoorTransitioning = false;
+  let suppressHashRoute = false;
+
+  function showDoorInfo(door, unitEl, index) {
+    dinfoTitle.textContent = door.title;
+    dinfoSub.textContent = door.tagline;
+    dinfoList.innerHTML = "";
+
+    door.deliverables.forEach((item, idx) => {
+      const li = document.createElement("li");
+      li.style.animationDelay = `${idx * 50}ms`;
+      li.innerHTML = `<span class="dinfo__chk" aria-hidden="true">✓</span><span>${item}</span>`;
+      dinfoList.appendChild(li);
+    });
+
+    dinfo.hidden = false;
+
+    if (window.innerWidth > 960) {
+      const stageRect = doorsRow.getBoundingClientRect();
+      const unitRect = unitEl.getBoundingClientRect();
+      if (index < 2) {
+        // Doors 1-2: show details to the right
+        dinfo.style.left = `${unitRect.right - stageRect.left + 36}px`;
+        dinfo.style.right = "auto";
+      } else {
+        // Doors 3-4: show details to the left
+        dinfo.style.right = `${stageRect.right - unitRect.left + 36}px`;
+        dinfo.style.left = "auto";
+      }
+    } else {
+      dinfo.style.left = "";
+      dinfo.style.right = "";
+    }
+  }
+
+  function hideDoorInfo() {
+    dinfo.hidden = true;
   }
 
   function initDoors() {
     doorsRow.innerHTML = "";
 
     DATA.doors.forEach((door, idx) => {
-      const frame = document.createElement("div");
-      frame.className = "door-frame";
-      frame.setAttribute("role", "listitem");
+      const unit = document.createElement("div");
+      unit.className = "unit";
+      unit.setAttribute("role", "listitem");
 
-      const button = document.createElement("button");
-      button.type = "button";
-      button.className = "door-leaf";
-      button.style.setProperty("--door-color", door.color);
-      button.setAttribute("aria-label", `Enter ${door.title} door`);
-      button.innerHTML = `
-        <span class="door-plaque">${door.title}</span>
-        <span class="door-handle" aria-hidden="true"></span>
-        <span class="door-tooltip" aria-hidden="true">Click to enter</span>
+      unit.innerHTML = `
+        <div class="doorway">
+          <div class="casing">
+            <div class="room">
+              <button
+                type="button"
+                class="door"
+                style="--door: ${door.color}; --door-dk: ${door.colorDark};"
+                aria-label="Enter ${door.title} door"
+              >
+                <span class="door__flute" aria-hidden="true"></span>
+                <span class="plate">${door.plateLabel}</span>
+                <span class="handle" aria-hidden="true">
+                  <span class="handle__lever"></span>
+                  <span class="handle__lock"></span>
+                </span>
+              </button>
+              <span class="sill" aria-hidden="true"></span>
+            </div>
+          </div>
+        </div>
       `;
 
-      const activateHover = () => {
-        doorsRow.classList.add("has-hover");
-        doorsRow.querySelectorAll(".door-frame").forEach((el) => el.classList.remove("is-hovered"));
-        frame.classList.add("is-hovered");
-        renderDoorDetail(door);
+      const doorBtn = unit.querySelector(".door");
+
+      const onEnter = () => {
+        if (isDoorTransitioning) return;
+        doorsSection.classList.add("focus");
+        doorsRow.querySelectorAll(".unit").forEach((el) => el.classList.remove("on"));
+        unit.classList.add("on");
+        showDoorInfo(door, unit, idx);
+        doorCursor.classList.add("is-visible");
       };
 
-      const clearHover = () => {
-        doorsRow.classList.remove("has-hover");
-        frame.classList.remove("is-hovered");
+      const onLeave = () => {
+        if (isDoorTransitioning) return;
+        doorsSection.classList.remove("focus");
+        unit.classList.remove("on");
+        hideDoorInfo();
+        doorCursor.classList.remove("is-visible");
       };
 
-      frame.addEventListener("mouseenter", activateHover);
-      frame.addEventListener("mouseleave", clearHover);
-      button.addEventListener("focus", activateHover);
-      button.addEventListener("blur", clearHover);
-      button.addEventListener("click", () => {
-        enterDoorWithAnimation(door.slug, frame);
+      unit.addEventListener("mouseenter", onEnter);
+      unit.addEventListener("mouseleave", onLeave);
+      doorBtn.addEventListener("focus", onEnter);
+      doorBtn.addEventListener("blur", onLeave);
+      doorBtn.addEventListener("click", () => {
+        enterDoorWithAnimation(door.slug, unit);
       });
 
-      frame.appendChild(button);
-      doorsRow.appendChild(frame);
+      doorsRow.appendChild(unit);
+    });
 
-      if (idx === 0) {
-        renderDoorDetail(door);
-      }
+    doorsRow.addEventListener("pointermove", (e) => {
+      doorCursor.style.left = `${e.clientX}px`;
+      doorCursor.style.top = `${e.clientY}px`;
+    });
+
+    doorsRow.addEventListener("pointerleave", () => {
+      doorCursor.classList.remove("is-visible");
     });
   }
 
-  /* ------------------------------------------------------------------------
-     Discipline Showcase View (Blank Behind Doors, Ready for Projects)
-     ------------------------------------------------------------------------ */
   function renderProjectsOrBlank(door) {
     disciplineProjects.innerHTML = "";
+    const count = door.projects ? door.projects.length : 0;
+    disciplineCount.textContent = `${String(count).padStart(2, "0")} ${count === 1 ? "PROJECT" : "PROJECTS"}`;
 
-    if (!door.projects || door.projects.length === 0) {
+    if (count === 0) {
       const blank = document.createElement("div");
       blank.className = "blank-door-canvas";
       blank.innerHTML = `
@@ -289,42 +646,31 @@
     }
 
     door.projects.forEach((project) => {
-      const row = document.createElement("article");
-      row.className = "project-row";
-      const tagsHtml = (project.tags || [])
-        .map((tag) => `<span class="chip">${tag}</span>`)
-        .join("");
-
+      const card = document.createElement("article");
+      card.className = "project-card";
+      const tagsHtml = (project.tags || []).map((t) => `<span class="chip-tag">${t}</span>`).join("");
       const actionUrl = project.liveUrl || project.repoUrl;
-      const actionLabel = project.liveUrl ? "View live site ↗" : "View repository ↗";
+      const actionLabel = project.liveUrl ? "View live ↗" : "Repository ↗";
       const actionHtml = actionUrl
-        ? `<a href="${actionUrl}" target="_blank" rel="noopener noreferrer" class="pill-btn pill-primary">${actionLabel}</a>`
+        ? `<a href="${actionUrl}" target="_blank" rel="noopener noreferrer" class="pill pill--dark pill--arrow"><span>${actionLabel}</span></a>`
         : "";
-
-      const imageHtml = project.image
-        ? `<img src="${project.image}" alt="${project.title} preview" loading="lazy" />`
+      const imgHtml = project.image
+        ? `<img src="${project.image}" alt="${project.title}" loading="lazy" />`
         : `<div class="imac-screen-wire">${project.title}</div>`;
 
-      row.innerHTML = `
-        <div class="project-info">
-          <span class="project-type">${project.type || "PROJECT"} · ${project.subtitle || ""}</span>
-          <h2 class="project-title">${project.title}</h2>
-          <p class="project-desc">${project.description}</p>
-          <div class="timeline-chips" style="margin-bottom: 20px;">${tagsHtml}</div>
+      card.innerHTML = `
+        <div>
+          <span class="project-card__meta">${project.type || "BUILD"} · ${project.subtitle || ""}</span>
+          <h2 class="project-card__title">${project.title}</h2>
+          <p class="project-card__desc">${project.description}</p>
+          <div class="discipline-deliverables" style="margin-bottom: 1.25rem;">${tagsHtml}</div>
           ${actionHtml}
         </div>
-        <div class="project-mockup-card">
-          <div class="imac-bezel">${imageHtml}</div>
-          <div class="imac-chin"></div>
-          <div class="imac-foot"></div>
-        </div>
+        <div class="project-card__mon">${imgHtml}</div>
       `;
-      disciplineProjects.appendChild(row);
+      disciplineProjects.appendChild(card);
     });
   }
-
-  let isDoorTransitioning = false;
-  let suppressHashRoute = false;
 
   function openDiscipline(slug, animateRoom) {
     const door = DATA.doors.find((d) => d.slug === slug);
@@ -332,8 +678,7 @@
 
     homeView.hidden = true;
     disciplineView.hidden = false;
-    disciplineView.classList.remove("is-leaving-room", "is-entering-room");
-
+    disciplineView.classList.remove("is-entering-room");
     if (animateRoom) {
       void disciplineView.offsetWidth;
       disciplineView.classList.add("is-entering-room");
@@ -344,7 +689,7 @@
     disciplineTitle.textContent = door.title;
     disciplineSubtitle.textContent = door.pageSubtitle;
     disciplineDeliverables.innerHTML = door.deliverables
-      .map((item) => `<span class="chip">${item}</span>`)
+      .map((item) => `<span class="chip-tag">${item}</span>`)
       .join("");
 
     renderProjectsOrBlank(door);
@@ -354,56 +699,52 @@
   }
 
   function closeDiscipline(scrollToDoors) {
-    disciplineView.classList.remove("is-entering-room", "is-leaving-room");
+    disciplineView.classList.remove("is-entering-room");
     disciplineView.hidden = true;
     homeView.hidden = false;
     setActiveNav({ navKey: "home" });
     if (scrollToDoors) {
-      const doorsEl = document.getElementById("doors");
-      if (doorsEl) {
-        doorsEl.scrollIntoView({ behavior: "smooth" });
-      }
+      doorsSection?.scrollIntoView({ behavior: "smooth" });
     }
   }
 
-  function enterDoorWithAnimation(slug, doorFrameEl) {
+  function enterDoorWithAnimation(slug, unitEl) {
     const door = DATA.doors.find((d) => d.slug === slug);
     if (!door || isDoorTransitioning) return;
 
-    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (prefersReduced || !doorPortalOverlay) {
+    doorCursor.classList.remove("is-visible");
+    hideDoorInfo();
+
+    if (prefersReduced() || !doorPortalOverlay) {
       window.location.hash = `#door/${slug}`;
       return;
     }
 
     isDoorTransitioning = true;
 
-    const rect = doorFrameEl
-      ? doorFrameEl.getBoundingClientRect()
+    const rect = unitEl
+      ? unitEl.getBoundingClientRect()
       : {
-          left: window.innerWidth / 2 - 105,
-          top: window.innerHeight / 2 - 205,
-          width: 210,
-          height: 410,
+          left: window.innerWidth / 2 - 110,
+          top: window.innerHeight / 2 - 220,
+          width: 220,
+          height: 440,
         };
 
-    const centerX = rect.left + rect.width / 2;
-    const centerY = rect.top + rect.height / 2;
-
-    doorPortalOverlay.style.setProperty("--portal-x", `${centerX}px`);
-    doorPortalOverlay.style.setProperty("--portal-y", `${centerY}px`);
+    doorPortalOverlay.style.setProperty("--portal-x", `${rect.left + rect.width / 2}px`);
+    doorPortalOverlay.style.setProperty("--portal-y", `${rect.top + rect.height / 2}px`);
     doorPortalOverlay.style.setProperty("--portal-w", `${Math.max(160, rect.width)}px`);
     doorPortalOverlay.style.setProperty("--portal-h", `${Math.max(300, rect.height)}px`);
     doorPortalOverlay.style.setProperty("--portal-color", door.color);
     portalLabel.textContent = door.title;
 
-    if (doorFrameEl) {
-      doorsRow.classList.add("is-entering");
-      doorsRow.querySelectorAll(".door-frame").forEach((el) => el.classList.remove("is-opening"));
-      doorFrameEl.classList.add("is-opening");
+    if (unitEl) {
+      doorsSection.classList.add("is-entering");
+      doorsRow.querySelectorAll(".unit").forEach((el) => el.classList.remove("is-opening"));
+      unitEl.classList.add("is-opening");
     }
 
-    const swingDelay = doorFrameEl ? 240 : 20;
+    const swingDelay = unitEl ? 250 : 20;
 
     window.setTimeout(() => {
       doorPortalOverlay.hidden = false;
@@ -416,10 +757,8 @@
         window.location.hash = `#door/${slug}`;
         openDiscipline(slug, true);
 
-        doorsRow.classList.remove("is-entering", "has-hover");
-        doorsRow
-          .querySelectorAll(".door-frame")
-          .forEach((el) => el.classList.remove("is-opening", "is-hovered"));
+        doorsSection.classList.remove("is-entering", "focus");
+        doorsRow.querySelectorAll(".unit").forEach((el) => el.classList.remove("is-opening", "on"));
 
         doorPortalOverlay.classList.add("is-fading");
 
@@ -428,7 +767,7 @@
           doorPortalOverlay.classList.remove("is-entering", "is-fading");
           suppressHashRoute = false;
           isDoorTransitioning = false;
-        }, 290);
+        }, 280);
       }, 520);
     }, swingDelay);
   }
@@ -436,22 +775,19 @@
   function exitDoorWithAnimation() {
     if (isDoorTransitioning) return;
 
-    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (prefersReduced || !doorPortalOverlay) {
-      history.replaceState(null, "", "#doors");
+    if (prefersReduced() || !doorPortalOverlay) {
+      history.replaceState(null, "", "#works");
       closeDiscipline(true);
       return;
     }
 
     isDoorTransitioning = true;
-    disciplineView.classList.add("is-leaving-room");
-
     doorPortalOverlay.hidden = false;
     doorPortalOverlay.classList.remove("is-entering", "is-fading");
     doorPortalOverlay.classList.add("is-exiting");
 
     window.setTimeout(() => {
-      history.replaceState(null, "", "#doors");
+      history.replaceState(null, "", "#works");
       closeDiscipline(true);
 
       window.setTimeout(() => {
@@ -459,227 +795,11 @@
         doorPortalOverlay.classList.remove("is-exiting");
         isDoorTransitioning = false;
       }, 280);
-    }, 240);
+    }, 200);
   }
 
   /* ------------------------------------------------------------------------
-     My Story Timeline + Rolling Odometer Year
-     ------------------------------------------------------------------------ */
-  let odometerReels = [];
-
-  function initOdometer() {
-    odometerDigits.innerHTML = "";
-    odometerReels = [];
-
-    for (let pos = 0; pos < 4; pos++) {
-      const win = document.createElement("span");
-      win.className = "odometer-window";
-      const reel = document.createElement("span");
-      reel.className = "odometer-reel";
-
-      for (let d = 0; d <= 9; d++) {
-        const digitSpan = document.createElement("span");
-        digitSpan.textContent = String(d);
-        reel.appendChild(digitSpan);
-      }
-
-      win.appendChild(reel);
-      odometerDigits.appendChild(win);
-      odometerReels.push(reel);
-    }
-  }
-
-  function setOdometerYear(yearStr) {
-    const padded = String(yearStr || "2026").padStart(4, "0").slice(0, 4);
-    odometerReels.forEach((reel, idx) => {
-      const digit = Number(padded[idx]) || 0;
-      reel.style.transform = `translateY(-${digit * 10}%)`;
-    });
-  }
-
-  function setActiveMilestone(index) {
-    const total = DATA.story.length;
-    const clamped = Math.max(0, Math.min(total - 1, index));
-    const item = DATA.story[clamped];
-
-    setOdometerYear(item.year);
-    storyActiveRange.textContent = item.dateRange;
-    storyCounter.textContent = `${String(clamped + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
-    storyProgressFill.style.width = `${((clamped + 1) / total) * 100}%`;
-
-    timelineList.querySelectorAll(".timeline-item").forEach((el, idx) => {
-      el.classList.toggle("is-active", idx === clamped);
-    });
-  }
-
-  function initTimeline() {
-    initOdometer();
-    timelineList.innerHTML = "";
-
-    DATA.story.forEach((milestone, idx) => {
-      const article = document.createElement("article");
-      article.className = "timeline-item" + (idx === 0 ? " is-active" : "");
-      article.dataset.storyIndex = String(idx);
-
-      const chipsHtml = milestone.highlights
-        .map((chip) => `<span class="chip">${chip}</span>`)
-        .join("");
-
-      article.innerHTML = `
-        <span class="timeline-node" aria-hidden="true"></span>
-        <span class="timeline-date">${milestone.dateRange}</span>
-        <h3 class="timeline-title">${milestone.title}</h3>
-        <p class="timeline-org">${milestone.org}</p>
-        <p class="timeline-summary">${milestone.summary}</p>
-        <div class="timeline-chips">${chipsHtml}</div>
-      `;
-
-      timelineList.appendChild(article);
-    });
-
-    bioNoteEyebrow.textContent = DATA.bioNote.eyebrow;
-    bioNoteText.textContent = DATA.bioNote.text;
-
-    setActiveMilestone(0);
-
-    const items = Array.from(timelineList.querySelectorAll(".timeline-item"));
-    const updateActiveFromScroll = () => {
-      if (homeView.hidden) return;
-      const anchorY = window.innerHeight * 0.42;
-      let bestIdx = 0;
-      let bestDist = Infinity;
-
-      items.forEach((el, idx) => {
-        const rect = el.getBoundingClientRect();
-        const center = rect.top + rect.height * 0.35;
-        const dist = Math.abs(center - anchorY);
-        if (dist < bestDist) {
-          bestDist = dist;
-          bestIdx = idx;
-        }
-      });
-
-      setActiveMilestone(bestIdx);
-    };
-
-    window.addEventListener("scroll", updateActiveFromScroll, { passive: true });
-  }
-
-  /* ------------------------------------------------------------------------
-     Socials, Routing & Contact Modal
-     ------------------------------------------------------------------------ */
-  function renderSocialLinks(container) {
-    container.innerHTML = "";
-
-    const mailLink = document.createElement("a");
-    mailLink.href = `mailto:${DATA.identity.email}`;
-    mailLink.className = "social-pill";
-    mailLink.innerHTML = `<span>${DATA.identity.email}</span><span aria-hidden="true">↗</span>`;
-    container.appendChild(mailLink);
-
-    DATA.identity.socials.forEach((soc) => {
-      const link = document.createElement("a");
-      link.href = soc.url;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      link.className = "social-pill";
-      link.innerHTML = `<span>${soc.label}</span><span aria-hidden="true">↗</span>`;
-      container.appendChild(link);
-    });
-  }
-
-  function initContactModal() {
-    renderSocialLinks(ctaSocials);
-    renderSocialLinks(modalSocials);
-    modalEmailText.textContent = DATA.identity.email;
-
-    const openModal = () => {
-      contactModal.hidden = false;
-      document.body.style.overflow = "hidden";
-    };
-
-    const closeModal = () => {
-      contactModal.hidden = true;
-      document.body.style.overflow = "";
-    };
-
-    document.querySelectorAll("[data-open-contact]").forEach((btn) => {
-      btn.addEventListener("click", openModal);
-    });
-
-    closeContactModal.addEventListener("click", closeModal);
-    contactModal.addEventListener("click", (event) => {
-      if (event.target === contactModal) closeModal();
-    });
-
-    window.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && !contactModal.hidden) closeModal();
-    });
-
-    copyEmailBtn.addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(DATA.identity.email);
-        copyEmailBtn.textContent = "Copied!";
-      } catch (_) {
-        copyEmailBtn.textContent = DATA.identity.email;
-      }
-      window.setTimeout(() => {
-        copyEmailBtn.textContent = "Copy email";
-      }, 2000);
-    });
-
-    contactForm.addEventListener("submit", (event) => {
-      event.preventDefault();
-      const name = document.getElementById("senderName").value.trim();
-      const topic = document.getElementById("projectTopic").value;
-      const msg = document.getElementById("senderMessage").value.trim();
-
-      const subject = encodeURIComponent(`[Portfolio] ${topic} — from ${name}`);
-      const body = encodeURIComponent(`Hi Ayyan,\n\n${msg}\n\nBest,\n${name}`);
-      window.location.href = `mailto:${DATA.identity.email}?subject=${subject}&body=${body}`;
-      closeModal();
-    });
-  }
-
-  function setActiveNav({ navKey, doorSlug }) {
-    document.querySelectorAll(".nav-link").forEach((link) => {
-      const matchesDoor = doorSlug && link.dataset.door === doorSlug;
-      const matchesNav = navKey && link.dataset.nav === navKey;
-      link.classList.toggle("is-active", Boolean(matchesDoor || matchesNav));
-    });
-  }
-
-  function handleRoute() {
-    if (suppressHashRoute) return;
-    const hash = window.location.hash || "#home";
-    if (hash.startsWith("#door/")) {
-      const slug = hash.replace("#door/", "").trim();
-      if (openDiscipline(slug, true)) return;
-    }
-
-    if (!disciplineView.hidden) {
-      closeDiscipline(false);
-    }
-
-    if (hash === "#stack") {
-      setActiveNav({ navKey: "stack" });
-      document.getElementById("stack")?.scrollIntoView({ behavior: "smooth" });
-    } else if (hash === "#my-story") {
-      setActiveNav({ navKey: "story" });
-      document.getElementById("my-story")?.scrollIntoView({ behavior: "smooth" });
-    } else if (hash === "#contact") {
-      setActiveNav({ navKey: "contact" });
-      document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
-    } else if (hash === "#doors") {
-      setActiveNav({ navKey: "home" });
-      document.getElementById("doors")?.scrollIntoView({ behavior: "smooth" });
-    } else {
-      setActiveNav({ navKey: "home" });
-    }
-  }
-
-  /* ------------------------------------------------------------------------
-     Languages & Toolkit — Mechanical Keycap Workbench + Studio Tool Tray
+     7. Tools on my desk — Mechanical Keycap Workbench & Studio Tool Tray
      ------------------------------------------------------------------------ */
   const TOOL_ICONS = {
     canva: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M14.8 9.4a3.5 3.5 0 1 0 0 5.2"/></svg>`,
@@ -709,25 +829,21 @@
       osc.type = "triangle";
       osc.frequency.setValueAtTime(190, now);
       osc.frequency.exponentialRampToValueAtTime(58, now + 0.045);
-
       gain.gain.setValueAtTime(0.18, now);
       gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
-
       osc.connect(gain);
       gain.connect(audioCtx.destination);
       osc.start(now);
       osc.stop(now + 0.055);
     }
 
-    if (sfxToggle) {
-      sfxToggle.addEventListener("click", () => {
-        sfxEnabled = !sfxEnabled;
-        sfxToggle.classList.toggle("is-on", sfxEnabled);
-        sfxToggle.setAttribute("aria-pressed", String(sfxEnabled));
-        sfxLabel.textContent = sfxEnabled ? "SFX: ON" : "SFX: OFF";
-        if (sfxEnabled) playMechanicalClick();
-      });
-    }
+    sfxToggle?.addEventListener("click", () => {
+      sfxEnabled = !sfxEnabled;
+      sfxToggle.classList.toggle("is-on", sfxEnabled);
+      sfxToggle.setAttribute("aria-pressed", String(sfxEnabled));
+      sfxLabel.textContent = sfxEnabled ? "SFX: ON" : "SFX: OFF";
+      if (sfxEnabled) playMechanicalClick();
+    });
 
     function updateReadout(item, isLanguage) {
       oledReadout.classList.add("is-updating");
@@ -735,26 +851,22 @@
       oledTitle.textContent = item.label;
       oledSummary.textContent = item.summary;
       oledSnippet.textContent = isLanguage ? item.snippet : item.workflowNote;
-
       if (item.url) {
         oledLink.href = item.url;
         oledLink.hidden = false;
       } else {
         oledLink.hidden = true;
       }
-
-      window.setTimeout(() => {
-        oledReadout.classList.remove("is-updating");
-      }, 120);
+      window.setTimeout(() => oledReadout.classList.remove("is-updating"), 120);
     }
 
-    function clearActiveSelection() {
+    function clearSelection() {
       keycapDeck.querySelectorAll(".keycap-btn").forEach((el) => el.classList.remove("is-active"));
       toolTray.querySelectorAll(".tool-token").forEach((el) => el.classList.remove("is-active"));
     }
 
     function selectLanguage(lang, btn) {
-      clearActiveSelection();
+      clearSelection();
       btn.classList.add("is-active", "is-pressed");
       playMechanicalClick();
       updateReadout(lang, true);
@@ -762,15 +874,14 @@
     }
 
     function selectTool(tool, btn) {
-      clearActiveSelection();
+      clearSelection();
       btn.classList.add("is-active");
       playMechanicalClick();
       updateReadout(tool, false);
     }
 
-    const keycapButtonsByHotkey = new Map();
+    const keyMap = new Map();
     keycapDeck.innerHTML = "";
-
     DATA.stack.languages.forEach((lang) => {
       const btn = document.createElement("button");
       btn.type = "button";
@@ -785,10 +896,9 @@
         </span>
         <span class="keycap-legend">${lang.label}</span>
       `;
-
       btn.addEventListener("click", () => selectLanguage(lang, btn));
       keycapDeck.appendChild(btn);
-      keycapButtonsByHotkey.set(lang.hotkey, { lang, btn });
+      keyMap.set(lang.hotkey, { lang, btn });
     });
 
     toolTray.innerHTML = "";
@@ -806,44 +916,361 @@
           <span class="tool-token-role">${tool.role}</span>
         </span>
       `;
-
       btn.addEventListener("click", () => selectTool(tool, btn));
       toolTray.appendChild(btn);
     });
 
-    // Default active language: C++ (index 5)
-    const defaultLang = DATA.stack.languages[DATA.stack.languages.length - 1];
-    const defaultEntry = keycapButtonsByHotkey.get(defaultLang.hotkey);
-    if (defaultEntry) {
-      defaultEntry.btn.classList.add("is-active");
-      updateReadout(defaultEntry.lang, true);
+    const def = DATA.stack.languages[DATA.stack.languages.length - 1];
+    const defEntry = keyMap.get(def.hotkey);
+    if (defEntry) {
+      defEntry.btn.classList.add("is-active");
+      updateReadout(defEntry.lang, true);
     }
 
-    // Physical keyboard 1–6 shortcuts when browsing home view
-    window.addEventListener("keydown", (event) => {
-      if (homeView.hidden || !contactModal.hidden) return;
+    window.addEventListener("keydown", (e) => {
+      if (homeView.hidden || !contactModal.hidden || !holoModal.hidden) return;
       const tag = document.activeElement?.tagName;
       if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
-      if (event.metaKey || event.ctrlKey || event.altKey) return;
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      const match = keyMap.get(e.key);
+      if (match) selectLanguage(match.lang, match.btn);
+    });
+  }
 
-      const match = keycapButtonsByHotkey.get(event.key);
-      if (match) {
-        selectLanguage(match.lang, match.btn);
+  /* ------------------------------------------------------------------------
+     8. My Story — Orbital Canvas + Rolling Odometer + Editorial Chapters
+     ------------------------------------------------------------------------ */
+  let digitReels = [];
+
+  function initYearReels() {
+    storyYear.innerHTML = "";
+    digitReels = [];
+    for (let i = 0; i < 4; i++) {
+      const dg = document.createElement("span");
+      dg.className = "dg";
+      const reel = document.createElement("span");
+      reel.className = "dg__reel";
+      for (let d = 0; d <= 9; d++) {
+        const s = document.createElement("span");
+        s.textContent = String(d);
+        reel.appendChild(s);
+      }
+      dg.appendChild(reel);
+      storyYear.appendChild(dg);
+      digitReels.push(reel);
+    }
+  }
+
+  function setYear(yr) {
+    const str = String(yr || "2026").padStart(4, "0").slice(0, 4);
+    digitReels.forEach((reel, i) => {
+      reel.style.setProperty("--d", str[i] || "0");
+    });
+  }
+
+  function initOrbitalCanvas() {
+    if (!storyOrbit) return;
+    const ctx = storyOrbit.getContext("2d");
+    let angle = 0;
+
+    function drawOrbit() {
+      const rect = storyOrbit.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      if (rect.width > 0 && rect.height > 0) {
+        const w = Math.round(rect.width);
+        const h = Math.round(rect.height);
+        if (storyOrbit.width !== w * dpr || storyOrbit.height !== h * dpr) {
+          storyOrbit.width = w * dpr;
+          storyOrbit.height = h * dpr;
+        }
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, w, h);
+
+        const cx = w * 0.46;
+        const cy = h * 0.5;
+        const isDark = htmlEl.getAttribute("data-mode") === "dark";
+        const strokeCol = isDark ? "rgba(232,228,224,0.08)" : "rgba(26,24,24,0.07)";
+
+        [95, 145, 200, 260].forEach((r, idx) => {
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.rotate(angle * (idx % 2 === 0 ? 1 : -0.7));
+          ctx.strokeStyle = strokeCol;
+          ctx.lineWidth = 1;
+          ctx.setLineDash([4, 7]);
+          ctx.beginPath();
+          ctx.arc(0, 0, r, 0, Math.PI * 2);
+          ctx.stroke();
+
+          ctx.fillStyle = isDark ? "rgba(232,228,224,0.22)" : "rgba(26,24,24,0.18)";
+          ctx.beginPath();
+          ctx.arc(r, 0, 2.4, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        });
+      }
+
+      if (!prefersReduced()) {
+        angle += 0.0022;
+        window.requestAnimationFrame(drawOrbit);
+      }
+    }
+
+    window.requestAnimationFrame(drawOrbit);
+  }
+
+  function initTimeline() {
+    initYearReels();
+    initOrbitalCanvas();
+
+    storyChapters.innerHTML = "";
+    DATA.story.forEach((chapter, idx) => {
+      const article = document.createElement("article");
+      article.className = "ch" + (idx === 0 ? " on" : "");
+      article.innerHTML = `
+        <span class="ch__date">${chapter.dateRange}</span>
+        <h3 class="ch__title">${chapter.title}</h3>
+        <p class="ch__org">${chapter.org}</p>
+        <ul class="ch__bullets">
+          ${chapter.bullets.map((b) => `<li>${b}</li>`).join("")}
+        </ul>
+      `;
+      storyChapters.appendChild(article);
+    });
+
+    bioNoteEyebrow.textContent = DATA.bioNote.eyebrow;
+    bioNoteText.textContent = DATA.bioNote.text;
+
+    const chapters = Array.from(storyChapters.querySelectorAll(".ch"));
+    const total = DATA.story.length;
+
+    function activateChapter(idx) {
+      const clamped = Math.max(0, Math.min(total - 1, idx));
+      const item = DATA.story[clamped];
+
+      setYear(item.year);
+      storyWhen.textContent = item.dateRange;
+      storyCounter.textContent = `${String(clamped + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
+      const progress = (clamped + 1) / total;
+      storyBarFill.style.width = `${progress * 100}%`;
+      storyDialSvg?.style.setProperty("--p", String(progress));
+
+      storySection.classList.toggle("is-now", Boolean(item.isNow));
+      storySection.style.setProperty("--amb-1", item.glowRgb);
+      storySection.style.setProperty("--amb-2", item.glowRgbAlt);
+
+      chapters.forEach((el, i) => el.classList.toggle("on", i === clamped));
+    }
+
+    activateChapter(0);
+
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (homeView.hidden) return;
+        const anchorY = window.innerHeight * 0.44;
+        let bestIdx = 0;
+        let bestDist = Infinity;
+
+        chapters.forEach((el, idx) => {
+          const rect = el.getBoundingClientRect();
+          const center = rect.top + rect.height * 0.35;
+          const dist = Math.abs(center - anchorY);
+          if (dist < bestDist) {
+            bestDist = dist;
+            bestIdx = idx;
+          }
+        });
+
+        activateChapter(bestIdx);
+
+        // Rail progress tail
+        const lineRect = storyChapters.getBoundingClientRect();
+        const mid = window.innerHeight * 0.5;
+        const pct = Math.max(0, Math.min(1, (mid - lineRect.top) / Math.max(1, lineRect.height)));
+        storyTail.style.height = `${(pct * 100).toFixed(1)}%`;
+      },
+      { passive: true }
+    );
+  }
+
+  /* ------------------------------------------------------------------------
+     9. Multi-Step Contact Modal, Back-to-Top Ring & Routing
+     ------------------------------------------------------------------------ */
+  function initContactModal() {
+    modalEmailText.textContent = DATA.identity.email;
+    modalSocials.innerHTML = "";
+    DATA.identity.socials.forEach((soc) => {
+      const a = document.createElement("a");
+      a.href = soc.url;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.className = "social-pill";
+      a.textContent = `${soc.label} ↗`;
+      modalSocials.appendChild(a);
+    });
+
+    let step = 1;
+    const totalSteps = 3;
+    const stepTitles = [
+      "Tell me what you need built.",
+      "What's your ideal timeline?",
+      "Where should I reach you?",
+    ];
+
+    function renderStep() {
+      enquiryForm.querySelectorAll(".qstep").forEach((el) => {
+        el.hidden = Number(el.dataset.step) !== step;
+      });
+      modalStepText.textContent = `${step} of ${totalSteps}`;
+      modalBarFill.style.width = `${(step / totalSteps) * 100}%`;
+      contactModalTitle.textContent = stepTitles[step - 1];
+      modalBackBtn.hidden = step === 1;
+      modalNextLabel.textContent = step === totalSteps ? "Send email" : "Next";
+    }
+
+    const open = () => {
+      step = 1;
+      renderStep();
+      contactModal.hidden = false;
+      document.body.style.overflow = "hidden";
+    };
+
+    const close = () => {
+      contactModal.hidden = true;
+      document.body.style.overflow = "";
+    };
+
+    document.querySelectorAll("[data-open-contact]").forEach((btn) => {
+      btn.addEventListener("click", open);
+    });
+
+    closeContactModal.addEventListener("click", close);
+    contactModal.addEventListener("click", (e) => {
+      if (e.target === contactModal) close();
+    });
+
+    modalBackBtn.addEventListener("click", () => {
+      if (step > 1) {
+        step -= 1;
+        renderStep();
       }
     });
+
+    modalNextBtn.addEventListener("click", () => {
+      if (step < totalSteps) {
+        step += 1;
+        renderStep();
+        return;
+      }
+
+      if (!enquiryForm.reportValidity()) return;
+      const service = enquiryForm.querySelector('input[name="service"]:checked')?.value || "Project";
+      const timeline = enquiryForm.querySelector('input[name="timeline"]:checked')?.value || "";
+      const name = document.getElementById("senderName").value.trim();
+      const msg = document.getElementById("senderMessage").value.trim();
+
+      const subject = encodeURIComponent(`[Portfolio] ${service} — ${name}`);
+      const body = encodeURIComponent(
+        `Hi Ayyan,\n\nService: ${service}\nTimeline: ${timeline}\n\n${msg}\n\nBest,\n${name}`
+      );
+      window.location.href = `mailto:${DATA.identity.email}?subject=${subject}&body=${body}`;
+      close();
+    });
+
+    copyEmailBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(DATA.identity.email);
+        copyEmailBtn.textContent = "Copied!";
+      } catch (_) {
+        copyEmailBtn.textContent = DATA.identity.email;
+      }
+      window.setTimeout(() => {
+        copyEmailBtn.textContent = "Copy email";
+      }, 2000);
+    });
+
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !contactModal.hidden) close();
+    });
+  }
+
+  function initToTop() {
+    const circumference = 2 * Math.PI * 21;
+    const footerEl = document.querySelector(".sf");
+
+    const scrollTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
+    toTopBtn.addEventListener("click", scrollTop);
+    footerTopBtn?.addEventListener("click", scrollTop);
+
+    window.addEventListener(
+      "scroll",
+      () => {
+        const y = window.scrollY;
+        const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const pct = Math.min(1, Math.max(0, y / max));
+
+        toTopBtn.classList.toggle("is-visible", y > 260);
+        toTopArc.style.strokeDashoffset = String(circumference * (1 - pct));
+
+        if (footerEl && !homeView.hidden) {
+          const footerTop = footerEl.getBoundingClientRect().top;
+          toTopBtn.setAttribute("data-on", footerTop < window.innerHeight - 36 ? "dark" : "light");
+        } else {
+          toTopBtn.setAttribute("data-on", "light");
+        }
+      },
+      { passive: true }
+    );
+  }
+
+  function setActiveNav({ navKey, doorSlug }) {
+    document.querySelectorAll(".nav__link").forEach((link) => {
+      const matchesDoor = doorSlug && link.dataset.door === doorSlug;
+      const matchesNav = navKey && link.dataset.nav === navKey;
+      link.classList.toggle("is-active", Boolean(matchesDoor || matchesNav));
+    });
+  }
+
+  function handleRoute() {
+    if (suppressHashRoute) return;
+    const hash = window.location.hash || "#home";
+    if (hash.startsWith("#door/")) {
+      const slug = hash.replace("#door/", "").trim();
+      if (openDiscipline(slug, true)) return;
+    }
+
+    if (!disciplineView.hidden) closeDiscipline(false);
+
+    if (hash === "#stack") {
+      setActiveNav({ navKey: "stack" });
+      document.getElementById("stack")?.scrollIntoView({ behavior: "smooth" });
+    } else if (hash === "#about") {
+      setActiveNav({ navKey: "story" });
+      document.getElementById("about")?.scrollIntoView({ behavior: "smooth" });
+    } else if (hash === "#contact") {
+      setActiveNav({ navKey: "contact" });
+      document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+    } else if (hash === "#works") {
+      setActiveNav({ navKey: "home" });
+      document.getElementById("works")?.scrollIntoView({ behavior: "smooth" });
+    } else {
+      setActiveNav({ navKey: "home" });
+    }
   }
 
   function initRouting() {
     backToDoorsBtn.addEventListener("click", exitDoorWithAnimation);
 
     document.querySelectorAll("[data-door]").forEach((link) => {
-      link.addEventListener("click", (event) => {
+      link.addEventListener("click", (e) => {
         const slug = link.dataset.door;
         if (!slug) return;
-        event.preventDefault();
+        e.preventDefault();
         if (!mobileNav.hidden) {
           mobileNav.hidden = true;
-          mobileMenuBtn.setAttribute("aria-expanded", "false");
+          menuBtn.setAttribute("aria-expanded", "false");
+          document.body.style.overflow = "";
         }
         if (!disciplineView.hidden) {
           openDiscipline(slug, true);
@@ -862,9 +1289,6 @@
     handleRoute();
   }
 
-  /* ------------------------------------------------------------------------
-     Hydrate Identity & Boot
-     ------------------------------------------------------------------------ */
   function hydrateIdentity() {
     document.getElementById("heroStatusBadge").textContent = DATA.identity.statusBadge;
     document.getElementById("heroName").textContent = DATA.identity.name;
@@ -873,14 +1297,17 @@
     document.getElementById("heroPortrait").src = DATA.identity.portrait;
   }
 
+  initLoader();
   hydrateIdentity();
-  initTheme();
+  initHeader();
   initClock();
-  initMobileMenu();
+  initPullCord();
   initFlipCalendar();
+  initHoloCard();
   initDoors();
   initWorkbench();
   initTimeline();
   initContactModal();
+  initToTop();
   initRouting();
 })();
