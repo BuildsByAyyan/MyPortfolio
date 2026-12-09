@@ -173,4 +173,145 @@ window.PORTFOLIO_DATA = {
     eyebrow: "Where I am right now",
     text: "I'm still early, and I'd rather say so than pretend otherwise. What I can offer right now is steady practice, comfort with Microsoft Office and Excel, and a habit of turning technical topics into something other people can follow. What I want next is to build real projects, learn machine learning properly, and find people to build them with.",
   },
+
+  stack: {
+    languages: [
+      {
+        id: "html",
+        label: "HTML",
+        hotkey: "1",
+        accent: "#C65D3B",
+        category: "LANGUAGE · KEY [1]",
+        summary:
+          "Semantic structure, accessible landmarks, and clean document markup for fast web experiences.",
+        snippet:
+          "<section id=\"stack\" aria-label=\"Languages &amp; Toolkit\">\n  <kbd class=\"keycap\">HTML5</kbd>\n</section>",
+      },
+      {
+        id: "css",
+        label: "CSS",
+        hotkey: "2",
+        accent: "#2B5082",
+        category: "LANGUAGE · KEY [2]",
+        summary:
+          "Responsive grid systems, custom variables, 3D tactile transforms, and smooth Light/Dark theming.",
+        snippet:
+          ".keycap:active { transform: translateY(5px);\n  box-shadow: 0 2px 0 var(--keycap-skirt); }",
+      },
+      {
+        id: "java",
+        label: "JAVA",
+        hotkey: "3",
+        accent: "#B86631",
+        category: "LANGUAGE · KEY [3]",
+        summary:
+          "Object-oriented class design, structured problem solving, and cross-platform application foundations.",
+        snippet:
+          "public record Skill(String name, String focus) {}\nnew Skill(\"Java\", \"OOP & Logic\");",
+      },
+      {
+        id: "python",
+        label: "PYTHON",
+        hotkey: "4",
+        accent: "#7C9A76",
+        category: "LANGUAGE · KEY [4]",
+        summary:
+          "Scripting, automation, and the foundation for my BS Artificial Intelligence & machine learning path.",
+        snippet:
+          "def learn_ai(practice: int) -> str:\n    return f\"building step {practice}\"",
+      },
+      {
+        id: "c",
+        label: "C",
+        hotkey: "5",
+        accent: "#534B5E",
+        category: "LANGUAGE · KEY [5]",
+        summary:
+          "Low-level memory awareness, pointers, loops, and core algorithmic thinking from the ground up.",
+        snippet:
+          "int main(void) {\n  printf(\"Clean logic, byte by byte.\\n\");\n}",
+      },
+      {
+        id: "cpp",
+        label: "C++",
+        hotkey: "6",
+        accent: "#3B6A9C",
+        category: "LANGUAGE · KEY [6]",
+        summary:
+          "Object-oriented programming labs at FAST NUCES—classes, encapsulation, and performance-minded code.",
+        snippet:
+          "class Portfolio { public:\n  void build() { std::cout << \"C++\"; }\n};",
+      },
+    ],
+    applications: [
+      {
+        id: "canva",
+        label: "Canva",
+        role: "Visual Design",
+        accent: "#2E8B99",
+        category: "APPLICATION · DESIGN",
+        summary:
+          "Quick layouts, technical presentation decks, and crisp social/brand graphics that anyone can follow.",
+        workflowNote: "Decks · Cloud & VR presentations · Brand visuals",
+        iconKey: "canva",
+      },
+      {
+        id: "photoshop",
+        label: "Photoshop",
+        role: "Image Editing",
+        accent: "#2B5082",
+        category: "APPLICATION · IMAGING",
+        summary:
+          "Portrait cutouts, compositing, typography treatments, and web-ready visual assets.",
+        workflowNote: "Cutouts · Retouching · Graphic compositions",
+        iconKey: "photoshop",
+      },
+      {
+        id: "github",
+        label: "GitHub",
+        role: "Code & Hosting",
+        accent: "#4E545C",
+        category: "APPLICATION · VERSION CONTROL",
+        summary:
+          "Version control, repositories, and shipping live static sites directly via GitHub Pages.",
+        workflowNote: "github.com/BuildsByAyyan · Git & Pages",
+        iconKey: "github",
+        url: "https://github.com/BuildsByAyyan",
+      },
+      {
+        id: "linkedin",
+        label: "LinkedIn",
+        role: "Networking",
+        accent: "#2B5E96",
+        category: "APPLICATION · NETWORK",
+        summary:
+          "Sharing milestones, connecting with AI & software builders, and open collaboration.",
+        workflowNote: "in/ayyan-amir-40a46044b · Open to connect",
+        iconKey: "linkedin",
+        url: "https://www.linkedin.com/in/ayyan-amir-40a46044b/",
+      },
+      {
+        id: "office",
+        label: "MS Office",
+        role: "Docs & Slides",
+        accent: "#B85735",
+        category: "APPLICATION · PRODUCTIVITY",
+        summary:
+          "Structured academic reports, research summaries, and clear technical documentation.",
+        workflowNote: "Word · PowerPoint · Technical reports",
+        iconKey: "office",
+      },
+      {
+        id: "excel",
+        label: "Excel",
+        role: "Data & Sheets",
+        accent: "#3D7A57",
+        category: "APPLICATION · ANALYTICS",
+        summary:
+          "Organizing datasets, formulas, tables, and structured calculations for everyday workflows.",
+        workflowNote: "Spreadsheets · Formulas · Clean data tables",
+        iconKey: "excel",
+      },
+    ],
+  },
 };

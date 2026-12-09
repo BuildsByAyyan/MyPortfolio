@@ -32,6 +32,17 @@
   const detailTagline = document.getElementById("detailTagline");
   const detailDeliverables = document.getElementById("detailDeliverables");
 
+  const oledReadout = document.getElementById("oledReadout");
+  const oledCategory = document.getElementById("oledCategory");
+  const oledTitle = document.getElementById("oledTitle");
+  const oledSummary = document.getElementById("oledSummary");
+  const oledSnippet = document.getElementById("oledSnippet");
+  const oledLink = document.getElementById("oledLink");
+  const sfxToggle = document.getElementById("sfxToggle");
+  const sfxLabel = document.getElementById("sfxLabel");
+  const keycapDeck = document.getElementById("keycapDeck");
+  const toolTray = document.getElementById("toolTray");
+
   const odometerDigits = document.getElementById("odometerDigits");
   const storyActiveRange = document.getElementById("storyActiveRange");
   const storyCounter = document.getElementById("storyCounter");
@@ -540,7 +551,10 @@
       closeDiscipline(false);
     }
 
-    if (hash === "#my-story") {
+    if (hash === "#stack") {
+      setActiveNav({ navKey: "stack" });
+      document.getElementById("stack")?.scrollIntoView({ behavior: "smooth" });
+    } else if (hash === "#my-story") {
       setActiveNav({ navKey: "story" });
       document.getElementById("my-story")?.scrollIntoView({ behavior: "smooth" });
     } else if (hash === "#contact") {
@@ -552,6 +566,161 @@
     } else {
       setActiveNav({ navKey: "home" });
     }
+  }
+
+  /* ------------------------------------------------------------------------
+     Languages & Toolkit — Mechanical Keycap Workbench + Studio Tool Tray
+     ------------------------------------------------------------------------ */
+  const TOOL_ICONS = {
+    canva: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M14.8 9.4a3.5 3.5 0 1 0 0 5.2"/></svg>`,
+    photoshop: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 16V8h2.6a2.2 2.2 0 0 1 0 4.4H8"/><path d="M15.8 11.4c-.7-.5-2-.4-2 .5s2.3.9 2.3 2.1c0 1-1.5 1.3-2.5.7"/></svg>`,
+    github: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4.5 1.4-4.5-2.3-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>`,
+    linkedin: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 11v5"/><path d="M8 8v.01"/><path d="M12 16v-5"/><path d="M16 16v-3a2 2 0 0 0-4 0"/></svg>`,
+    office: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>`,
+    excel: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="9" y1="4" x2="9" y2="20"/><line x1="15" y1="4" x2="15" y2="20"/><line x1="3" y1="15" x2="21" y2="15"/></svg>`,
+  };
+
+  function initWorkbench() {
+    if (!DATA.stack || !keycapDeck || !toolTray) return;
+
+    let sfxEnabled = false;
+    let audioCtx = null;
+
+    function playMechanicalClick() {
+      if (!sfxEnabled) return;
+      const AudioContextCtor = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextCtor) return;
+      if (!audioCtx) audioCtx = new AudioContextCtor();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(190, now);
+      osc.frequency.exponentialRampToValueAtTime(58, now + 0.045);
+
+      gain.gain.setValueAtTime(0.18, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.055);
+    }
+
+    if (sfxToggle) {
+      sfxToggle.addEventListener("click", () => {
+        sfxEnabled = !sfxEnabled;
+        sfxToggle.classList.toggle("is-on", sfxEnabled);
+        sfxToggle.setAttribute("aria-pressed", String(sfxEnabled));
+        sfxLabel.textContent = sfxEnabled ? "SFX: ON" : "SFX: OFF";
+        if (sfxEnabled) playMechanicalClick();
+      });
+    }
+
+    function updateReadout(item, isLanguage) {
+      oledReadout.classList.add("is-updating");
+      oledCategory.textContent = item.category;
+      oledTitle.textContent = item.label;
+      oledSummary.textContent = item.summary;
+      oledSnippet.textContent = isLanguage ? item.snippet : item.workflowNote;
+
+      if (item.url) {
+        oledLink.href = item.url;
+        oledLink.hidden = false;
+      } else {
+        oledLink.hidden = true;
+      }
+
+      window.setTimeout(() => {
+        oledReadout.classList.remove("is-updating");
+      }, 120);
+    }
+
+    function clearActiveSelection() {
+      keycapDeck.querySelectorAll(".keycap-btn").forEach((el) => el.classList.remove("is-active"));
+      toolTray.querySelectorAll(".tool-token").forEach((el) => el.classList.remove("is-active"));
+    }
+
+    function selectLanguage(lang, btn) {
+      clearActiveSelection();
+      btn.classList.add("is-active", "is-pressed");
+      playMechanicalClick();
+      updateReadout(lang, true);
+      window.setTimeout(() => btn.classList.remove("is-pressed"), 140);
+    }
+
+    function selectTool(tool, btn) {
+      clearActiveSelection();
+      btn.classList.add("is-active");
+      playMechanicalClick();
+      updateReadout(tool, false);
+    }
+
+    const keycapButtonsByHotkey = new Map();
+    keycapDeck.innerHTML = "";
+
+    DATA.stack.languages.forEach((lang) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "keycap-btn";
+      btn.style.setProperty("--key-accent", lang.accent);
+      btn.setAttribute("role", "listitem");
+      btn.setAttribute("aria-label", `${lang.label} language keycap (shortcut ${lang.hotkey})`);
+      btn.innerHTML = `
+        <span class="keycap-top-row">
+          <span class="keycap-hotkey">${lang.hotkey}</span>
+          <span class="keycap-led" aria-hidden="true"></span>
+        </span>
+        <span class="keycap-legend">${lang.label}</span>
+      `;
+
+      btn.addEventListener("click", () => selectLanguage(lang, btn));
+      keycapDeck.appendChild(btn);
+      keycapButtonsByHotkey.set(lang.hotkey, { lang, btn });
+    });
+
+    toolTray.innerHTML = "";
+    DATA.stack.applications.forEach((tool) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "tool-token";
+      btn.style.setProperty("--tool-accent", tool.accent);
+      btn.setAttribute("role", "listitem");
+      btn.setAttribute("aria-label", `${tool.label} — ${tool.role}`);
+      btn.innerHTML = `
+        <span class="tool-icon-badge" aria-hidden="true">${TOOL_ICONS[tool.iconKey] || ""}</span>
+        <span>
+          <span class="tool-token-title">${tool.label}</span>
+          <span class="tool-token-role">${tool.role}</span>
+        </span>
+      `;
+
+      btn.addEventListener("click", () => selectTool(tool, btn));
+      toolTray.appendChild(btn);
+    });
+
+    // Default active language: C++ (index 5)
+    const defaultLang = DATA.stack.languages[DATA.stack.languages.length - 1];
+    const defaultEntry = keycapButtonsByHotkey.get(defaultLang.hotkey);
+    if (defaultEntry) {
+      defaultEntry.btn.classList.add("is-active");
+      updateReadout(defaultEntry.lang, true);
+    }
+
+    // Physical keyboard 1–6 shortcuts when browsing home view
+    window.addEventListener("keydown", (event) => {
+      if (homeView.hidden || !contactModal.hidden) return;
+      const tag = document.activeElement?.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+      if (event.metaKey || event.ctrlKey || event.altKey) return;
+
+      const match = keycapButtonsByHotkey.get(event.key);
+      if (match) {
+        selectLanguage(match.lang, match.btn);
+      }
+    });
   }
 
   function initRouting() {
@@ -581,6 +750,7 @@
   initMobileMenu();
   initFlipCalendar();
   initDoors();
+  initWorkbench();
   initTimeline();
   initContactModal();
   initRouting();

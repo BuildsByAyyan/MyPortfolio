@@ -29,6 +29,7 @@
           <a href="#door/app-development" class="nav-link" data-door="app-development">App Development</a>
           <a href="#door/cpp-development" class="nav-link" data-door="cpp-development">C++ Development</a>
           <a href="#door/graphic-design" class="nav-link" data-door="graphic-design">Graphic Design</a>
+          <a href="#stack" class="nav-link" data-nav="stack">Stack</a>
           <a href="#my-story" class="nav-link" data-nav="story">My Story</a>
           <a href="#contact" class="nav-link" data-nav="contact">Contact</a>
         </nav>
@@ -58,6 +59,7 @@
         <a href="#door/app-development" class="mobile-nav-link" data-door="app-development">App Development</a>
         <a href="#door/cpp-development" class="mobile-nav-link" data-door="cpp-development">C++ Development</a>
         <a href="#door/graphic-design" class="mobile-nav-link" data-door="graphic-design">Graphic Design</a>
+        <a href="#stack" class="mobile-nav-link" data-nav="stack">Stack</a>
         <a href="#my-story" class="mobile-nav-link" data-nav="story">My Story</a>
         <a href="#contact" class="mobile-nav-link" data-nav="contact">Contact</a>
       </div>
@@ -194,6 +196,87 @@
                 <ul class="detail-deliverables" id="detailDeliverables"></ul>
               </div>
             </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2.5: Languages & Toolkit (Mechanical Keycap Workbench) -->
+      <section class="stack-section" id="stack">
+        <div class="container">
+          <div class="section-intro">
+            <p class="section-eyebrow">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span>Languages &amp; Toolkit</span>
+            </p>
+            <h2 class="stack-heading">Tools on my desk</h2>
+            <p class="stack-subheading">
+              Press any mechanical keycap (or keys <kbd>1</kbd>–<kbd>6</kbd>) or pick an application below.
+            </p>
+          </div>
+
+          <div class="workbench-chassis">
+            <span class="chassis-screw screw-tl" aria-hidden="true"></span>
+            <span class="chassis-screw screw-tr" aria-hidden="true"></span>
+            <span class="chassis-screw screw-bl" aria-hidden="true"></span>
+            <span class="chassis-screw screw-br" aria-hidden="true"></span>
+
+            <!-- Built-in E-Ink / OLED Desk Readout + Sound Switch -->
+            <div class="workbench-top-bar">
+              <div class="oled-readout" id="oledReadout" aria-live="polite">
+                <div class="oled-header">
+                  <span class="oled-category" id="oledCategory">LANGUAGE · KEY [6]</span>
+                  <a
+                    href="#"
+                    class="oled-link"
+                    id="oledLink"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    hidden
+                  >
+                    <span>Open profile</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                </div>
+                <div class="oled-main">
+                  <h3 class="oled-title" id="oledTitle">C++</h3>
+                  <p class="oled-summary" id="oledSummary"></p>
+                </div>
+                <pre class="oled-snippet" id="oledSnippet"></pre>
+              </div>
+
+              <div class="workbench-controls">
+                <button
+                  class="sfx-toggle-btn"
+                  id="sfxToggle"
+                  type="button"
+                  aria-pressed="false"
+                  title="Toggle mechanical key switch sound"
+                >
+                  <span class="sfx-led" aria-hidden="true"></span>
+                  <span id="sfxLabel">SFX: OFF</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- 3D Mechanical Keycap Deck (HTML, CSS, JAVA, PYTHON, C, C++) -->
+            <div class="deck-label-row">
+              <span class="tray-label">LANGUAGES · MECHANICAL DECK</span>
+              <span class="tray-hint">KEYS 1 – 6</span>
+            </div>
+            <div class="keycap-deck" id="keycapDeck" role="list">
+              <!-- Populated via JS -->
+            </div>
+
+            <!-- Recessed Studio Tool Tray (Canva, Photoshop, GitHub, LinkedIn, MS Office, Excel) -->
+            <div class="tool-tray-wrap">
+              <div class="deck-label-row">
+                <span class="tray-label">APPLICATIONS &amp; WORKFLOW</span>
+                <span class="tray-hint">STUDIO TRAY</span>
+              </div>
+              <div class="tool-tray" id="toolTray" role="list">
+                <!-- Populated via JS -->
+              </div>
+            </div>
           </div>
         </div>
       </section>

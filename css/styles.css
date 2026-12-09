@@ -124,7 +124,7 @@ button {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: clamp(12px, 1.5vw, 22px);
+  gap: clamp(10px, 1.35vw, 20px);
   flex: 1;
   min-width: 0;
   flex-wrap: nowrap;
@@ -996,6 +996,437 @@ html[data-theme="dark"] .spiral-ring {
 }
 
 /* ==========================================================================
+   Section 2.5: Languages & Toolkit (Mechanical Keycap Workbench)
+   ========================================================================== */
+.stack-section {
+  position: relative;
+  z-index: 1;
+  padding: clamp(72px, 10vh, 120px) 0;
+  border-top: 1px solid var(--border);
+}
+
+.stack-heading {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4.2vw, 3.3rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  margin: 0 0 10px;
+}
+
+.stack-subheading {
+  margin: 0;
+  font-size: 0.96rem;
+  color: var(--text-muted);
+}
+
+.stack-subheading kbd {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 5px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elevated);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text);
+  box-shadow: 0 2px 0 var(--border);
+}
+
+.workbench-chassis {
+  --chassis-bg: #e7e2d6;
+  --chassis-inset: #dad4c5;
+  --keycap-top: #fbf9f4;
+  --keycap-skirt: #c2bba9;
+  --keycap-border: rgba(17, 17, 17, 0.14);
+  --tray-bg: #ddd7c8;
+  --token-bg: #f6f3ec;
+  position: relative;
+  border-radius: 28px;
+  padding: clamp(24px, 4vw, 40px);
+  background: linear-gradient(165deg, var(--chassis-bg) 0%, var(--chassis-inset) 100%);
+  border: 1px solid var(--border-strong);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.65),
+    0 28px 54px -26px rgba(17, 17, 17, 0.28);
+  transition: background 0.4s ease, border-color 0.4s ease;
+}
+
+html[data-theme="dark"] .workbench-chassis {
+  --chassis-bg: #181a17;
+  --chassis-inset: #121411;
+  --keycap-top: #262924;
+  --keycap-skirt: #0d0e0c;
+  --keycap-border: rgba(245, 243, 238, 0.14);
+  --tray-bg: #111310;
+  --token-bg: #1c1f1b;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 34px 64px -24px rgba(0, 0, 0, 0.8);
+}
+
+/* Corner Brass Screws */
+.chassis-screw {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--cord-brass);
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.45), 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+.chassis-screw::after {
+  content: "";
+  position: absolute;
+  left: 2px;
+  right: 2px;
+  top: 5px;
+  height: 1.5px;
+  background: rgba(48, 36, 12, 0.55);
+  transform: rotate(-28deg);
+}
+
+.screw-tl { top: 14px; left: 14px; }
+.screw-tr { top: 14px; right: 14px; }
+.screw-bl { bottom: 14px; left: 14px; }
+.screw-br { bottom: 14px; right: 14px; }
+
+/* Built-in OLED / E-Ink Readout + Sound Control */
+.workbench-top-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 18px;
+  align-items: start;
+  margin-bottom: 26px;
+}
+
+.oled-readout {
+  border-radius: 18px;
+  padding: 20px 24px;
+  background: #121412;
+  color: #f3f1ea;
+  border: 2px solid rgba(255, 255, 255, 0.09);
+  box-shadow:
+    inset 0 4px 18px rgba(0, 0, 0, 0.65),
+    0 2px 0 rgba(255, 255, 255, 0.25);
+  min-height: 144px;
+  display: grid;
+  gap: 10px;
+  transition: opacity 0.18s ease;
+}
+
+html[data-theme="dark"] .oled-readout {
+  background: #080908;
+  border-color: rgba(245, 243, 238, 0.14);
+  box-shadow: inset 0 4px 18px rgba(0, 0, 0, 0.85);
+}
+
+.oled-readout.is-updating {
+  opacity: 0.72;
+}
+
+.oled-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.oled-category {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #a9b89c;
+}
+
+.oled-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: rgba(245, 243, 238, 0.12);
+  border: 1px solid rgba(245, 243, 238, 0.2);
+  color: #f5f3ee;
+  font-size: 0.74rem;
+  font-weight: 500;
+  transition: background 0.2s ease;
+}
+
+.oled-link[hidden] {
+  display: none;
+}
+
+.oled-link:hover {
+  background: rgba(245, 243, 238, 0.22);
+}
+
+.oled-main {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.oled-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.4vw, 1.8rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 0;
+  color: #ffffff;
+}
+
+.oled-summary {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #b7b6b0;
+  flex: 1 1 280px;
+}
+
+.oled-snippet {
+  margin: 2px 0 0;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: #d9e2cf;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.workbench-controls {
+  display: flex;
+  align-items: center;
+}
+
+.sfx-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elevated);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  box-shadow: 0 3px 0 var(--keycap-skirt);
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+
+.sfx-toggle-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--keycap-skirt);
+}
+
+.sfx-led {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  opacity: 0.45;
+  transition: background-color 0.2s ease, opacity 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sfx-toggle-btn.is-on .sfx-led {
+  background: #6cc474;
+  opacity: 1;
+  box-shadow: 0 0 8px rgba(108, 196, 116, 0.75);
+}
+
+/* Labels */
+.deck-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.tray-label,
+.tray-hint {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* 3D Mechanical Keycap Deck */
+.keycap-deck {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 14px;
+  padding: 14px;
+  border-radius: 18px;
+  background: var(--tray-bg);
+  border: 1px solid var(--border);
+  box-shadow: inset 0 3px 10px rgba(0, 0, 0, 0.14);
+  margin-bottom: 24px;
+}
+
+.keycap-btn {
+  --key-accent: #2b5082;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  height: 102px;
+  padding: 12px 14px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--keycap-border);
+  background: linear-gradient(180deg, var(--keycap-top) 0%, color-mix(in srgb, var(--keycap-top) 88%, #000 12%) 100%);
+  color: var(--text);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.55),
+    0 7px 0 var(--keycap-skirt),
+    0 12px 18px -6px rgba(0, 0, 0, 0.24);
+  transition: transform 0.12s var(--ease-spring), box-shadow 0.12s var(--ease-spring), border-color 0.2s ease;
+  text-align: left;
+  user-select: none;
+}
+
+html[data-theme="dark"] .keycap-btn {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 7px 0 var(--keycap-skirt),
+    0 12px 20px -6px rgba(0, 0, 0, 0.65);
+}
+
+.keycap-btn:hover {
+  transform: translateY(1px);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.55),
+    0 6px 0 var(--keycap-skirt),
+    0 10px 16px -6px rgba(0, 0, 0, 0.24);
+}
+
+.keycap-btn:active,
+.keycap-btn.is-pressed {
+  transform: translateY(5px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 2px 0 var(--keycap-skirt),
+    0 4px 8px -4px rgba(0, 0, 0, 0.28);
+}
+
+.keycap-btn.is-active {
+  border-color: var(--key-accent);
+}
+
+.keycap-top-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.keycap-hotkey {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.keycap-led {
+  width: 14px;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--border-strong);
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.keycap-btn.is-active .keycap-led {
+  background: var(--key-accent);
+  box-shadow: 0 0 10px var(--key-accent);
+}
+
+.keycap-legend {
+  font-family: var(--font-display);
+  font-size: clamp(1.05rem, 1.7vw, 1.35rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+/* Recessed Studio Tool Tray */
+.tool-tray-wrap {
+  padding-top: 4px;
+}
+
+.tool-tray {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+  padding: 14px;
+  border-radius: 18px;
+  background: var(--tray-bg);
+  border: 1px solid var(--border);
+  box-shadow: inset 0 3px 10px rgba(0, 0, 0, 0.14);
+}
+
+.tool-token {
+  --tool-accent: #2b5082;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 14px;
+  border: 1px solid var(--keycap-border);
+  background: var(--token-bg);
+  color: var(--text);
+  text-align: left;
+  transition: transform 0.2s var(--ease-spring), border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tool-token:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-strong);
+  box-shadow: 0 10px 20px -12px rgba(0, 0, 0, 0.35);
+}
+
+.tool-token.is-active {
+  border-color: var(--tool-accent);
+  box-shadow: 0 0 0 1px var(--tool-accent), 0 12px 22px -12px rgba(0, 0, 0, 0.38);
+}
+
+.tool-icon-badge {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--tool-accent) 16%, transparent);
+  color: var(--tool-accent);
+}
+
+html[data-theme="dark"] .tool-icon-badge {
+  background: color-mix(in srgb, var(--tool-accent) 26%, transparent);
+  color: color-mix(in srgb, var(--tool-accent) 60%, #ffffff 40%);
+}
+
+.tool-token-title {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.94rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.tool-token-role {
+  display: block;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* ==========================================================================
    Section 3: My Story Timeline ("Let's go back in time.")
    ========================================================================== */
 .story-section {
@@ -1625,6 +2056,15 @@ html[data-theme="dark"] .spiral-ring {
     grid-template-columns: 1fr;
   }
 
+  .keycap-deck,
+  .tool-tray {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .workbench-top-bar {
+    grid-template-columns: 1fr;
+  }
+
   .story-grid {
     grid-template-columns: 1fr;
   }
@@ -1667,6 +2107,11 @@ html[data-theme="dark"] .spiral-ring {
   }
 
   .doors-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .keycap-deck,
+  .tool-tray {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
