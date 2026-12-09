@@ -1271,6 +1271,8 @@
     document.getElementById("heroAvailability").textContent = DATA.identity.availability;
     document.getElementById("heroLocation").textContent = DATA.identity.location;
     document.getElementById("heroPortrait").src = DATA.identity.portrait;
+    const colorPortrait = document.getElementById("heroPortraitColor");
+    if (colorPortrait) colorPortrait.src = DATA.identity.portrait;
   }
 
   initLoader();
