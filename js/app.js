@@ -14,8 +14,6 @@
   const loaderCount = document.getElementById("loaderCount");
 
   const siteHeader = document.getElementById("siteHeader");
-  const liveTime = document.getElementById("liveTime");
-  const liveDate = document.getElementById("liveDate");
 
   const cordWrap = document.getElementById("cordWrap");
   const cordCv = document.getElementById("cordCv");
@@ -128,7 +126,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     2. Fixed Auto-Hiding Header, Live Clock & Mobile Menu
+     2. Fixed Auto-Hiding Header
      ------------------------------------------------------------------------ */
   function initHeader() {
     let lastY = window.scrollY;
@@ -143,39 +141,6 @@
       },
       { passive: true }
     );
-  }
-
-  function initClock() {
-    function updateClock() {
-      try {
-        const now = new Date();
-        const t = new Intl.DateTimeFormat("en-US", {
-          timeZone: "Asia/Karachi",
-          hour: "numeric",
-          minute: "2-digit",
-          hour12: true,
-        })
-          .format(now)
-          .replace(" ", "")
-          .toLowerCase();
-
-        const day = new Intl.DateTimeFormat("en-GB", {
-          timeZone: "Asia/Karachi",
-          day: "numeric",
-          month: "long",
-          year: "numeric",
-        }).format(now);
-
-        const parts = day.split(" ");
-        liveTime.textContent = t;
-        liveDate.textContent = parts.length === 3 ? `${parts[0]} ${parts[1]}, ${parts[2]}` : day;
-      } catch (_) {
-        liveTime.textContent = "PKT";
-        liveDate.textContent = "Faisalabad";
-      }
-    }
-    updateClock();
-    window.setInterval(updateClock, 30000);
   }
 
   /* ------------------------------------------------------------------------
@@ -222,8 +187,9 @@
       const rect = cordWrap.getBoundingClientRect();
       cordCv.width = Math.max(1, Math.round(rect.width * dpr));
       cordCv.height = Math.max(1, Math.round(rect.height * dpr));
-      anchorX = rect.width - 52;
-      restLen = window.innerWidth <= 640 ? 150 : 210;
+      const isNarrow = window.innerWidth <= 640;
+      anchorX = isNarrow ? rect.width - 34 : rect.width - 52;
+      restLen = isNarrow ? 115 : 210;
       if (!dragging) {
         bobX = anchorX;
         bobY = restLen;
@@ -1291,7 +1257,6 @@
   initLoader();
   hydrateIdentity();
   initHeader();
-  initClock();
   initPullCord();
   initFlipCalendar();
   initHoloCard();

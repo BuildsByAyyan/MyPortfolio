@@ -325,43 +325,77 @@ button {
   color: var(--foreground);
 }
 
-.clock {
+.ability-chip {
   display: inline-flex;
   align-items: center;
-  gap: 0.65rem;
-  padding: 0.6rem 0.9rem;
+  gap: 0.55rem;
+  padding: 0.58rem 1.05rem;
   font-size: 0.84rem;
-  white-space: nowrap;
-}
-
-.clock__lbl {
-  color: rgba(var(--fg-rgb), 0.66);
-}
-
-.clock__time {
   font-weight: 500;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, transform 0.25s var(--e-spring);
 }
 
-.clock__sep {
-  color: rgba(var(--fg-rgb), 0.3);
+.ability-chip:hover {
+  background: var(--chip-bg-h);
+  transform: translateY(-1px);
 }
 
-.clock__date {
-  color: rgba(var(--fg-rgb), 0.78);
+.ability-chip__dot {
+  width: 0.42rem;
+  height: 0.42rem;
+  border-radius: 50%;
+  background: var(--foreground);
+  opacity: 0.55;
 }
 
 @media (max-width: 780px) {
+  .hdr__in {
+    gap: 0.75rem;
+    padding-block: 1rem;
+  }
   .nav {
-    gap: 0.85rem;
+    gap: 0.8rem;
   }
   .nav__link {
-    font-size: 0.86rem;
-  }
-  .clock {
-    display: none;
+    font-size: 0.84rem;
   }
   .hdr__right {
-    padding-right: 3.4rem;
+    padding-right: 3.25rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .hdr__in {
+    flex-direction: column;
+    align-items: flex-start;
+    padding-block: 0.65rem;
+    gap: 0.5rem;
+  }
+  .hdr__right {
+    order: -1;
+    padding-right: 3.5rem;
+  }
+  .nav {
+    width: calc(100% - 3.2rem);
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+  .nav__link {
+    font-size: 0.8rem;
+  }
+  .ability-chip {
+    padding: 0.42rem 0.8rem;
+    font-size: 0.76rem;
+    gap: 0.4rem;
+  }
+  .ability-chip__dot {
+    width: 0.34rem;
+    height: 0.34rem;
+  }
+  .cord {
+    width: 84px;
+    height: 200px;
   }
 }
 
@@ -1463,6 +1497,8 @@ html[data-mode="dark"] .workbench-chassis {
   border: 1px solid rgba(232, 228, 224, 0.22);
   font-size: 0.74rem;
   font-weight: 500;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .oled-link[hidden] {
@@ -1645,6 +1681,7 @@ html[data-mode="dark"] .keycap-btn {
   border-radius: 1.15rem;
   background: var(--tray-bg);
   border: 1px solid var(--line);
+  align-items: stretch;
 }
 
 .tool-token {
@@ -1652,6 +1689,8 @@ html[data-mode="dark"] .keycap-btn {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  justify-content: space-between;
+  height: 100%;
   gap: 0.6rem;
   padding: 0.85rem;
   border-radius: 0.85rem;
@@ -2612,7 +2651,7 @@ html[data-mode="dark"] .story__amb::after {
   letter-spacing: 0.09em;
   color: var(--muted);
   margin-bottom: 0.5rem;
-  padding-right: 2.5rem;
+  padding-right: 3.1rem;
 }
 
 .modal__bar {
@@ -2933,5 +2972,176 @@ html[data-mode="dark"] .story__amb::after {
   .discipline-view.is-entering-room .discipline-title {
     animation: none !important;
     transition: none !important;
+  }
+}
+
+/* ==========================================================================
+   Mobile Polish (<= 640px)
+   ========================================================================== */
+@media (max-width: 640px) {
+  .hero__content {
+    padding-top: 6.8rem;
+    padding-bottom: 1.25rem;
+    min-height: auto;
+    gap: 1.25rem;
+  }
+
+  .tray-label,
+  .tray-hint {
+    font-size: 0.62rem;
+    letter-spacing: 0.06em;
+  }
+
+  .nowrap {
+    white-space: nowrap;
+  }
+
+  .h1 {
+    font-size: 2.25rem;
+    line-height: 1.04;
+  }
+
+  .cal-line {
+    font-size: 1.75rem;
+    padding-top: 0.28em;
+    padding-bottom: 0.35em;
+  }
+
+  .cal__body {
+    width: min(9.2em, calc(100vw - 2.75rem));
+  }
+
+  .fig {
+    width: min(16.5rem, 74vw);
+    margin: 0.25rem auto 0;
+  }
+
+  .doors {
+    padding-top: 5.5rem;
+  }
+
+  .paint {
+    font-size: 2.05rem;
+    line-height: 1.12;
+  }
+
+  .doors__row {
+    gap: 1rem;
+  }
+
+  .stack-section {
+    padding: 4rem 0;
+  }
+
+  .stack__title {
+    font-size: 2rem;
+  }
+
+  .workbench-chassis {
+    padding: 1.15rem;
+    border-radius: 1.35rem;
+  }
+
+  .oled-readout {
+    padding: 1rem;
+    min-height: auto;
+  }
+
+  .keycap-deck,
+  .tool-tray {
+    padding: 0.65rem;
+    gap: 0.55rem;
+  }
+
+  .keycap-btn {
+    height: 4.8rem;
+    padding: 0.6rem 0.7rem;
+  }
+
+  .keycap-legend {
+    font-size: 1rem;
+  }
+
+  .story__heading {
+    font-size: 2rem;
+  }
+
+  .story__yr {
+    font-size: 4.4rem;
+  }
+
+  .story__line {
+    padding-left: 1.65rem;
+    padding-bottom: 5rem;
+  }
+
+  .ch {
+    padding: 2rem 0;
+  }
+
+  .ch__title {
+    font-size: 1.45rem;
+  }
+
+  .sf {
+    padding: 3.75rem 0 2rem;
+  }
+
+  .sf__h2 {
+    font-size: 2.25rem;
+  }
+
+  .sf__subgrid {
+    grid-template-columns: 1fr;
+  }
+
+  .sf__word {
+    font-size: clamp(2rem, 11vw, 3.2rem);
+    letter-spacing: 0.01em;
+  }
+
+  .sf__legal {
+    flex-wrap: wrap;
+    padding-bottom: 2.25rem;
+  }
+
+  .hc {
+    width: min(18.5rem, 86vw);
+  }
+
+  .holo__hint {
+    white-space: normal;
+    text-align: center;
+    width: 88vw;
+  }
+
+  .modal__panel {
+    padding: 1.4rem;
+    border-radius: 1.4rem;
+  }
+
+  .modal__foot {
+    flex-wrap: wrap;
+  }
+
+  .project-card {
+    grid-template-columns: 1fr;
+    padding: 1.35rem;
+  }
+
+  .discipline-title {
+    font-size: 2.2rem;
+  }
+
+  .back-doors-pill {
+    left: 1rem;
+    bottom: 1rem;
+  }
+
+  .totop {
+    right: 1rem;
+    bottom: 1rem;
+    width: 2.85rem;
+    height: 2.85rem;
   }
 }

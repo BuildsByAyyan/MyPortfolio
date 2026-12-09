@@ -42,12 +42,10 @@
         </nav>
 
         <div class="hdr__right">
-          <div class="clock chip" id="clockChip" title="Faisalabad local time">
-            <span class="clock__lbl">Local time</span>
-            <strong class="clock__time" id="liveTime">--:--</strong>
-            <span class="clock__sep" aria-hidden="true">·</span>
-            <span class="clock__date" id="liveDate">--</span>
-          </div>
+          <button class="ability-chip chip" id="openHoloBtn" type="button">
+            <span class="ability-chip__dot" aria-hidden="true"></span>
+            <span>My ability card</span>
+          </button>
         </div>
       </div>
     </header>
@@ -130,7 +128,6 @@
                   </svg>
                 </span>
               </button>
-              <button class="pill pill--outline" id="openHoloBtn" type="button">My ability card</button>
             </div>
           </div>
         </div>
@@ -195,7 +192,7 @@
             </p>
             <h2 class="stack__title">Tools on my desk</h2>
             <p class="stack__sub">
-              Press any mechanical keycap (or keys <kbd>1</kbd>–<kbd>6</kbd>) or pick an application below.
+              Press any mechanical keycap (or keys <span class="nowrap"><kbd>1</kbd>–<kbd>6</kbd></span>) or pick an application below.
             </p>
           </div>
 
