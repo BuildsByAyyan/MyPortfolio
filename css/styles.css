@@ -805,6 +805,12 @@ html[data-theme="dark"] .spiral-ring {
   filter: saturate(0.65);
 }
 
+.doors-row.is-entering .door-frame:not(.is-opening) {
+  opacity: 0.12;
+  filter: saturate(0.45);
+  transform: scale(0.96);
+}
+
 .door-leaf {
   position: relative;
   display: block;
@@ -841,7 +847,15 @@ html[data-theme="dark"] .spiral-ring {
     16px 14px 32px rgba(0, 0, 0, 0.38);
 }
 
-/* Inner golden light seam when hovering */
+.door-frame.is-opening .door-leaf {
+  transform: rotateY(-92deg) translateZ(16px);
+  transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+  box-shadow:
+    inset 0 0 0 6px color-mix(in srgb, var(--door-color) 75%, #000 25%),
+    28px 16px 42px rgba(0, 0, 0, 0.55);
+}
+
+/* Inner golden light seam when hovering or opening */
 .door-frame::before {
   content: "";
   position: absolute;
@@ -849,12 +863,22 @@ html[data-theme="dark"] .spiral-ring {
   border-radius: 999px 999px 4px 4px;
   background: linear-gradient(90deg, rgba(255, 232, 180, 0.12), rgba(255, 238, 198, 0.65));
   opacity: 0;
-  transition: opacity 0.35s ease;
+  transition: opacity 0.35s ease, box-shadow 0.35s ease;
   pointer-events: none;
 }
 
 .door-frame.is-hovered::before {
   opacity: 1;
+}
+
+.door-frame.is-opening::before {
+  opacity: 1;
+  background: radial-gradient(circle at 50% 45%, #fff9ea 0%, #f5dfab 55%, rgba(255, 224, 150, 0.45) 100%);
+  box-shadow: 0 0 42px rgba(255, 234, 180, 0.85);
+}
+
+.door-frame.is-opening .door-tooltip {
+  opacity: 0 !important;
 }
 
 .door-plaque {
@@ -2033,6 +2057,166 @@ html[data-theme="dark"] .tool-icon-badge {
   gap: 10px;
   padding-top: 16px;
   border-top: 1px solid var(--border);
+}
+
+/* ==========================================================================
+   3D Door Portal Walk-Through & Room Reveal Animations
+   ========================================================================== */
+.door-portal-overlay {
+  --portal-x: 50vw;
+  --portal-y: 50vh;
+  --portal-w: 220px;
+  --portal-h: 420px;
+  --portal-color: #2b5082;
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.door-portal-overlay[hidden] {
+  display: none;
+}
+
+.portal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: var(--bg);
+  opacity: 0;
+  transition: opacity 0.34s ease;
+}
+
+.portal-arch {
+  position: fixed;
+  left: var(--portal-x);
+  top: var(--portal-y);
+  width: var(--portal-w);
+  height: var(--portal-h);
+  transform: translate(-50%, -50%) scale(1);
+  border-radius: 999px 999px 14px 14px;
+  border: 6px solid color-mix(in srgb, var(--portal-color) 85%, #e7d196 15%);
+  background: radial-gradient(circle at 50% 42%, var(--bg) 0%, color-mix(in srgb, var(--portal-color) 28%, var(--bg) 72%) 100%);
+  box-shadow:
+    0 0 0 200vmax rgba(13, 14, 13, 0.42),
+    inset 0 0 48px rgba(255, 240, 200, 0.55),
+    0 0 60px color-mix(in srgb, var(--portal-color) 50%, transparent);
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.portal-glow-core {
+  position: absolute;
+  inset: 14px;
+  border-radius: 999px 999px 8px 8px;
+  background: radial-gradient(circle at 50% 45%, rgba(255, 249, 232, 0.72), transparent 72%);
+  pointer-events: none;
+}
+
+.portal-label {
+  position: relative;
+  z-index: 2;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: var(--pill-bg);
+  color: var(--pill-text);
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+}
+
+.door-portal-overlay.is-entering .portal-arch {
+  animation: portalZoomThrough 0.62s cubic-bezier(0.32, 0, 0.18, 1) forwards;
+}
+
+.door-portal-overlay.is-entering .portal-backdrop {
+  opacity: 1;
+  transition-delay: 0.22s;
+}
+
+.door-portal-overlay.is-fading {
+  opacity: 0;
+  transition: opacity 0.28s ease;
+}
+
+.door-portal-overlay.is-exiting .portal-backdrop {
+  opacity: 0.92;
+  animation: portalBackdropFadeOut 0.34s ease forwards;
+}
+
+@keyframes portalZoomThrough {
+  0% {
+    opacity: 0.96;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  35% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.45);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(14);
+  }
+}
+
+@keyframes portalBackdropFadeOut {
+  0% {
+    opacity: 0.92;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Staggered Room Content Reveal */
+.discipline-view.is-entering-room .discipline-badge,
+.discipline-view.is-entering-room .discipline-title,
+.discipline-view.is-entering-room .discipline-subtitle,
+.discipline-view.is-entering-room .discipline-deliverables,
+.discipline-view.is-entering-room .discipline-projects,
+.discipline-view.is-entering-room .back-doors-pill {
+  animation: roomRevealUp 0.56s var(--ease-spring) both;
+}
+
+.discipline-view.is-entering-room .discipline-title { animation-delay: 0.05s; }
+.discipline-view.is-entering-room .discipline-subtitle { animation-delay: 0.1s; }
+.discipline-view.is-entering-room .discipline-deliverables { animation-delay: 0.14s; }
+.discipline-view.is-entering-room .discipline-projects { animation-delay: 0.18s; }
+.discipline-view.is-entering-room .back-doors-pill { animation-delay: 0.22s; }
+
+@keyframes roomRevealUp {
+  0% {
+    opacity: 0;
+    transform: translateY(22px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.discipline-view.is-leaving-room {
+  opacity: 0;
+  transform: scale(0.975);
+  transition: opacity 0.24s ease, transform 0.24s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .door-frame.is-opening .door-leaf,
+  .door-portal-overlay.is-entering .portal-arch,
+  .discipline-view.is-entering-room .discipline-badge,
+  .discipline-view.is-entering-room .discipline-title,
+  .discipline-view.is-entering-room .discipline-subtitle,
+  .discipline-view.is-entering-room .discipline-deliverables,
+  .discipline-view.is-entering-room .discipline-projects,
+  .discipline-view.is-entering-room .back-doors-pill {
+    animation: none !important;
+    transition: opacity 0.15s ease !important;
+  }
 }
 
 /* ==========================================================================

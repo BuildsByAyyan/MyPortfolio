@@ -65,6 +65,9 @@
   const contactForm = document.getElementById("contactForm");
   const modalSocials = document.getElementById("modalSocials");
 
+  const doorPortalOverlay = document.getElementById("doorPortalOverlay");
+  const portalLabel = document.getElementById("portalLabel");
+
   /* ------------------------------------------------------------------------
      Theme Switch & Pull-Cord Physics
      ------------------------------------------------------------------------ */
@@ -248,7 +251,7 @@
       button.addEventListener("focus", activateHover);
       button.addEventListener("blur", clearHover);
       button.addEventListener("click", () => {
-        window.location.hash = `#door/${door.slug}`;
+        enterDoorWithAnimation(door.slug, frame);
       });
 
       frame.appendChild(button);
@@ -320,12 +323,21 @@
     });
   }
 
-  function openDiscipline(slug) {
+  let isDoorTransitioning = false;
+  let suppressHashRoute = false;
+
+  function openDiscipline(slug, animateRoom) {
     const door = DATA.doors.find((d) => d.slug === slug);
     if (!door) return false;
 
     homeView.hidden = true;
     disciplineView.hidden = false;
+    disciplineView.classList.remove("is-leaving-room", "is-entering-room");
+
+    if (animateRoom) {
+      void disciplineView.offsetWidth;
+      disciplineView.classList.add("is-entering-room");
+    }
 
     disciplineBadge.textContent = door.title;
     disciplineBadge.style.backgroundColor = door.color;
@@ -337,20 +349,117 @@
 
     renderProjectsOrBlank(door);
     setActiveNav({ doorSlug: slug });
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({ top: 0, behavior: "auto" });
     return true;
   }
 
   function closeDiscipline(scrollToDoors) {
+    disciplineView.classList.remove("is-entering-room", "is-leaving-room");
     disciplineView.hidden = true;
     homeView.hidden = false;
-    setActiveNav({ navKey: scrollToDoors ? "home" : "home" });
+    setActiveNav({ navKey: "home" });
     if (scrollToDoors) {
       const doorsEl = document.getElementById("doors");
       if (doorsEl) {
         doorsEl.scrollIntoView({ behavior: "smooth" });
       }
     }
+  }
+
+  function enterDoorWithAnimation(slug, doorFrameEl) {
+    const door = DATA.doors.find((d) => d.slug === slug);
+    if (!door || isDoorTransitioning) return;
+
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced || !doorPortalOverlay) {
+      window.location.hash = `#door/${slug}`;
+      return;
+    }
+
+    isDoorTransitioning = true;
+
+    const rect = doorFrameEl
+      ? doorFrameEl.getBoundingClientRect()
+      : {
+          left: window.innerWidth / 2 - 105,
+          top: window.innerHeight / 2 - 205,
+          width: 210,
+          height: 410,
+        };
+
+    const centerX = rect.left + rect.width / 2;
+    const centerY = rect.top + rect.height / 2;
+
+    doorPortalOverlay.style.setProperty("--portal-x", `${centerX}px`);
+    doorPortalOverlay.style.setProperty("--portal-y", `${centerY}px`);
+    doorPortalOverlay.style.setProperty("--portal-w", `${Math.max(160, rect.width)}px`);
+    doorPortalOverlay.style.setProperty("--portal-h", `${Math.max(300, rect.height)}px`);
+    doorPortalOverlay.style.setProperty("--portal-color", door.color);
+    portalLabel.textContent = door.title;
+
+    if (doorFrameEl) {
+      doorsRow.classList.add("is-entering");
+      doorsRow.querySelectorAll(".door-frame").forEach((el) => el.classList.remove("is-opening"));
+      doorFrameEl.classList.add("is-opening");
+    }
+
+    const swingDelay = doorFrameEl ? 240 : 20;
+
+    window.setTimeout(() => {
+      doorPortalOverlay.hidden = false;
+      doorPortalOverlay.classList.remove("is-fading", "is-exiting", "is-entering");
+      void doorPortalOverlay.offsetWidth;
+      doorPortalOverlay.classList.add("is-entering");
+
+      window.setTimeout(() => {
+        suppressHashRoute = true;
+        window.location.hash = `#door/${slug}`;
+        openDiscipline(slug, true);
+
+        doorsRow.classList.remove("is-entering", "has-hover");
+        doorsRow
+          .querySelectorAll(".door-frame")
+          .forEach((el) => el.classList.remove("is-opening", "is-hovered"));
+
+        doorPortalOverlay.classList.add("is-fading");
+
+        window.setTimeout(() => {
+          doorPortalOverlay.hidden = true;
+          doorPortalOverlay.classList.remove("is-entering", "is-fading");
+          suppressHashRoute = false;
+          isDoorTransitioning = false;
+        }, 290);
+      }, 520);
+    }, swingDelay);
+  }
+
+  function exitDoorWithAnimation() {
+    if (isDoorTransitioning) return;
+
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced || !doorPortalOverlay) {
+      history.replaceState(null, "", "#doors");
+      closeDiscipline(true);
+      return;
+    }
+
+    isDoorTransitioning = true;
+    disciplineView.classList.add("is-leaving-room");
+
+    doorPortalOverlay.hidden = false;
+    doorPortalOverlay.classList.remove("is-entering", "is-fading");
+    doorPortalOverlay.classList.add("is-exiting");
+
+    window.setTimeout(() => {
+      history.replaceState(null, "", "#doors");
+      closeDiscipline(true);
+
+      window.setTimeout(() => {
+        doorPortalOverlay.hidden = true;
+        doorPortalOverlay.classList.remove("is-exiting");
+        isDoorTransitioning = false;
+      }, 280);
+    }, 240);
   }
 
   /* ------------------------------------------------------------------------
@@ -541,10 +650,11 @@
   }
 
   function handleRoute() {
+    if (suppressHashRoute) return;
     const hash = window.location.hash || "#home";
     if (hash.startsWith("#door/")) {
       const slug = hash.replace("#door/", "").trim();
-      if (openDiscipline(slug)) return;
+      if (openDiscipline(slug, true)) return;
     }
 
     if (!disciplineView.hidden) {
@@ -724,9 +834,28 @@
   }
 
   function initRouting() {
-    backToDoorsBtn.addEventListener("click", () => {
-      history.replaceState(null, "", "#doors");
-      closeDiscipline(true);
+    backToDoorsBtn.addEventListener("click", exitDoorWithAnimation);
+
+    document.querySelectorAll("[data-door]").forEach((link) => {
+      link.addEventListener("click", (event) => {
+        const slug = link.dataset.door;
+        if (!slug) return;
+        event.preventDefault();
+        if (!mobileNav.hidden) {
+          mobileNav.hidden = true;
+          mobileMenuBtn.setAttribute("aria-expanded", "false");
+        }
+        if (!disciplineView.hidden) {
+          openDiscipline(slug, true);
+          suppressHashRoute = true;
+          window.location.hash = `#door/${slug}`;
+          window.setTimeout(() => {
+            suppressHashRoute = false;
+          }, 50);
+          return;
+        }
+        enterDoorWithAnimation(slug, null);
+      });
     });
 
     window.addEventListener("hashchange", handleRoute);
