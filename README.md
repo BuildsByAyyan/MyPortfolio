@@ -8,6 +8,3 @@ Personal portfolio website for **Ayyan Amir** (BS Artificial Intelligence studen
 - **Interactive 4 Arched Doors** — `Web Development`, `App Development`, `C++ Development`, and `Graphic Design` with hover previews, deliverables panel, and dedicated showcase rooms.
 - **Scroll-Linked Odometer Timeline** — `"Let's go back in time."` with animated 4-digit rolling year (`2026` → `2024` → `2022`) and milestone tracker.
 - **Zero-Build Static Architecture** — pure HTML, CSS, and vanilla JavaScript ready for instant GitHub Pages deployment.
-
-## Adding Projects Behind Any Door
-Open `data/portfolio-data.js` and add objects to the `projects: []` array of the matching discipline (`web-development`, `app-development`, `cpp-development`, or `graphic-design`).
