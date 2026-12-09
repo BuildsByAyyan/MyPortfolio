@@ -112,9 +112,9 @@
       introLoader.classList.add("is-leaving");
       window.setTimeout(() => {
         introLoader.classList.add("is-done");
-        window.setTimeout(() => introLoader.remove(), 650);
-      }, 240);
-    }, 760);
+        window.setTimeout(() => introLoader.remove(), 680);
+      }, 260);
+    }, 860);
   }
 
   /* ------------------------------------------------------------------------
@@ -1138,6 +1138,11 @@
       }
     });
 
+    enquiryForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      modalNextBtn.click();
+    });
+
     modalNextBtn.addEventListener("click", () => {
       if (step < totalSteps) {
         step += 1;
@@ -1237,6 +1242,9 @@
       document.getElementById("works")?.scrollIntoView({ behavior: "smooth" });
     } else {
       setActiveNav({ navKey: "home" });
+      if (hash === "#home" && window.scrollY > 20) {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
     }
   }
 
@@ -1258,6 +1266,18 @@
           return;
         }
         enterDoorWithAnimation(slug, null);
+      });
+    });
+
+    document.querySelectorAll('a[href^="#"]:not([data-door])').forEach((link) => {
+      link.addEventListener("click", (e) => {
+        const targetHash = link.getAttribute("href");
+        if (!targetHash || targetHash === "#") return;
+        e.preventDefault();
+        if (window.location.hash !== targetHash) {
+          history.replaceState(null, "", targetHash);
+        }
+        handleRoute();
       });
     });
 

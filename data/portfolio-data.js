@@ -20,7 +20,7 @@ window.PORTFOLIO_DATA = {
   identity: {
     name: "Ayyan Amir",
     shortName: "Ayyan",
-    statusBadge: "AI Developer",
+    statusBadge: "Currently at Fast Nuces",
     roles: [
       "AI Developer",
       "Web Developer",
@@ -28,7 +28,7 @@ window.PORTFOLIO_DATA = {
       "Graphic Designer",
       "C++ Coder",
     ],
-    availability: "AVAILABLE FOR WORK",
+    availability: "Student at Fast",
     location: "FAISALABAD, PAKISTAN",
     email: "queriesforayyan@gmail.com",
     portrait: "./assets/portrait-cutout.png",
