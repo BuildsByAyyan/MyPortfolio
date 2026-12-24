@@ -2409,7 +2409,7 @@ html[data-mode="dark"] .story__amb::after {
   min-height: 100svh;
   background: var(--background);
   color: var(--foreground);
-  padding: 8rem 0 7rem;
+  padding: clamp(6.5rem, 11vh, 8.5rem) 0 4.5rem;
 }
 
 .discipline-view[hidden] {
@@ -2417,7 +2417,36 @@ html[data-mode="dark"] .story__amb::after {
 }
 
 .discipline-hero {
-  margin-bottom: 3.5rem;
+  margin-bottom: 3rem;
+}
+
+.discipline-view.has-projects .discipline-hero {
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.discipline-view.has-projects .discipline-badge,
+.discipline-view.has-projects .discipline-count,
+.discipline-view.has-projects .discipline-deliverables {
+  display: none;
+}
+
+.discipline-view.has-projects .discipline-title {
+  font-size: clamp(2.4rem, 7.6vw, 6.2rem);
+  font-weight: 600;
+  letter-spacing: -0.028em;
+  line-height: 0.96;
+  margin-bottom: 1.1rem;
+}
+
+.discipline-view.has-projects .discipline-meta-row {
+  margin-bottom: 0;
+}
+
+.discipline-view.has-projects .discipline-subtitle {
+  max-width: 52ch;
+  font-size: 1.06rem;
+  line-height: 1.55;
+  color: rgba(var(--fg-rgb), 0.68);
 }
 
 .discipline-badge {
@@ -2533,46 +2562,316 @@ html[data-mode="dark"] .story__amb::after {
   font-size: 0.95rem;
 }
 
-/* Future Project Card Layout matching .card / .mon */
-.project-card {
-  display: grid;
-  grid-template-columns: 5fr 7fr;
-  gap: 2.5rem;
-  align-items: center;
-  padding: 2.5rem;
-  border-radius: 1.75rem;
-  background: var(--panel);
-  border: 1px solid var(--line);
-  margin-bottom: 2rem;
+/* Sticky Stacking Project Cards + 3D Studio Display Monitor */
+.proj-stack {
+  position: relative;
+  padding-bottom: 4.5rem;
 }
 
-.project-card__meta {
+.proj-card {
+  position: sticky;
+  top: calc(5.1rem + var(--i, 0) * 14px);
+  margin-bottom: 6vh;
+  border-radius: 1.75rem;
+  background: #f3f0ec;
+  border: 1px solid rgba(26, 24, 24, 0.08);
+  box-shadow:
+    0 -1px 0 rgba(255, 255, 255, 0.65) inset,
+    0 30px 60px -30px rgba(26, 24, 24, 0.34),
+    0 -12px 40px -24px rgba(26, 24, 24, 0.22);
+  overflow: hidden;
+  transform-origin: center top;
+  will-change: transform;
+  transition: box-shadow 0.35s ease;
+}
+
+html[data-mode="dark"] .proj-card {
+  background: #232020;
+  border-color: rgba(232, 228, 224, 0.1);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.06) inset,
+    0 30px 60px -28px rgba(0, 0, 0, 0.72),
+    0 -10px 34px -20px rgba(0, 0, 0, 0.5);
+}
+
+.proj-card:last-child {
+  margin-bottom: 0;
+}
+
+.proj-card__dim {
+  position: absolute;
+  inset: 0;
+  background: #000000;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.proj-card__in {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: center;
+  gap: clamp(1.75rem, 3.2vw, 2.85rem);
+  padding: clamp(2rem, 3.8vw, 3.25rem) clamp(1.75rem, 4vw, 3.4rem);
+  min-height: min(calc(100svh - 10.5rem), 43rem);
+}
+
+.proj-card.is-flip .proj-card__in {
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+}
+
+.proj-card.is-flip .proj-card__info {
+  order: 2;
+}
+
+.proj-card__eyebrow {
+  display: block;
   font-family: var(--font-mono);
   font-size: 0.74rem;
-  letter-spacing: 0.08em;
-  color: var(--muted);
+  font-weight: 500;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--story-when);
 }
 
-.project-card__title {
-  font-size: 2rem;
-  margin: 0.5rem 0;
+.proj-card__title {
+  font-size: clamp(1.9rem, 3.2vw, 2.85rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.03;
+  margin: 0.55rem 0 0.5rem;
+  color: var(--foreground);
 }
 
-.project-card__desc {
-  color: var(--muted);
-  margin: 0 0 1.25rem;
+.proj-card__sub {
+  margin: 0 0 1.15rem;
+  font-size: 0.94rem;
+  font-weight: 500;
+  color: rgba(var(--fg-rgb), 0.68);
 }
 
-.project-card__mon {
-  background: #141212;
-  border-radius: 1.25rem;
-  padding: 1.5rem;
+.proj-card__desc {
+  margin: 0 0 1.4rem;
+  max-width: 44ch;
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: rgba(var(--fg-rgb), 0.76);
 }
 
-.project-card__mon img {
+.proj-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.48rem;
+  margin-bottom: 1.65rem;
+}
+
+.proj-card__tag {
+  padding: 0.42rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid rgba(var(--fg-rgb), 0.14);
+  background: transparent;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: rgba(var(--fg-rgb), 0.84);
+}
+
+.proj-card__live {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  height: 2.85rem;
+  padding: 0 1.4rem;
+  border-radius: 999px;
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font-size: 0.88rem;
+  font-weight: 500;
+  transition: transform 0.25s var(--e-spring), opacity 0.2s ease;
+}
+
+.proj-card__live:hover {
+  transform: translateY(-2px);
+}
+
+.proj-card__live-arrow {
+  display: inline-block;
+  transition: transform 0.25s var(--e-spring);
+}
+
+.proj-card__live:hover .proj-card__live-arrow {
+  transform: translate(2px, -2px);
+}
+
+/* 3D Side-On Studio Monitor / iMac Hardware Mockup */
+.mon-stage {
+  position: relative;
+  perspective: 1900px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 0 1.75rem;
+}
+
+.mon-stage::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0.5rem;
+  width: 68%;
+  height: 1.7rem;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.24) 0%, transparent 72%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+html[data-mode="dark"] .mon-stage::after {
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.58) 0%, transparent 72%);
+}
+
+.mon {
+  position: relative;
+  z-index: 1;
   width: 100%;
-  border-radius: 0.75rem;
+  max-width: 44rem;
+  transform-style: preserve-3d;
+  transform: rotateY(-17deg) rotateX(4deg);
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.proj-card:hover .mon {
+  transform: rotateY(-11deg) rotateX(2.5deg);
+}
+
+.proj-card.is-flip .mon {
+  transform: rotateY(17deg) rotateX(4deg);
+}
+
+.proj-card.is-flip:hover .mon {
+  transform: rotateY(11deg) rotateX(2.5deg);
+}
+
+.mon__body {
+  position: relative;
+  padding: 0.78rem;
+  border-radius: 1.15rem;
+  background: linear-gradient(155deg, #2e2c2c 0%, #161414 55%, #090808 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 28px 52px -22px rgba(0, 0, 0, 0.45);
+  transform-style: preserve-3d;
+}
+
+.mon__body::before {
+  content: "";
+  position: absolute;
+  top: 0.85rem;
+  bottom: 0.85rem;
+  right: -0.42rem;
+  width: 0.42rem;
+  border-radius: 0 0.45rem 0.45rem 0;
+  background: linear-gradient(180deg, #cfccc8 0%, #989590 48%, #c7c4c0 100%);
+  transform-origin: left center;
+  transform: rotateY(65deg);
+  opacity: 0.92;
+}
+
+.proj-card.is-flip .mon__body::before {
+  right: auto;
+  left: -0.42rem;
+  border-radius: 0.45rem 0 0 0.45rem;
+  transform-origin: right center;
+  transform: rotateY(-65deg);
+}
+
+.mon__screen {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  border-radius: 0.5rem;
+  overflow: hidden;
+  background: #0e0d0d;
+}
+
+.mon__screen img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
   display: block;
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.proj-card:hover .mon__screen img {
+  transform: scale(1.028);
+}
+
+.mon__screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(118deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.03) 26%, transparent 50%);
+  pointer-events: none;
+}
+
+.mon__neck {
+  width: 16.5%;
+  height: clamp(2.35rem, 4.3vw, 3.5rem);
+  margin: -1px auto 0;
+  background: linear-gradient(90deg, #a7a4a0 0%, #f1efec 34%, #d3d0cc 68%, #93908c 100%);
+  clip-path: polygon(10% 0%, 90% 0%, 100% 100%, 0% 100%);
+}
+
+.mon__foot {
+  width: 34%;
+  height: 0.5rem;
+  margin: 0 auto;
+  border-radius: 0 0 0.5rem 0.5rem;
+  background: linear-gradient(180deg, #e7e4e0 0%, #bab7b2 65%, #8f8c88 100%);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.24);
+}
+
+@media (max-width: 960px) {
+  .proj-card {
+    position: relative;
+    top: auto;
+    margin-bottom: 1.75rem;
+    transform: none !important;
+  }
+
+  .proj-card__dim {
+    display: none;
+  }
+
+  .proj-card__in,
+  .proj-card.is-flip .proj-card__in {
+    grid-template-columns: 1fr;
+    min-height: auto;
+    gap: 1.75rem;
+    padding: 1.65rem;
+  }
+
+  .proj-card.is-flip .proj-card__info {
+    order: 0;
+  }
+
+  .mon-stage {
+    order: -1;
+    padding: 0.25rem 0 0.9rem;
+  }
+
+  .mon,
+  .proj-card:hover .mon,
+  .proj-card.is-flip .mon,
+  .proj-card.is-flip:hover .mon {
+    transform: none;
+    max-width: 100%;
+  }
+
+  .mon__body::before {
+    display: none;
+  }
 }
 
 .back-doors-pill {
@@ -2583,19 +2882,31 @@ html[data-mode="dark"] .story__amb::after {
   display: inline-flex;
   align-items: center;
   gap: 0.65rem;
-  padding: 0.8rem 1.35rem;
+  height: 3rem;
+  padding: 0 1.35rem;
   border-radius: 999px;
-  background: var(--btn-bg);
-  color: var(--btn-fg);
-  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--panel) 88%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--foreground);
+  border: 1px solid rgba(var(--fg-rgb), 0.14);
   font-size: 0.875rem;
-  font-weight: 600;
-  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.28);
+  font-weight: 500;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.2);
+  transition: transform 0.25s var(--e-spring), background-color 0.2s ease;
+}
+
+.back-doors-pill__arrow {
+  display: inline-block;
   transition: transform 0.25s var(--e-spring);
 }
 
 .back-doors-pill:hover {
   transform: translateY(-2px);
+}
+
+.back-doors-pill:hover .back-doors-pill__arrow {
+  transform: translateX(-3px);
 }
 
 /* ==========================================================================
@@ -3659,18 +3970,32 @@ html[data-mode="dark"] .story__amb::after {
     flex-wrap: wrap;
   }
 
-  .project-card {
-    grid-template-columns: 1fr;
-    padding: 1.35rem;
+  .proj-card__in,
+  .proj-card.is-flip .proj-card__in {
+    padding: 1.25rem;
+    gap: 1.35rem;
   }
 
-  .discipline-title {
-    font-size: 2.2rem;
+  .proj-card__title {
+    font-size: 1.75rem;
+  }
+
+  .mon__body {
+    padding: 0.52rem;
+    border-radius: 0.85rem;
+  }
+
+  .discipline-title,
+  .discipline-view.has-projects .discipline-title {
+    font-size: 2.3rem;
   }
 
   .back-doors-pill {
     left: 1rem;
     bottom: 1rem;
+    height: 2.65rem;
+    padding: 0 1.05rem;
+    font-size: 0.8rem;
   }
 
   .totop {

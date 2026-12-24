@@ -60,7 +60,7 @@ window.PORTFOLIO_DATA = {
       colorDark: "#1c2840",
       tagline: "Responsive, fast websites built from layout to live launch.",
       pageSubtitle:
-        "From structured semantic markup and interactive front-ends to clean deployment.",
+        "Websites, landing pages and interactive web apps, built end to end: from layout and interaction to responsive front-end and live launch.",
       deliverables: [
         "Discovery & page structure",
         "Responsive UI & visual design",
@@ -68,7 +68,41 @@ window.PORTFOLIO_DATA = {
         "Performance & SEO basics",
         "Deployment & ongoing updates",
       ],
-      projects: [],
+      projects: [
+        {
+          id: "velora",
+          type: "E-COMMERCE · LIVE",
+          subtitle: "Luxury apparel storefront · buildsbyayyan.github.io/Velora",
+          title: "VELORA",
+          description:
+            "A multi-page modern luxury apparel storefront built for menswear, womenswear, winter edits, and accessories—complete with frosted-glass navigation, live search, wishlist, and slide-out shopping bag.",
+          tags: ["E-commerce UI", "Responsive build", "Cart & wishlist"],
+          liveUrl: "https://buildsbyayyan.github.io/Velora/",
+          image: "./assets/project-velora.png",
+        },
+        {
+          id: "my-portfolio",
+          type: "PORTFOLIO · LIVE",
+          subtitle: "Interactive personal site · buildsbyayyan.github.io/MyPortfolio",
+          title: "Ayyan Amir Portfolio",
+          description:
+            "Zero-framework interactive portfolio built in pure HTML, CSS, and vanilla JavaScript featuring a spring-physics Light/Dark pull cord, 3D role flip-calendar, four discipline doors, mechanical keycap deck, and print-ready A4 resume.",
+          tags: ["Design & build", "3D interactions", "Vanilla JS"],
+          liveUrl: "https://buildsbyayyan.github.io/MyPortfolio/",
+          image: "./assets/project-myportfolio.png",
+        },
+        {
+          id: "olirm",
+          type: "AI PRODUCT · LIVE",
+          subtitle: "AI agent showcase & portal · olirm.pages.dev",
+          title: "Olirm",
+          description:
+            "Interactive product website for Olirm, a voice-controlled Windows AI desktop agent and study tutor—featuring a draggable 3D jelly mascot, dynamic role-based color theming across 6 specialist modes, and interactive team splitting.",
+          tags: ["Interactive 3D", "Dynamic theming", "Product launch"],
+          liveUrl: "https://olirm.pages.dev/",
+          image: "./assets/project-olirm.png",
+        },
+      ],
     },
     {
       slug: "app-development",

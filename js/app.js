@@ -694,6 +694,7 @@
   function renderProjectsOrBlank(door) {
     disciplineProjects.innerHTML = "";
     const count = door.projects ? door.projects.length : 0;
+    disciplineView.classList.toggle("has-projects", count > 0);
     disciplineCount.textContent = `${String(count).padStart(2, "0")} ${count === 1 ? "PROJECT" : "PROJECTS"}`;
 
     if (count === 0) {
@@ -715,32 +716,108 @@
       return;
     }
 
-    door.projects.forEach((project) => {
+    const stack = document.createElement("div");
+    stack.className = "proj-stack";
+    stack.id = "projStack";
+
+    door.projects.forEach((project, idx) => {
       const card = document.createElement("article");
-      card.className = "project-card";
-      const tagsHtml = (project.tags || []).map((t) => `<span class="chip-tag">${t}</span>`).join("");
+      card.className = `proj-card${idx % 2 === 1 ? " is-flip" : ""}`;
+      card.style.setProperty("--i", String(idx));
+
+      const tagsHtml = (project.tags || [])
+        .map((t) => `<span class="proj-card__tag">${t}</span>`)
+        .join("");
+
       const actionUrl = project.liveUrl || project.repoUrl;
-      const actionLabel = project.liveUrl ? "View live ↗" : "Repository ↗";
+      const actionLabel = project.liveUrl ? "Visit live site" : "View repository";
       const actionHtml = actionUrl
-        ? `<a href="${actionUrl}" target="_blank" rel="noopener noreferrer" class="pill pill--dark pill--arrow"><span>${actionLabel}</span></a>`
+        ? `<a href="${actionUrl}" target="_blank" rel="noopener noreferrer" class="proj-card__live"><span>${actionLabel}</span><span class="proj-card__live-arrow" aria-hidden="true">↗</span></a>`
         : "";
+
       const imgHtml = project.image
-        ? `<img src="${project.image}" alt="${project.title}" loading="lazy" />`
+        ? `<img src="${project.image}" alt="${project.title} preview" loading="lazy" />`
         : `<div class="imac-screen-wire">${project.title}</div>`;
 
       card.innerHTML = `
-        <div>
-          <span class="project-card__meta">${project.type || "BUILD"} · ${project.subtitle || ""}</span>
-          <h2 class="project-card__title">${project.title}</h2>
-          <p class="project-card__desc">${project.description}</p>
-          <div class="discipline-deliverables" style="margin-bottom: 1.25rem;">${tagsHtml}</div>
-          ${actionHtml}
+        <div class="proj-card__dim" aria-hidden="true"></div>
+        <div class="proj-card__in">
+          <div class="proj-card__info">
+            <span class="proj-card__eyebrow">${project.type || "WEBSITE BUILD"}</span>
+            <h2 class="proj-card__title">${project.title}</h2>
+            <p class="proj-card__sub">${project.subtitle || ""}</p>
+            <p class="proj-card__desc">${project.description}</p>
+            <div class="proj-card__tags">${tagsHtml}</div>
+            ${actionHtml}
+          </div>
+          <div class="mon-stage">
+            <div class="mon">
+              <div class="mon__body">
+                <div class="mon__screen">${imgHtml}</div>
+              </div>
+              <div class="mon__neck" aria-hidden="true"></div>
+              <div class="mon__foot" aria-hidden="true"></div>
+            </div>
+          </div>
         </div>
-        <div class="project-card__mon">${imgHtml}</div>
       `;
-      disciplineProjects.appendChild(card);
+      stack.appendChild(card);
+    });
+
+    disciplineProjects.appendChild(stack);
+    window.requestAnimationFrame(updateProjectDeckStack);
+  }
+
+  let deckRafQueued = false;
+  function updateProjectDeckStack() {
+    const cards = disciplineProjects.querySelectorAll(".proj-card");
+    if (!cards.length) return;
+
+    if (disciplineView.hidden || window.innerWidth <= 960) {
+      cards.forEach((c) => {
+        c.style.transform = "";
+        const dim = c.querySelector(".proj-card__dim");
+        if (dim) dim.style.opacity = "0";
+      });
+      return;
+    }
+
+    cards.forEach((card, i) => {
+      const next = cards[i + 1];
+      const dim = card.querySelector(".proj-card__dim");
+      if (!next) {
+        card.style.transform = "";
+        if (dim) dim.style.opacity = "0";
+        return;
+      }
+
+      const rect = card.getBoundingClientRect();
+      const nextRect = next.getBoundingClientRect();
+      const overlap = rect.bottom - nextRect.top;
+      const progress = Math.max(0, Math.min(1, overlap / Math.max(1, rect.height * 0.92)));
+
+      const scale = 1 - progress * 0.055;
+      card.style.transform = progress > 0.002 ? `scale(${scale.toFixed(4)})` : "";
+      if (dim) dim.style.opacity = (progress * 0.25).toFixed(3);
     });
   }
+
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (disciplineView.hidden || deckRafQueued) return;
+      deckRafQueued = true;
+      window.requestAnimationFrame(() => {
+        deckRafQueued = false;
+        updateProjectDeckStack();
+      });
+    },
+    { passive: true }
+  );
+
+  window.addEventListener("resize", () => {
+    if (!disciplineView.hidden) updateProjectDeckStack();
+  });
 
   function openDiscipline(slug, animateRoom) {
     const door = DATA.doors.find((d) => d.slug === slug);
@@ -769,7 +846,12 @@
   }
 
   function closeDiscipline(scrollToDoors) {
-    disciplineView.classList.remove("is-entering-room");
+    disciplineView.classList.remove("is-entering-room", "has-projects");
+    disciplineProjects.querySelectorAll(".proj-card").forEach((c) => {
+      c.style.transform = "";
+      const dim = c.querySelector(".proj-card__dim");
+      if (dim) dim.style.opacity = "0";
+    });
     disciplineView.hidden = true;
     homeView.hidden = false;
     setActiveNav({ navKey: "home" });
@@ -1299,10 +1381,12 @@
     const footerEl = document.querySelector(".sf");
 
     const scrollTop = () => {
-      navSpyLockUntil = performance.now() + 800;
-      setActiveNav({ navKey: "home" });
-      if (window.location.hash !== "#home") {
-        history.replaceState(null, "", "#home");
+      if (disciplineView.hidden) {
+        navSpyLockUntil = performance.now() + 800;
+        setActiveNav({ navKey: "home" });
+        if (window.location.hash !== "#home") {
+          history.replaceState(null, "", "#home");
+        }
       }
       window.scrollTo({ top: 0, behavior: "smooth" });
     };
@@ -1319,7 +1403,7 @@
         toTopBtn.classList.toggle("is-visible", y > 260);
         toTopArc.style.strokeDashoffset = String(circumference * (1 - pct));
 
-        if (footerEl && !homeView.hidden) {
+        if (footerEl) {
           const footerTop = footerEl.getBoundingClientRect().top;
           toTopBtn.setAttribute("data-on", footerTop < window.innerHeight - 36 ? "dark" : "light");
         } else {
@@ -1346,6 +1430,13 @@
       if (openDiscipline(slug, true)) return;
     }
 
+    if (hash === "#contact") {
+      navSpyLockUntil = performance.now() + 800;
+      setActiveNav({ navKey: "contact" });
+      document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+      return;
+    }
+
     if (!disciplineView.hidden) closeDiscipline(false);
 
     if (hash === "#stack") {
@@ -1356,10 +1447,6 @@
       navSpyLockUntil = performance.now() + 800;
       setActiveNav({ navKey: "story" });
       document.getElementById("about")?.scrollIntoView({ behavior: "smooth" });
-    } else if (hash === "#contact") {
-      navSpyLockUntil = performance.now() + 800;
-      setActiveNav({ navKey: "contact" });
-      document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
     } else if (hash === "#works") {
       navSpyLockUntil = performance.now() + 800;
       setActiveNav({ navKey: "skills" });
