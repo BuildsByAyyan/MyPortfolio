@@ -727,9 +727,12 @@
         : "";
 
       const imgAttrs = idx === 0 ? 'fetchpriority="high" decoding="async"' : 'loading="lazy" decoding="async"';
-      const imgHtml = project.image
-        ? `<img src="${project.image}" alt="${project.title} preview" width="1200" height="750" ${imgAttrs} />`
-        : `<div class="imac-screen-wire">${project.title}</div>`;
+      const posterAttr = project.poster ? `poster="${project.poster}"` : "";
+      const mediaHtml = project.video
+        ? `<video src="${project.video}" ${posterAttr} autoplay muted loop playsinline preload="metadata" aria-label="${project.title} gameplay video"></video>`
+        : project.image
+          ? `<img src="${project.image}" alt="${project.title} preview" width="1200" height="750" ${imgAttrs} />`
+          : `<div class="imac-screen-wire">${project.title}</div>`;
 
       card.innerHTML = `
         <div class="proj-card__dim" aria-hidden="true"></div>
@@ -745,7 +748,7 @@
           <div class="mon-stage">
             <div class="mon">
               <div class="mon__body">
-                <div class="mon__screen">${imgHtml}</div>
+                <div class="mon__screen">${mediaHtml}</div>
               </div>
               <div class="mon__neck" aria-hidden="true"></div>
               <div class="mon__foot" aria-hidden="true"></div>
@@ -757,6 +760,10 @@
     });
 
     disciplineProjects.appendChild(stack);
+    disciplineProjects.querySelectorAll("video").forEach((v) => {
+      v.muted = true;
+      v.play().catch(() => {});
+    });
     window.requestAnimationFrame(updateProjectDeckStack);
   }
 
@@ -838,6 +845,11 @@
   }
 
   function closeDiscipline(scrollToDoors) {
+    disciplineProjects.querySelectorAll("video").forEach((v) => {
+      try {
+        v.pause();
+      } catch (_) {}
+    });
     disciplineView.classList.remove("is-entering-room", "has-projects");
     disciplineProjects.querySelectorAll(".proj-card").forEach((c) => {
       c.style.transform = "";

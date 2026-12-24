@@ -2614,8 +2614,8 @@ html[data-mode="dark"] .proj-card {
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   align-items: center;
   gap: clamp(1.75rem, 3.2vw, 2.85rem);
-  padding: clamp(2rem, 3.8vw, 3.25rem) clamp(1.75rem, 4vw, 3.4rem);
-  min-height: min(calc(100svh - 10.5rem), 43rem);
+  padding: clamp(2rem, 3.6vw, 3rem) clamp(1.75rem, 4vw, 3.4rem) clamp(3.6rem, 5vw, 4.4rem);
+  min-height: min(calc(100svh - 12.5rem), 40rem);
 }
 
 .proj-card.is-flip .proj-card__in {
@@ -2624,6 +2624,10 @@ html[data-mode="dark"] .proj-card {
 
 .proj-card.is-flip .proj-card__info {
   order: 2;
+}
+
+.proj-card__info {
+  min-width: 0;
 }
 
 .proj-card__eyebrow {
@@ -2650,6 +2654,7 @@ html[data-mode="dark"] .proj-card {
   font-size: 0.94rem;
   font-weight: 500;
   color: rgba(var(--fg-rgb), 0.68);
+  overflow-wrap: anywhere;
 }
 
 .proj-card__desc {
@@ -2794,7 +2799,8 @@ html[data-mode="dark"] .mon-stage::after {
   background: #0e0d0d;
 }
 
-.mon__screen img {
+.mon__screen img,
+.mon__screen video {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -2803,7 +2809,14 @@ html[data-mode="dark"] .mon-stage::after {
   transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.proj-card:hover .mon__screen img {
+.mon__screen video {
+  object-position: center;
+  background: #0c0c0d;
+  filter: contrast(1.06) brightness(1.03) saturate(1.1);
+}
+
+.proj-card:hover .mon__screen img,
+.proj-card:hover .mon__screen video {
   transform: scale(1.028);
 }
 
@@ -4174,7 +4187,8 @@ html[data-mode="dark"] .mon-stage::after {
 
   .discipline-title,
   .discipline-view.has-projects .discipline-title {
-    font-size: 2.3rem;
+    font-size: 1.98rem;
+    padding-right: 2.35rem;
   }
 
   .back-doors-pill {

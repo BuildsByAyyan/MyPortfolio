@@ -147,7 +147,7 @@ window.PORTFOLIO_DATA = {
       colorDark: "#66705d",
       tagline: "Structured, performance-minded C++ and object-oriented systems.",
       pageSubtitle:
-        "Problem-solving grounded in clean object-oriented design, labs, and logic.",
+        "Console games, object-oriented architectures, and structured C++ builds crafted with clean logic and file I/O.",
       deliverables: [
         "Object-oriented architecture",
         "Data structures & algorithms",
@@ -155,7 +155,20 @@ window.PORTFOLIO_DATA = {
         "Debugging & memory discipline",
         "Console & systems utilities",
       ],
-      projects: [],
+      projects: [
+        {
+          id: "circuit-cascade",
+          type: "C++ CONSOLE GAME · GITHUB",
+          subtitle: "8×8 grid puzzle with cascades & file I/O · github.com/BuildsByAyyan/CircuitCascade",
+          title: "Circuit Cascade",
+          description:
+            "A console-based C++ puzzle game where players rotate and swap wire tiles on an 8×8 ANSI-colored grid to route power from sources to batteries—featuring 3 levels, up to 10-stage cascading chain reactions, hints, and persistent top-5 high scores.",
+          tags: ["C++ & File I/O", "8×8 Grid Logic", "ANSI Console UI"],
+          repoUrl: "https://github.com/BuildsByAyyan/CircuitCascade",
+          video: "./assets/cpp-circuit-cascade.mp4",
+          poster: "./assets/cpp-circuit-cascade-poster.jpg",
+        },
+      ],
     },
     {
       slug: "graphic-design",
