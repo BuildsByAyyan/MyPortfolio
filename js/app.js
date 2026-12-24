@@ -87,7 +87,6 @@
 
   const toTopBtn = document.getElementById("toTopBtn");
   const toTopArc = document.getElementById("toTopArc");
-  const footerTopBtn = document.getElementById("footerTopBtn");
 
   const doorPortalOverlay = document.getElementById("doorPortalOverlay");
 
@@ -968,7 +967,7 @@
   function initWorkbench() {
     if (!DATA.stack || !keycapDeck || !toolTray) return;
 
-    let sfxEnabled = false;
+    let sfxEnabled = true;
     let audioCtx = null;
 
     function playMechanicalClick() {
@@ -976,7 +975,7 @@
       const AudioContextCtor = window.AudioContext || window.webkitAudioContext;
       if (!AudioContextCtor) return;
       if (!audioCtx) audioCtx = new AudioContextCtor();
-      if (audioCtx.state === "suspended") audioCtx.resume();
+      if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
 
       const now = audioCtx.currentTime;
       const osc = audioCtx.createOscillator();
@@ -1522,7 +1521,6 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     };
     toTopBtn.addEventListener("click", scrollTop);
-    footerTopBtn?.addEventListener("click", scrollTop);
 
     window.addEventListener(
       "scroll",

@@ -259,7 +259,7 @@ window.PORTFOLIO_DATA = {
         label: "HTML",
         hotkey: "1",
         accent: "#C65D3B",
-        category: "LANGUAGE · KEY [1]",
+        category: "LANGUAGE",
         summary:
           "Semantic structure, accessible landmarks, and clean document markup for fast web experiences.",
         snippet:
@@ -270,7 +270,7 @@ window.PORTFOLIO_DATA = {
         label: "CSS",
         hotkey: "2",
         accent: "#22304a",
-        category: "LANGUAGE · KEY [2]",
+        category: "LANGUAGE",
         summary:
           "Responsive grid systems, container queries, 3D tactile transforms, and smooth Light/Dark theming.",
         snippet:
@@ -281,7 +281,7 @@ window.PORTFOLIO_DATA = {
         label: "JAVA",
         hotkey: "3",
         accent: "#a4552c",
-        category: "LANGUAGE · KEY [3]",
+        category: "LANGUAGE",
         summary:
           "Object-oriented class design, structured problem solving, and cross-platform application foundations.",
         snippet:
@@ -292,7 +292,7 @@ window.PORTFOLIO_DATA = {
         label: "PYTHON",
         hotkey: "4",
         accent: "#7a8670",
-        category: "LANGUAGE · KEY [4]",
+        category: "LANGUAGE",
         summary:
           "Scripting, automation, and the core foundation for my BS Artificial Intelligence & machine learning path.",
         snippet:
@@ -303,7 +303,7 @@ window.PORTFOLIO_DATA = {
         label: "C",
         hotkey: "5",
         accent: "#4a3540",
-        category: "LANGUAGE · KEY [5]",
+        category: "LANGUAGE",
         summary:
           "Low-level memory awareness, pointers, loops, and core algorithmic thinking from the ground up.",
         snippet:
@@ -314,7 +314,7 @@ window.PORTFOLIO_DATA = {
         label: "C++",
         hotkey: "6",
         accent: "#22304a",
-        category: "LANGUAGE · KEY [6]",
+        category: "LANGUAGE",
         summary:
           "Object-oriented programming labs at FAST NUCES—classes, encapsulation, and performance-minded code.",
         snippet:

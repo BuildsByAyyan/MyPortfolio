@@ -1508,16 +1508,24 @@ html[data-mode="dark"] .hero {
 }
 
 .stack__head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   text-align: center;
-  margin-bottom: clamp(2.25rem, 4.5vh, 3.5rem);
+  margin-bottom: clamp(2.15rem, 4.2vh, 3.15rem);
+}
+
+.stack__head .eyebrow {
+  margin: 0 0 0.85rem;
 }
 
 .stack__title {
   font-size: clamp(2.1rem, 3.6rem, 4rem);
   font-weight: 700;
   letter-spacing: -0.03em;
-  line-height: 1.02;
-  margin: 0 0 0.7rem;
+  line-height: 1.05;
+  margin: 0;
 }
 
 .stack__sub {
@@ -2364,11 +2372,14 @@ html[data-mode="dark"] .story__amb::after {
 }
 
 .sf__word {
+  width: 100%;
+  text-align: center;
   margin-top: clamp(2.5rem, 6vh, 4.5rem);
-  font-size: clamp(2.8rem, 10.4vw, 11rem);
+  font-size: clamp(2.6rem, 9.6vw, 10.2rem);
   font-weight: 800;
   line-height: 0.88;
   letter-spacing: 0.02em;
+  text-indent: 0.02em;
   color: #e8e4e0;
   opacity: 0.14;
   user-select: none;
@@ -2378,9 +2389,9 @@ html[data-mode="dark"] .story__amb::after {
 
 .sf__legal {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
   padding-top: 1.5rem;
   margin-top: 1.5rem;
   border-top: 1px solid rgba(232, 228, 224, 0.12);
@@ -2388,12 +2399,8 @@ html[data-mode="dark"] .story__amb::after {
   color: rgba(232, 228, 224, 0.58);
 }
 
-.sf__top {
-  background: none;
-  border: none;
-  color: rgba(232, 228, 224, 0.82);
-  font-size: 0.82rem;
-  padding: 0;
+.sf__loc {
+  color: rgba(232, 228, 224, 0.72);
 }
 
 @media (max-width: 780px) {
@@ -4093,13 +4100,16 @@ html[data-mode="dark"] .mon-stage::after {
   }
 
   .sf__word {
+    text-align: center;
     font-size: clamp(2rem, 11vw, 3.2rem);
     letter-spacing: 0.01em;
+    text-indent: 0.01em;
   }
 
   .sf__legal {
     flex-wrap: wrap;
     padding-bottom: 2.25rem;
+    padding-right: 4rem;
   }
 
   .hc {

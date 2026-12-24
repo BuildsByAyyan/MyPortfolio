@@ -241,9 +241,6 @@
               <span>Languages &amp; Toolkit</span>
             </p>
             <h2 class="stack__title">Tools on my desk</h2>
-            <p class="stack__sub">
-              Press any mechanical keycap (or keys <span class="nowrap"><kbd>1</kbd>–<kbd>6</kbd></span>) or pick an application below.
-            </p>
           </div>
 
           <div class="workbench-chassis">
@@ -255,7 +252,7 @@
             <div class="workbench-top-bar">
               <div class="oled-readout" id="oledReadout" aria-live="polite">
                 <div class="oled-header">
-                  <span class="oled-category" id="oledCategory">LANGUAGE · KEY [6]</span>
+                  <span class="oled-category" id="oledCategory">LANGUAGE</span>
                   <a
                     href="#"
                     class="oled-link"
@@ -277,28 +274,26 @@
 
               <div class="workbench-controls">
                 <button
-                  class="sfx-toggle-btn"
+                  class="sfx-toggle-btn is-on"
                   id="sfxToggle"
                   type="button"
-                  aria-pressed="false"
+                  aria-pressed="true"
                   title="Toggle mechanical key switch sound"
                 >
                   <span class="sfx-led" aria-hidden="true"></span>
-                  <span id="sfxLabel">SFX: OFF</span>
+                  <span id="sfxLabel">SFX: ON</span>
                 </button>
               </div>
             </div>
 
             <div class="deck-label-row">
               <span class="tray-label">LANGUAGES · MECHANICAL DECK</span>
-              <span class="tray-hint">KEYS 1 – 6</span>
             </div>
             <div class="keycap-deck" id="keycapDeck" role="list"></div>
 
             <div class="tool-tray-wrap">
               <div class="deck-label-row">
                 <span class="tray-label">APPLICATIONS &amp; WORKFLOW</span>
-                <span class="tray-hint">STUDIO TRAY</span>
               </div>
               <div class="tool-tray" id="toolTray" role="list"></div>
             </div>
@@ -418,11 +413,35 @@
                     </svg>
                   </span>
                 </button>
-                <a href="#works" class="pill pill--ghost">See my work</a>
+                <a href="#works" class="pill pill--light pill--arrow">
+                  <span>See my work</span>
+                  <span class="pill__badge" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M5 12h14" />
+                      <path d="m13 6 6 6-6 6" />
+                    </svg>
+                  </span>
+                </a>
               </div>
               <div class="sf__actions-row">
-                <button class="pill pill--ghost" type="button" data-open-resume>My resume</button>
-                <button class="pill pill--ghost" type="button" data-open-holo>My ability card</button>
+                <button class="pill pill--light pill--arrow" type="button" data-open-resume>
+                  <span>My resume</span>
+                  <span class="pill__badge" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M5 12h14" />
+                      <path d="m13 6 6 6-6 6" />
+                    </svg>
+                  </span>
+                </button>
+                <button class="pill pill--light pill--arrow" type="button" data-open-holo>
+                  <span>My ability card</span>
+                  <span class="pill__badge" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M5 12h14" />
+                      <path d="m13 6 6 6-6 6" />
+                    </svg>
+                  </span>
+                </button>
               </div>
             </div>
           </div>
@@ -442,8 +461,8 @@
               <h3>Navigate</h3>
               <a href="#home">Home</a>
               <a href="#works">Skills</a>
-              <a href="#stack">Tools on my desk</a>
-              <a href="#about">My timeline</a>
+              <a href="#stack">Tools</a>
+              <a href="#about">Journey</a>
               <button type="button" class="sf__link-btn" data-open-contact>Contact</button>
             </div>
 
@@ -459,8 +478,8 @@
           <div class="sf__word" aria-hidden="true">AYYAN AMIR</div>
 
           <div class="sf__legal">
-            <span>© 2026 Ayyan Amir · Faisalabad, Pakistan</span>
-            <button type="button" class="sf__top" id="footerTopBtn">Back to top ↑</button>
+            <span>© 2026 Ayyan Amir · Copyright Reserved</span>
+            <span class="sf__loc">Faisalabad, Pakistan</span>
           </div>
         </div>
       </footer>
