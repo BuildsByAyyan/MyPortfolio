@@ -3293,6 +3293,170 @@ html[data-mode="dark"] .mon-stage::after {
   font-size: 0.8rem;
 }
 
+/* Hold-to-Confirm Connect Dialog */
+.connect-modal__panel {
+  width: min(35rem, 100%);
+  scrollbar-width: none;
+}
+
+.connect-modal__panel::-webkit-scrollbar {
+  display: none;
+}
+
+.connect-list {
+  display: grid;
+  gap: 0.72rem;
+  margin-top: 1.25rem;
+}
+
+.connect-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding: 0.82rem 0.95rem;
+  border-radius: 1.15rem;
+  background: var(--field);
+  border: 1px solid var(--line);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.connect-row:hover {
+  border-color: rgba(var(--fg-rgb), 0.22);
+}
+
+.connect-row__left {
+  display: flex;
+  align-items: center;
+  gap: 0.78rem;
+  min-width: 0;
+  flex: 1 1 0;
+}
+
+.connect-row__ico {
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: 0.75rem;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  color: var(--foreground);
+}
+
+.connect-row__meta {
+  min-width: 0;
+  display: grid;
+  gap: 0.1rem;
+}
+
+.connect-row__name {
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--foreground);
+}
+
+.connect-row__val {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  display: block;
+}
+
+.connect-row__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-shrink: 0;
+}
+
+.connect-copy-btn {
+  height: 2.3rem;
+  padding: 0 0.78rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.connect-copy-btn:hover {
+  background: var(--outline-h);
+  color: var(--foreground);
+  border-color: rgba(var(--fg-rgb), 0.24);
+}
+
+.hold-btn {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 7.75rem;
+  height: 2.3rem;
+  padding: 0 0.98rem;
+  border-radius: 999px;
+  border: 1px solid rgba(var(--fg-rgb), 0.18);
+  background: var(--panel);
+  color: var(--foreground);
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: none;
+  transition: transform 0.16s ease, border-color 0.2s ease, color 0.16s ease;
+}
+
+.hold-btn:hover {
+  border-color: rgba(var(--fg-rgb), 0.36);
+}
+
+.hold-btn__fill {
+  position: absolute;
+  inset: 0;
+  background: var(--btn-bg);
+  transform: scaleX(0);
+  transform-origin: left center;
+  pointer-events: none;
+  z-index: 0;
+  will-change: transform;
+}
+
+.hold-btn__text {
+  position: relative;
+  z-index: 1;
+  color: #ffffff;
+  mix-blend-mode: difference;
+}
+
+.hold-btn.is-holding {
+  transform: scale(0.975);
+  border-color: var(--foreground);
+}
+
+.hold-btn.is-confirmed {
+  border-color: var(--btn-bg);
+}
+
+.connect-foot {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: center;
+  text-align: center;
+}
+
 /* ==========================================================================
    Back-to-Top SVG Progress Ring (.totop)
    ========================================================================== */
@@ -3968,6 +4132,29 @@ html[data-mode="dark"] .mon-stage::after {
 
   .modal__foot {
     flex-wrap: wrap;
+  }
+
+  .connect-modal__panel .modal__step-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.2rem;
+    margin-bottom: 0.65rem;
+  }
+
+  .connect-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.68rem;
+    padding: 0.85rem;
+  }
+
+  .connect-row__actions {
+    width: 100%;
+  }
+
+  .hold-btn {
+    flex: 1 1 0;
+    min-width: 0;
   }
 
   .proj-card__in,

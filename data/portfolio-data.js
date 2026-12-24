@@ -48,6 +48,11 @@ window.PORTFOLIO_DATA = {
         handle: "u/ayyan_5217",
         url: "https://www.reddit.com/user/ayyan_5217/",
       },
+      {
+        label: "X",
+        handle: "@ayyan5217",
+        url: "https://x.com/ayyan5217",
+      },
     ],
   },
 

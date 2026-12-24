@@ -82,17 +82,8 @@
 
   const contactModal = document.getElementById("contactModal");
   const closeContactModal = document.getElementById("closeContactModal");
-  const enquiryForm = document.getElementById("enquiryForm");
-  const modalStepText = document.getElementById("modalStepText");
-  const modalBarFill = document.getElementById("modalBarFill");
-  const contactModalTitle = document.getElementById("contactModalTitle");
-  const contactModalSub = document.getElementById("contactModalSub");
-  const modalBackBtn = document.getElementById("modalBackBtn");
-  const modalNextBtn = document.getElementById("modalNextBtn");
-  const modalNextLabel = document.getElementById("modalNextLabel");
   const modalEmailText = document.getElementById("modalEmailText");
   const copyEmailBtn = document.getElementById("copyEmailBtn");
-  const modalSocials = document.getElementById("modalSocials");
 
   const toTopBtn = document.getElementById("toTopBtn");
   const toTopArc = document.getElementById("toTopArc");
@@ -1272,48 +1263,143 @@
   }
 
   /* ------------------------------------------------------------------------
-     9. Multi-Step Contact Modal, Back-to-Top Ring & Routing
+     9. Hold-to-Confirm Contact Dialog, Back-to-Top Ring & Routing
      ------------------------------------------------------------------------ */
   function initContactModal() {
-    modalEmailText.textContent = DATA.identity.email;
-    modalSocials.innerHTML = "";
-    DATA.identity.socials.forEach((soc) => {
-      const a = document.createElement("a");
-      a.href = soc.url;
-      a.target = "_blank";
-      a.rel = "noopener noreferrer";
-      a.className = "social-pill";
-      a.textContent = `${soc.label} ↗`;
-      modalSocials.appendChild(a);
-    });
+    if (!contactModal) return;
+    if (modalEmailText) modalEmailText.textContent = DATA.identity.email;
 
-    let step = 1;
-    const totalSteps = 3;
-    const stepTitles = [
-      "Tell me what you need built.",
-      "What's your ideal timeline?",
-      "Where should I reach you?",
-    ];
+    const HOLD_DURATION_MS = 750;
+    const holdControllers = [];
 
-    function renderStep() {
-      enquiryForm.querySelectorAll(".qstep").forEach((el) => {
-        el.hidden = Number(el.dataset.step) !== step;
-      });
-      modalStepText.textContent = `${step} of ${totalSteps}`;
-      modalBarFill.style.width = `${(step / totalSteps) * 100}%`;
-      contactModalTitle.textContent = stepTitles[step - 1];
-      modalBackBtn.hidden = step === 1;
-      modalNextLabel.textContent = step === totalSteps ? "Send email" : "Next";
+    function resetHoldBtn(state) {
+      if (state.rafId) {
+        window.cancelAnimationFrame(state.rafId);
+        state.rafId = 0;
+      }
+      if (state.resetTimer) {
+        window.clearTimeout(state.resetTimer);
+        state.resetTimer = 0;
+      }
+      state.active = false;
+      state.confirmed = false;
+      state.btn.classList.remove("is-holding", "is-half", "is-confirmed");
+      state.fill.style.transition = "transform 0.22s ease";
+      state.fill.style.transform = "scaleX(0)";
+      state.label.textContent = state.defaultLabel;
     }
 
-    const open = () => {
-      step = 1;
-      renderStep();
+    function cancelAllHolds() {
+      holdControllers.forEach((st) => resetHoldBtn(st));
+    }
+
+    contactModal.querySelectorAll(".hold-btn").forEach((btn) => {
+      const fill = btn.querySelector(".hold-btn__fill");
+      const label = btn.querySelector(".hold-btn__text");
+      const url = btn.dataset.holdUrl || "";
+      const mode = btn.dataset.holdMode || "external";
+      const defaultLabel = btn.dataset.holdLabel || "Hold to open";
+
+      const state = {
+        btn,
+        fill,
+        label,
+        url,
+        mode,
+        defaultLabel,
+        rafId: 0,
+        resetTimer: 0,
+        startTime: 0,
+        active: false,
+        confirmed: false,
+      };
+      holdControllers.push(state);
+
+      const completeHold = () => {
+        state.active = false;
+        state.confirmed = true;
+        if (state.rafId) {
+          window.cancelAnimationFrame(state.rafId);
+          state.rafId = 0;
+        }
+        fill.style.transition = "transform 0.08s linear";
+        fill.style.transform = "scaleX(1)";
+        btn.classList.remove("is-holding");
+        btn.classList.add("is-half", "is-confirmed");
+        label.textContent = mode === "mailto" ? "Opening mail…" : "Opening ↗";
+
+        if (mode === "mailto") {
+          window.location.href = url;
+        } else if (url) {
+          window.open(url, "_blank", "noopener,noreferrer");
+        }
+
+        state.resetTimer = window.setTimeout(() => resetHoldBtn(state), 1300);
+      };
+
+      const tick = (now) => {
+        if (!state.active) return;
+        const progress = Math.min(1, (now - state.startTime) / HOLD_DURATION_MS);
+        fill.style.transform = `scaleX(${progress.toFixed(4)})`;
+        btn.classList.toggle("is-half", progress >= 0.48);
+
+        if (progress >= 1) {
+          completeHold();
+          return;
+        }
+        state.rafId = window.requestAnimationFrame(tick);
+      };
+
+      const startHold = () => {
+        if (state.active || state.confirmed) return;
+        if (state.resetTimer) {
+          window.clearTimeout(state.resetTimer);
+          state.resetTimer = 0;
+        }
+        state.active = true;
+        state.startTime = performance.now();
+        fill.style.transition = "none";
+        btn.classList.add("is-holding");
+        label.textContent = "Keep holding…";
+        state.rafId = window.requestAnimationFrame(tick);
+      };
+
+      const cancelHold = () => {
+        if (!state.active || state.confirmed) return;
+        resetHoldBtn(state);
+      };
+
+      btn.addEventListener("pointerdown", (e) => {
+        if (e.button !== undefined && e.button !== 0) return;
+        e.preventDefault();
+        startHold();
+      });
+      btn.addEventListener("pointerup", cancelHold);
+      btn.addEventListener("pointerleave", cancelHold);
+      btn.addEventListener("pointercancel", cancelHold);
+      btn.addEventListener("contextmenu", (e) => e.preventDefault());
+
+      btn.addEventListener("keydown", (e) => {
+        if ((e.key === "Enter" || e.key === " ") && !e.repeat) {
+          e.preventDefault();
+          startHold();
+        }
+      });
+      btn.addEventListener("keyup", (e) => {
+        if (e.key === "Enter" || e.key === " ") cancelHold();
+      });
+      btn.addEventListener("blur", cancelHold);
+    });
+
+    const open = (e) => {
+      if (e && e.detail > 0 && e.currentTarget?.blur) e.currentTarget.blur();
+      cancelAllHolds();
       contactModal.hidden = false;
       document.body.style.overflow = "hidden";
     };
 
     const close = () => {
+      cancelAllHolds();
       contactModal.hidden = true;
       document.body.style.overflow = "";
     };
@@ -1322,53 +1408,20 @@
       btn.addEventListener("click", open);
     });
 
-    closeContactModal.addEventListener("click", close);
+    closeContactModal?.addEventListener("click", close);
     contactModal.addEventListener("click", (e) => {
       if (e.target === contactModal) close();
     });
 
-    modalBackBtn.addEventListener("click", () => {
-      if (step > 1) {
-        step -= 1;
-        renderStep();
-      }
-    });
-
-    enquiryForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      modalNextBtn.click();
-    });
-
-    modalNextBtn.addEventListener("click", () => {
-      if (step < totalSteps) {
-        step += 1;
-        renderStep();
-        return;
-      }
-
-      if (!enquiryForm.reportValidity()) return;
-      const service = enquiryForm.querySelector('input[name="service"]:checked')?.value || "Project";
-      const timeline = enquiryForm.querySelector('input[name="timeline"]:checked')?.value || "";
-      const name = document.getElementById("senderName").value.trim();
-      const msg = document.getElementById("senderMessage").value.trim();
-
-      const subject = encodeURIComponent(`[Portfolio] ${service} — ${name}`);
-      const body = encodeURIComponent(
-        `Hi Ayyan,\n\nService: ${service}\nTimeline: ${timeline}\n\n${msg}\n\nBest,\n${name}`
-      );
-      window.location.href = `mailto:${DATA.identity.email}?subject=${subject}&body=${body}`;
-      close();
-    });
-
-    copyEmailBtn.addEventListener("click", async () => {
+    copyEmailBtn?.addEventListener("click", async () => {
       try {
         await navigator.clipboard.writeText(DATA.identity.email);
         copyEmailBtn.textContent = "Copied!";
       } catch (_) {
-        copyEmailBtn.textContent = DATA.identity.email;
+        copyEmailBtn.textContent = "Copied!";
       }
       window.setTimeout(() => {
-        copyEmailBtn.textContent = "Copy email";
+        copyEmailBtn.textContent = "Copy";
       }, 2000);
     });
 
