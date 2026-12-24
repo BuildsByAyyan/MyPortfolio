@@ -639,13 +639,10 @@
       <div class="modal__panel connect-modal__panel" id="mPanel">
         <button class="modal__close" id="closeContactModal" type="button" aria-label="Close contact dialog">×</button>
 
-        <div class="modal__head">
-          <div class="modal__step-row">
-            <span class="modal__eyebrow">LET'S CONNECT</span>
-            <span class="modal__progress-txt">HOLD TO CONFIRM</span>
-          </div>
-          <h2 class="modal__title" id="contactModalTitle">Let's connect.</h2>
-          <p class="modal__sub" id="contactModalSub">Press and hold any button below to confirm and open.</p>
+        <div class="modal__head connect-modal__head">
+          <h2 class="modal__title connect-modal__title" id="contactModalTitle" aria-label="Let's Connect">
+            <span class="typewriter-text" id="contactTypewriter">Let's Connect</span><span class="typewriter-caret" aria-hidden="true"></span>
+          </h2>
         </div>
 
         <div class="connect-list" role="list">
@@ -767,7 +764,7 @@
         </div>
 
         <div class="connect-foot">
-          <span class="modal__sla">Hold to confirm · I reply within one business day.</span>
+          <span class="modal__sla">I reply within one business day.</span>
         </div>
       </div>
     </div>

@@ -1403,14 +1403,79 @@
       btn.addEventListener("blur", cancelHold);
     });
 
+    const contactTitleEl = document.getElementById("contactModalTitle");
+    const contactTypewriterEl = document.getElementById("contactTypewriter");
+    const TYPEWRITER_PHRASES = ["Let's Connect", "Let's Rock", "Let's Build"];
+    let twTimer = 0;
+    let twRunning = false;
+    let twPhraseIdx = 0;
+    let twCharIdx = 0;
+    let twDeleting = false;
+
+    function stopTypewriter() {
+      if (twTimer) {
+        window.clearTimeout(twTimer);
+        twTimer = 0;
+      }
+      twRunning = false;
+      contactTitleEl?.classList.remove("is-typing");
+    }
+
+    function stepTypewriter() {
+      if (!twRunning || contactModal.hidden || !contactTypewriterEl) return;
+      const phrase = TYPEWRITER_PHRASES[twPhraseIdx];
+
+      if (!twDeleting) {
+        twCharIdx += 1;
+        contactTypewriterEl.textContent = phrase.slice(0, twCharIdx);
+        if (twCharIdx < phrase.length) {
+          contactTitleEl?.classList.add("is-typing");
+          twTimer = window.setTimeout(stepTypewriter, 70 + Math.floor(Math.random() * 42));
+        } else {
+          contactTitleEl?.classList.remove("is-typing");
+          twDeleting = true;
+          twTimer = window.setTimeout(stepTypewriter, 1350);
+        }
+      } else {
+        twCharIdx -= 1;
+        contactTypewriterEl.textContent = phrase.slice(0, twCharIdx);
+        if (twCharIdx > 0) {
+          contactTitleEl?.classList.add("is-typing");
+          twTimer = window.setTimeout(stepTypewriter, 42 + Math.floor(Math.random() * 18));
+        } else {
+          contactTitleEl?.classList.remove("is-typing");
+          twDeleting = false;
+          twPhraseIdx = (twPhraseIdx + 1) % TYPEWRITER_PHRASES.length;
+          twTimer = window.setTimeout(stepTypewriter, 320);
+        }
+      }
+    }
+
+    function startTypewriter() {
+      stopTypewriter();
+      if (!contactTypewriterEl) return;
+      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        contactTypewriterEl.textContent = "Let's Connect";
+        return;
+      }
+      twRunning = true;
+      twPhraseIdx = 0;
+      twCharIdx = 0;
+      twDeleting = false;
+      contactTypewriterEl.textContent = "";
+      twTimer = window.setTimeout(stepTypewriter, 180);
+    }
+
     const open = (e) => {
       if (e && e.detail > 0 && e.currentTarget?.blur) e.currentTarget.blur();
       cancelAllHolds();
       contactModal.hidden = false;
       document.body.style.overflow = "hidden";
+      startTypewriter();
     };
 
     const close = () => {
+      stopTypewriter();
       cancelAllHolds();
       contactModal.hidden = true;
       document.body.style.overflow = "";

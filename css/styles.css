@@ -3316,6 +3316,54 @@ html[data-mode="dark"] .mon-stage::after {
   display: none;
 }
 
+.connect-modal__head {
+  text-align: center;
+  padding: 0.35rem 2.75rem 0.25rem;
+}
+
+.connect-modal__title {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(1.9rem, 5.2vw, 2.55rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  min-height: 1.25em;
+  white-space: nowrap;
+}
+
+.typewriter-text {
+  display: inline-block;
+  white-space: pre;
+}
+
+.typewriter-caret {
+  display: inline-block;
+  width: 2.5px;
+  height: 0.9em;
+  margin-left: 0.1em;
+  border-radius: 2px;
+  background: var(--foreground);
+  vertical-align: middle;
+  animation: connectCaretBlink 0.78s steps(2, start) infinite;
+}
+
+.connect-modal__title.is-typing .typewriter-caret {
+  animation: none;
+  opacity: 1;
+}
+
+@keyframes connectCaretBlink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
 .connect-list {
   display: grid;
   gap: 0.72rem;
@@ -3917,7 +3965,8 @@ html[data-mode="dark"] .mon-stage::after {
   .scroll-arrow,
   .cal.is-flipping .cal__leaf,
   .door-portal-overlay.is-entering .portal-arch,
-  .discipline-view.is-entering-room .discipline-title {
+  .discipline-view.is-entering-room .discipline-title,
+  .typewriter-caret {
     animation: none !important;
     transition: none !important;
   }
@@ -4147,11 +4196,12 @@ html[data-mode="dark"] .mon-stage::after {
     flex-wrap: wrap;
   }
 
-  .connect-modal__panel .modal__step-row {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.2rem;
-    margin-bottom: 0.65rem;
+  .connect-modal__head {
+    padding: 0.2rem 2.35rem 0.15rem;
+  }
+
+  .connect-modal__title {
+    font-size: 1.72rem;
   }
 
   .connect-row {
