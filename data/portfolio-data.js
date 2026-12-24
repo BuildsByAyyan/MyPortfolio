@@ -78,7 +78,7 @@ window.PORTFOLIO_DATA = {
             "A multi-page modern luxury apparel storefront built for menswear, womenswear, winter edits, and accessories—complete with frosted-glass navigation, live search, wishlist, and slide-out shopping bag.",
           tags: ["E-commerce UI", "Responsive build", "Cart & wishlist"],
           liveUrl: "https://buildsbyayyan.github.io/Velora/",
-          image: "./assets/project-velora.png",
+          image: "./assets/project-velora.jpg",
         },
         {
           id: "my-portfolio",
@@ -89,7 +89,7 @@ window.PORTFOLIO_DATA = {
             "Zero-framework interactive portfolio built in pure HTML, CSS, and vanilla JavaScript featuring a spring-physics Light/Dark pull cord, 3D role flip-calendar, four discipline doors, mechanical keycap deck, and print-ready A4 resume.",
           tags: ["Design & build", "3D interactions", "Vanilla JS"],
           liveUrl: "https://buildsbyayyan.github.io/MyPortfolio/",
-          image: "./assets/project-myportfolio.png",
+          image: "./assets/project-myportfolio.jpg",
         },
         {
           id: "olirm",
@@ -100,7 +100,7 @@ window.PORTFOLIO_DATA = {
             "Interactive product website for Olirm, a voice-controlled Windows AI desktop agent and study tutor—featuring a draggable 3D jelly mascot, dynamic role-based color theming across 6 specialist modes, and interactive team splitting.",
           tags: ["Interactive 3D", "Dynamic theming", "Product launch"],
           liveUrl: "https://olirm.pages.dev/",
-          image: "./assets/project-olirm.png",
+          image: "./assets/project-olirm.jpg",
         },
       ],
     },

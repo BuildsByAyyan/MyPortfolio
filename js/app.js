@@ -735,8 +735,9 @@
         ? `<a href="${actionUrl}" target="_blank" rel="noopener noreferrer" class="proj-card__live"><span>${actionLabel}</span><span class="proj-card__live-arrow" aria-hidden="true">↗</span></a>`
         : "";
 
+      const imgAttrs = idx === 0 ? 'fetchpriority="high" decoding="async"' : 'loading="lazy" decoding="async"';
       const imgHtml = project.image
-        ? `<img src="${project.image}" alt="${project.title} preview" loading="lazy" />`
+        ? `<img src="${project.image}" alt="${project.title} preview" width="1200" height="750" ${imgAttrs} />`
         : `<div class="imac-screen-wire">${project.title}</div>`;
 
       card.innerHTML = `
@@ -1502,9 +1503,14 @@
     document.getElementById("heroName").textContent = DATA.identity.name;
     document.getElementById("heroAvailability").textContent = DATA.identity.availability;
     document.getElementById("heroLocation").textContent = DATA.identity.location;
-    document.getElementById("heroPortrait").src = DATA.identity.portrait;
+    const heroPortrait = document.getElementById("heroPortrait");
+    if (heroPortrait && heroPortrait.getAttribute("src") !== DATA.identity.portrait) {
+      heroPortrait.src = DATA.identity.portrait;
+    }
     const colorPortrait = document.getElementById("heroPortraitColor");
-    if (colorPortrait) colorPortrait.src = DATA.identity.portrait;
+    if (colorPortrait && colorPortrait.getAttribute("src") !== DATA.identity.portrait) {
+      colorPortrait.src = DATA.identity.portrait;
+    }
   }
 
   initLoader();
