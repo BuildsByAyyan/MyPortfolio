@@ -117,7 +117,7 @@ window.PORTFOLIO_DATA = {
       colorDark: "#3f2d37",
       tagline: "Clean, practical applications built around real user workflows.",
       pageSubtitle:
-        "Thoughtful interfaces, reliable logic, and smooth everyday usability.",
+        "Desktop utilities, voice-first AI agents, and practical applications designed around everyday workflows and responsive interaction.",
       deliverables: [
         "Concept & user flows",
         "Cross-platform UI layout",
@@ -125,7 +125,19 @@ window.PORTFOLIO_DATA = {
         "State & API integration",
         "Testing & release prep",
       ],
-      projects: [],
+      projects: [
+        {
+          id: "olirm-app",
+          type: "AI DESKTOP APP · LIVE",
+          subtitle: "Voice-controlled Windows AI agent & translator · olirm.pages.dev",
+          title: "Olirm",
+          description:
+            "A voice-first Windows AI desktop agent, real-time Roman Urdu & English translator, and study companion—complete with live call mode, specialist role morphing, Windows tool automation, and persistent local memory.",
+          tags: ["Voice AI Agent", "Live Translator", "Windows Desktop"],
+          liveUrl: "https://olirm.pages.dev/",
+          image: "./assets/app-olirm.jpg",
+        },
+      ],
     },
     {
       slug: "cpp-development",
