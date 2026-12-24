@@ -236,10 +236,6 @@
       <section class="stack-section" id="stack">
         <div class="shell">
           <div class="stack__head">
-            <p class="eyebrow">
-              <span class="eyebrow__dot" aria-hidden="true"></span>
-              <span>Languages &amp; Toolkit</span>
-            </p>
             <h2 class="stack__title">Tools on my desk</h2>
           </div>
 
@@ -278,10 +274,19 @@
                   id="sfxToggle"
                   type="button"
                   aria-pressed="true"
-                  title="Toggle mechanical key switch sound"
+                  aria-label="Sound effects on"
+                  title="Mute mechanical key sound"
                 >
-                  <span class="sfx-led" aria-hidden="true"></span>
-                  <span id="sfxLabel">SFX: ON</span>
+                  <svg class="sfx-ico sfx-ico--on" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+                  </svg>
+                  <svg class="sfx-ico sfx-ico--off" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                    <line x1="22" y1="9" x2="16" y2="15" />
+                    <line x1="16" y1="9" x2="22" y2="15" />
+                  </svg>
                 </button>
               </div>
             </div>
@@ -447,7 +452,7 @@
           </div>
 
           <div class="sf__cols">
-            <div class="sf__col">
+            <div class="sf__col sf__col--work">
               <h3>Work</h3>
               <div class="sf__subgrid">
                 <a href="#door/web-development" data-door="web-development">Web Development</a>
@@ -457,16 +462,18 @@
               </div>
             </div>
 
-            <div class="sf__col">
+            <div class="sf__col sf__col--nav">
               <h3>Navigate</h3>
-              <a href="#home">Home</a>
-              <a href="#works">Skills</a>
-              <a href="#stack">Tools</a>
-              <a href="#about">Journey</a>
-              <button type="button" class="sf__link-btn" data-open-contact>Contact</button>
+              <div class="sf__subgrid sf__subgrid--nav">
+                <a href="#home">Home</a>
+                <a href="#works">Skills</a>
+                <a href="#stack">Tools</a>
+                <a href="#about">Journey</a>
+                <button type="button" class="sf__link-btn" data-open-contact>Contact</button>
+              </div>
             </div>
 
-            <div class="sf__col">
+            <div class="sf__col sf__col--connect">
               <h3>Connect</h3>
               <a href="mailto:queriesforayyan@gmail.com">queriesforayyan@gmail.com</a>
               <a href="https://www.linkedin.com/in/ayyan-amir-40a46044b/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>

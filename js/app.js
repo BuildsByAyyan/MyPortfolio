@@ -48,7 +48,6 @@
   const oledSnippet = document.getElementById("oledSnippet");
   const oledLink = document.getElementById("oledLink");
   const sfxToggle = document.getElementById("sfxToggle");
-  const sfxLabel = document.getElementById("sfxLabel");
   const keycapDeck = document.getElementById("keycapDeck");
   const toolTray = document.getElementById("toolTray");
 
@@ -995,7 +994,8 @@
       sfxEnabled = !sfxEnabled;
       sfxToggle.classList.toggle("is-on", sfxEnabled);
       sfxToggle.setAttribute("aria-pressed", String(sfxEnabled));
-      sfxLabel.textContent = sfxEnabled ? "SFX: ON" : "SFX: OFF";
+      sfxToggle.setAttribute("aria-label", sfxEnabled ? "Sound effects on" : "Sound effects off");
+      sfxToggle.setAttribute("title", sfxEnabled ? "Mute mechanical key sound" : "Enable mechanical key sound");
       if (sfxEnabled) playMechanicalClick();
     });
 
