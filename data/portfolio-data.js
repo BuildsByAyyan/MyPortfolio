@@ -36,7 +36,7 @@ window.PORTFOLIO_DATA = {
       {
         label: "LinkedIn",
         handle: "in/ayyan-amir",
-        url: "https://www.linkedin.com/in/ayyan-amir-40a46044b/",
+        url: "https://www.linkedin.com/in/ayyanamir/",
       },
       {
         label: "GitHub",
@@ -364,9 +364,9 @@ window.PORTFOLIO_DATA = {
         category: "APPLICATION · NETWORK",
         summary:
           "Sharing milestones, connecting with AI & software builders, and open collaboration.",
-        workflowNote: "in/ayyan-amir-40a46044b · Open to connect",
+        workflowNote: "in/ayyanamir · Open to connect",
         iconKey: "linkedin",
-        url: "https://www.linkedin.com/in/ayyan-amir-40a46044b/",
+        url: "https://www.linkedin.com/in/ayyanamir/",
       },
       {
         id: "office",
